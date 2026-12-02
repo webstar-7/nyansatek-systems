@@ -80,6 +80,17 @@ exports.handler = async (event) => {
       managerId = manager.id;
     }
 
+    // ---- generate the unique code first: N + region + global sequence ----
+    // Done BEFORE the login is created, so a failure here never leaves a login
+    // with no agent record behind (which then blocks the email: "already exists").
+    // nextval_sales_code() and sales_code_seq live in nyansatek-misc with sales_agents.
+    const { data: seq, error: seqErr } = await jobsDb.rpc("nextval_sales_code");
+    if (seqErr) {
+      console.error("nextval_sales_code RPC failed", seqErr);
+      return { statusCode: 500, body: JSON.stringify({ error: "Server not fully configured yet. Please try again shortly or contact support." }) };
+    }
+    const code = `N${REGION_CODES[region]}${String(seq).padStart(4, "0")}`;
+
     // ---- create the actual login ----
     const { data: authUser, error: authErr } = await jobsDb.auth.admin.createUser({
       email,
@@ -93,17 +104,6 @@ exports.handler = async (event) => {
         : `Could not create account: ${authErr.message}`;
       return { statusCode: 400, body: JSON.stringify({ error: msg }) };
     }
-
-    // ---- generate the unique code: N + region + global sequence ----
-    // Requires a one-time SQL setup step -- see the note at the bottom
-    // of this file. Supabase's client can't call nextval() on a raw
-    // sequence directly; it needs a wrapping SQL function.
-    const { data: seq, error: seqErr } = await jobsDb.rpc("nextval_sales_code");
-    if (seqErr) {
-      console.error("nextval_sales_code RPC failed -- has the one-time setup SQL been run?", seqErr);
-      return { statusCode: 500, body: JSON.stringify({ error: "Server not fully configured yet. Please try again shortly or contact support." }) };
-    }
-    const code = `N${REGION_CODES[region]}${String(seq).padStart(4, "0")}`;
 
     const { error: insertErr } = await jobsDb.from("sales_agents").insert({
       full_name: fullName,
@@ -133,7 +133,7 @@ exports.handler = async (event) => {
 };
 
 /* ============================================================
-   ONE-TIME SETUP NEEDED before this works, run in the POS project:
+   ONE-TIME SETUP (done 2 Dec 2026 in nyansatek-misc, where sales_agents lives):
 
    create or replace function nextval_sales_code()
    returns integer language sql as $$
