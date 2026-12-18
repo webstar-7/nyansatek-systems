@@ -77,6 +77,21 @@ table.dash-table tr:last-child td { border-bottom: none; }
 @media (prefers-reduced-motion: reduce) {
   .res-panel, .res-tool, .res-open, .portal-tab.res-tab .spark, .portal-tab.res-tab.active::after { animation: none; opacity: 1; }
 }
+/* training video */
+.training { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: center; background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 28px; }
+.training video { width: 100%; border-radius: var(--radius-sm); display: block; background: #000; aspect-ratio: 16 / 9; }
+.training h3 { font-size: 18px; margin: 0 0 6px; }
+.training p { color: var(--text-dim); font-size: 13.5px; margin: 0; }
+@media (max-width: 760px) { .training { grid-template-columns: 1fr; } }
+/* clickable team names and the team panel */
+.member-link { background: none; border: 0; padding: 0; font: inherit; color: var(--gold); cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: rgba(227,165,76,0.4); text-underline-offset: 3px; }
+.member-link:hover { text-decoration-color: var(--gold); }
+.team-panel { position: fixed; inset: 0; z-index: 100; background: rgba(5,8,15,0.72); display: flex; justify-content: flex-end; }
+.team-panel[hidden] { display: none; }
+.team-panel .sheet { width: min(760px, 100%); height: 100%; overflow: auto; background: var(--bg-raised); border-left: 1px solid var(--line); padding: 26px 26px 40px; }
+.team-panel .crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--text-faint); margin: 4px 0 18px; }
+.team-panel .crumbs .member-link { font-size: 13px; }
+.team-panel .close { float: right; }
 </style>
   <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -136,6 +151,14 @@ table.dash-table tr:last-child td { border-bottom: none; }
   </div>
   <div id="dash-content" role="tabpanel"><div class="es">Loading...</div></div>
   <div id="res-content" role="tabpanel" style="display:none;"></div>
+</div>
+
+<!-- Team panel: click a name to see who they recruited, and keep clicking down the levels -->
+<div class="team-panel" id="team-panel" hidden onclick="if (event.target === this) closeTeamPanel()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tp-name">
+    <button class="mini-btn close" onclick="closeTeamPanel()">Close</button>
+    <div id="tp-body"></div>
+  </div>
 </div>
 
 <script>
@@ -326,6 +349,66 @@ function stateTag(r) {
   return `<span class="tag ${st}">${E(label)}</span>`;
 }
 
+// A team member's name that opens their recruits in the team panel.
+function memberLink(m) {
+  return `<button class="member-link" onclick="openMember('${E(m.code)}')">${E(m.full_name)}</button>`;
+}
+
+async function openMember(code) {
+  const panel = document.getElementById('team-panel');
+  const body = document.getElementById('tp-body');
+  panel.hidden = false;
+  document.body.style.overflow = 'hidden';
+  body.innerHTML = '<p style="color:var(--text-dim);margin-top:40px;">Loading\u2026</p>';
+  try {
+    const res = await fetch('/.netlify/functions/agent-team?code=' + encodeURIComponent(code), {
+      headers: { Authorization: 'Bearer ' + accessToken },
+    });
+    const d = await res.json();
+    if (!res.ok || !d.ok) { body.innerHTML = `<p class="status-msg error show" style="margin-top:40px;">${E(d.error || 'Could not load this member.')}</p>`; return; }
+    const m = d.member;
+    const crumbs = d.path.map((p, i) => i === d.path.length - 1
+      ? `<span style="color:var(--text);">${E(p.full_name)}</span>`
+      : memberLink(p)).join(' <span>\u203A</span> ');
+    const levelNote = m.depth === null ? '' : m.depth === 0 ? 'You' : m.depth <= 5 ? `Level ${m.depth} of your team` : `${m.depth} levels below you`;
+    body.innerHTML = `
+      <div class="crumbs">${crumbs}</div>
+      <h2 id="tp-name" style="font-size:24px;margin:0 0 4px;">${E(m.full_name)}</h2>
+      <p style="color:var(--text-dim);font-size:13.5px;margin:0 0 20px;">
+        <span style="font-family:var(--font-mono);color:var(--gold);">${E(m.code)}</span>
+        ${levelNote ? ' \u00B7 ' + levelNote : ''}${m.region ? ' \u00B7 ' + E(m.region) : ''}
+        \u00B7 <span class="tag ${m.is_active ? 'active' : 'inactive'}">${m.is_active ? 'Active' : 'Inactive'}</span>
+      </p>
+      <div class="stat-cards" style="margin-bottom:22px;">
+        <div class="stat-card"><div class="label">Their sales</div><div class="value">${m.saleCount}</div></div>
+        <div class="stat-card"><div class="label">Sales value</div><div class="value">${GH(m.totalSales)}</div></div>
+        <div class="stat-card"><div class="label">Recruited</div><div class="value">${d.recruits.length} <span style="font-size:14px;color:var(--text-faint);">of 10</span></div></div>
+      </div>
+      <div class="section-title" style="margin-top:0;">Who ${E(m.full_name.split(/\s+/)[0])} recruited</div>
+      <table class="dash-table">
+        <thead><tr><th>Name</th><th>Code</th><th>Their sales</th><th>Their recruits</th><th>Status</th></tr></thead>
+        <tbody>${d.recruits.length ? d.recruits.map(r => `
+          <tr>
+            <td>${d.canOpenRecruits ? memberLink(r) : E(r.full_name)}</td>
+            <td style="font-family:var(--font-mono);">${E(r.code)}</td>
+            <td>${r.saleCount} sale(s) \u2014 ${GH(r.totalSales)}</td>
+            <td>${r.recruits}</td>
+            <td><span class="tag ${r.is_active ? 'active' : 'inactive'}">${r.is_active ? 'Active' : 'Inactive'}</span></td>
+          </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--text-faint);">No recruits yet.</td></tr>'}</tbody>
+      </table>
+      ${d.canOpenRecruits ? '' : '<p style="color:var(--text-faint);font-size:12.5px;margin-top:8px;">This is level 5, the deepest level you earn on, so their recruits can\'t be opened from your account.</p>'}
+    `;
+  } catch (err) {
+    body.innerHTML = '<p class="status-msg error show" style="margin-top:40px;">Could not reach the server. Check your connection and try again.</p>';
+  }
+}
+
+function closeTeamPanel() {
+  document.getElementById('team-panel').hidden = true;
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTeamPanel(); });
+
 function renderMarketerDashboard(data) {
   const c = document.getElementById('dash-content');
   const link = window.location.origin + '/careers.html?ref=' + encodeURIComponent(data.agent.code);
@@ -338,6 +421,16 @@ function renderMarketerDashboard(data) {
       <button class="mini-btn" onclick="copyRecruitLink()">Copy</button>
     </div>
     <p style="color:var(--text-dim);font-size:13.5px;margin:-8px 0 24px;">Customers enter your code <strong style="color:var(--gold);font-family:var(--font-mono);">${E(data.agent.code)}</strong> at checkout to credit the sale to you. New marketers who join through your link join your team.</p>
+    <div class="training">
+      <video controls playsinline preload="none" poster="assets/commission-structure-poster.jpg">
+        <source src="assets/commission-structure.mp4" type="video/mp4">
+      </video>
+      <div>
+        <div class="eyebrow" style="font-size:11px;">Training</div>
+        <h3>The new commission structure</h3>
+        <p>What you sell, the 10% on your own sales, how recruiting 10 builds a team five levels deep, and the three rules to remember. 69 seconds.</p>
+      </div>
+    </div>
     ${monthCard(data)}
     <div class="stat-cards">
       <div class="stat-card"><div class="label">Total earned</div><div class="value">${GH(data.total)}</div></div>
@@ -364,7 +457,7 @@ function renderMarketerDashboard(data) {
       <thead><tr><th>Name</th><th>Code</th><th>Their sales</th><th>Their recruits</th><th>Status</th></tr></thead>
       <tbody>${recruits.length ? recruits.map(r => `
         <tr>
-          <td>${E(r.full_name)}</td>
+          <td>${memberLink(r)}</td>
           <td style="font-family:var(--font-mono);">${E(r.code)}</td>
           <td>${r.saleCount} sale(s) \u2014 ${GH(r.totalSales)}</td>
           <td>${r.recruits}</td>
@@ -392,7 +485,7 @@ function financeHtml(data) {
         <thead><tr><th>Name</th><th>Code</th><th>Role</th><th>Sponsor</th><th>Region</th><th>Status</th><th></th></tr></thead>
         <tbody>${(data.allAgents||[]).map(a => `
           <tr>
-            <td>${E(a.full_name)}</td>
+            <td>${a.role === 'accountant_hr' ? E(a.full_name) : memberLink(a)}</td>
             <td style="font-family:var(--font-mono);">${E(a.code)}</td>
             <td style="text-transform:capitalize;">${E((a.role||'').replace('_',' '))}</td>
             <td style="font-family:var(--font-mono);">${E(((data.allAgents||[]).find(x => x.id === a.manager_id) || {}).code || '\u2014')}</td>
