@@ -29,7 +29,9 @@ const REGION_CODES = {
 
 // A marketer's own-sale rate; the sponsor shares (5/4/3/2/1%) live in _lib/billing.js.
 const COMMISSION_RATES = { marketer: 10, accountant_hr: 0 };
-const SPONSOR_ROLES = ["marketer", "sales_rep", "sales_manager"]; // the last two: pre-remodel rows
+// "master" too: Robert recruits marketers directly under himself with his own link.
+// The master is a marketer too, and earns on his team like any sponsor (see _lib/billing.js).
+const SPONSOR_ROLES = ["marketer", "master", "sales_rep", "sales_manager"]; // the last two: pre-remodel rows
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {

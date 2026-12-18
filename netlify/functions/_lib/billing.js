@@ -82,7 +82,8 @@ async function chargeMomo({ email, amountPesewas, phone, provider, reference }) 
 // ---- agent, same reference, made possible by the (agent_id, reference) unique key, ----
 // ---- so a retried webhook cannot pay anyone twice. ----
 const LEVEL_RATES = [10, 5, 4, 3, 2, 1]; // index 0 = the seller, 1-5 = sponsors above them
-const MARKETER_ROLES = ["marketer", "sales_rep", "sales_manager"]; // the last two: pre-remodel rows
+// The master is a marketer too: sells, recruits and earns like everyone else.
+const MARKETER_ROLES = ["marketer", "master", "sales_rep", "sales_manager"]; // the last two: pre-remodel rows
 
 async function generateCommissions(_jobsDb, { tenantProduct, tenantId, agentId, reference, plan, amountPaidGHS, eventType }) {
   if (!agentId) return; // no sales code was ever linked to this tenant -- nothing to attribute
@@ -91,7 +92,7 @@ async function generateCommissions(_jobsDb, { tenantProduct, tenantId, agentId, 
   const fetchAgent = async (id) => (await jobsDb.from("sales_agents").select("*").eq("id", id).maybeSingle()).data;
 
   let current = await fetchAgent(agentId);
-  // Only an active marketer's code earns anything (a master's or accountant's code earns nothing).
+  // Only an active marketer's (or the master's) code earns anything; an accountant's earns nothing.
   if (!current || !current.is_active || !MARKETER_ROLES.includes(current.role)) return;
 
   const seen = new Set();

@@ -186,7 +186,13 @@ async function loadDashboard() {
   document.getElementById('welcome-code').innerText = data.agent.code;
 
   if (['marketer', 'sales_rep', 'sales_manager'].includes(data.agent.role)) renderMarketerDashboard(data);
-  else renderFinanceDashboard(data); // accountant_hr and master share the base view
+  else if (data.agent.role === 'master') {
+    // The master is a marketer too: their own earnings and team first, then everything.
+    renderMarketerDashboard(data);
+    document.getElementById('dash-content').insertAdjacentHTML('beforeend',
+      '<h2 style="font-size:19px;margin:44px 0 16px;padding-top:28px;border-top:1px solid var(--line);">Master view: everyone</h2>' + financeHtml(data));
+  }
+  else document.getElementById('dash-content').innerHTML = financeHtml(data); // accountant_hr
 
   loadResourcesTab();
 }
@@ -308,10 +314,9 @@ function renderMarketerDashboard(data) {
   `;
 }
 
-function renderFinanceDashboard(data) {
-  const c = document.getElementById('dash-content');
+function financeHtml(data) {
   const isMaster = data.agent.role === 'master';
-  c.innerHTML = `
+  return `
     <div class="stat-cards">
       <div class="stat-card"><div class="label">Total unpaid</div><div class="value">${GH(data.totalOwed)}</div></div>
       <div class="stat-card"><div class="label">Total paid out</div><div class="value">${GH(data.totalPaid)}</div></div>
@@ -329,7 +334,7 @@ function renderFinanceDashboard(data) {
             <td style="font-family:var(--font-mono);">${E(((data.allAgents||[]).find(x => x.id === a.manager_id) || {}).code || '\u2014')}</td>
             <td>${E(a.region||'\u2014')}</td>
             <td><span class="tag ${a.is_active?'active':'inactive'}">${a.is_active?'Active':'Inactive'}</span></td>
-            <td><button class="mini-btn" onclick="toggleAgentStatus('${a.id}',${!a.is_active})">${a.is_active?'Deactivate':'Reactivate'}</button></td>
+            <td>${a.id === data.agent.id ? '' : `<button class="mini-btn" onclick="toggleAgentStatus('${a.id}',${!a.is_active})">${a.is_active?'Deactivate':'Reactivate'}</button>`}</td>
           </tr>`).join('')}</tbody>
       </table>
     ` : ''}

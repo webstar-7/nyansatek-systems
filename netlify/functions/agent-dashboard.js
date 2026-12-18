@@ -10,6 +10,69 @@
 const { getAgentsClient } = require("./_supabase");
 const { getAuthenticatedAgent } = require("./_lib/agent-auth");
 
+// A marketer's own sales, earnings from each of the 5 levels below them, and
+// their team by level. Used for marketers and for the master, who is a marketer too.
+async function marketerData(jobsDb, agent) {
+  const { data: commissions } = await jobsDb
+    .from("sales_attributions")
+    .select("*")
+    .eq("agent_id", agent.id)
+    .order("created_at", { ascending: false });
+  const rows = commissions || [];
+
+  const sum = (list) => list.reduce((s, c) => s + Number(c.commission_amount || 0), 0);
+  const total = sum(rows);
+  const unpaid = sum(rows.filter((c) => c.status === "unpaid"));
+  const ownSalesEarned = sum(rows.filter((c) => !c.level));
+  const teamEarned = total - ownSalesEarned;
+
+  // Walk the network down 5 levels: level 1 = people they recruited, level 2 = their recruits, ...
+  const levels = [];
+  let direct = [];
+  let parentIds = [agent.id];
+  const seen = new Set([agent.id]);
+  for (let level = 1; level <= 5 && parentIds.length; level++) {
+    const { data: members } = await jobsDb
+      .from("sales_agents")
+      .select("id, full_name, code, region, is_active, created_at, manager_id")
+      .in("manager_id", parentIds)
+      .order("full_name");
+    const fresh = (members || []).filter((m) => !seen.has(m.id));
+    fresh.forEach((m) => seen.add(m.id));
+    const earned = sum(rows.filter((c) => c.level === level));
+    levels.push({ level, count: fresh.length, active: fresh.filter((m) => m.is_active).length, earned });
+    parentIds = fresh.map((m) => m.id);
+    if (level === 1) direct = fresh;
+  }
+  const teamSize = levels.reduce((s, l) => s + l.count, 0);
+
+  // Each direct recruit's own sales and how many people they have recruited themselves.
+  let directRecruits = [];
+  if (direct.length) {
+    const ids = direct.map((d) => d.id);
+    const [{ data: theirSales }, { data: theirRecruits }] = await Promise.all([
+      jobsDb.from("sales_attributions").select("agent_id, amount_paid").in("agent_id", ids).eq("level", 0),
+      jobsDb.from("sales_agents").select("manager_id").in("manager_id", ids),
+    ]);
+    directRecruits = direct.map((d) => {
+      const sales = (theirSales || []).filter((x) => x.agent_id === d.id);
+      return {
+        full_name: d.full_name,
+        code: d.code,
+        region: d.region,
+        is_active: d.is_active,
+        saleCount: sales.length,
+        totalSales: sales.reduce((s, x) => s + Number(x.amount_paid || 0), 0),
+        recruits: (theirRecruits || []).filter((x) => x.manager_id === d.id).length,
+      };
+    });
+  }
+
+  return {
+    commissions: rows, total, unpaid, ownSalesEarned, teamEarned, levels, teamSize, directRecruits,
+  };
+}
+
 exports.handler = async (event) => {
   const { agent, error } = await getAuthenticatedAgent(event);
   if (error) return { statusCode: 401, body: JSON.stringify({ error }) };
@@ -17,72 +80,10 @@ exports.handler = async (event) => {
   const jobsDb = getAgentsClient();
 
   try {
-    // Marketers (and pre-remodel sales_rep / sales_manager rows): own sales,
-    // earnings from each of the 5 levels below them, and their team by level.
+    // Marketers (and pre-remodel sales_rep / sales_manager rows).
     if (["marketer", "sales_rep", "sales_manager"].includes(agent.role)) {
-      const { data: commissions } = await jobsDb
-        .from("sales_attributions")
-        .select("*")
-        .eq("agent_id", agent.id)
-        .order("created_at", { ascending: false });
-      const rows = commissions || [];
-
-      const sum = (list) => list.reduce((s, c) => s + Number(c.commission_amount || 0), 0);
-      const total = sum(rows);
-      const unpaid = sum(rows.filter((c) => c.status === "unpaid"));
-      const ownSalesEarned = sum(rows.filter((c) => !c.level));
-      const teamEarned = total - ownSalesEarned;
-
-      // Walk the network down 5 levels: level 1 = people they recruited, level 2 = their recruits, ...
-      const levels = [];
-      let direct = [];
-      let parentIds = [agent.id];
-      const seen = new Set([agent.id]);
-      for (let level = 1; level <= 5 && parentIds.length; level++) {
-        const { data: members } = await jobsDb
-          .from("sales_agents")
-          .select("id, full_name, code, region, is_active, created_at, manager_id")
-          .in("manager_id", parentIds)
-          .order("full_name");
-        const fresh = (members || []).filter((m) => !seen.has(m.id));
-        fresh.forEach((m) => seen.add(m.id));
-        const earned = sum(rows.filter((c) => c.level === level));
-        levels.push({ level, count: fresh.length, active: fresh.filter((m) => m.is_active).length, earned });
-        parentIds = fresh.map((m) => m.id);
-        if (level === 1) direct = fresh;
-      }
-      const teamSize = levels.reduce((s, l) => s + l.count, 0);
-
-      // Each direct recruit's own sales and how many people they have recruited themselves.
-      let directRecruits = [];
-      if (direct.length) {
-        const ids = direct.map((d) => d.id);
-        const [{ data: theirSales }, { data: theirRecruits }] = await Promise.all([
-          jobsDb.from("sales_attributions").select("agent_id, amount_paid").in("agent_id", ids).eq("level", 0),
-          jobsDb.from("sales_agents").select("manager_id").in("manager_id", ids),
-        ]);
-        directRecruits = direct.map((d) => {
-          const sales = (theirSales || []).filter((x) => x.agent_id === d.id);
-          return {
-            full_name: d.full_name,
-            code: d.code,
-            region: d.region,
-            is_active: d.is_active,
-            saleCount: sales.length,
-            totalSales: sales.reduce((s, x) => s + Number(x.amount_paid || 0), 0),
-            recruits: (theirRecruits || []).filter((x) => x.manager_id === d.id).length,
-          };
-        });
-      }
-
-      return {
-        statusCode: 200,
-        body: JSON.stringify({
-          ok: true, agent, commissions: rows, total, unpaid, ownSalesEarned, teamEarned,
-          levels,
-          teamSize, directRecruits,
-        }),
-      };
+      const mine = await marketerData(jobsDb, agent);
+      return { statusCode: 200, body: JSON.stringify({ ok: true, agent, ...mine }) };
     }
 
     if (agent.role === "accountant_hr" || agent.role === "master") {
@@ -95,12 +96,14 @@ exports.handler = async (event) => {
       const totalPaid = (allCommissions || []).filter((c) => c.status === "paid").reduce((s, c) => s + c.commission_amount, 0);
 
       let allAgents = null;
+      let mine = {};
       if (agent.role === "master") {
         const { data } = await jobsDb.from("sales_agents").select("*").order("created_at", { ascending: false });
         allAgents = data;
+        mine = await marketerData(jobsDb, agent); // the master sells, recruits and earns like any marketer
       }
 
-      return { statusCode: 200, body: JSON.stringify({ ok: true, agent, allCommissions, totalOwed, totalPaid, allAgents }) };
+      return { statusCode: 200, body: JSON.stringify({ ok: true, agent, ...mine, allCommissions, totalOwed, totalPaid, allAgents }) };
     }
 
     return { statusCode: 400, body: JSON.stringify({ error: "Unknown role" }) };
