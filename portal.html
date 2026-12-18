@@ -185,8 +185,7 @@ async function loadDashboard() {
   document.getElementById('welcome-name').innerText = data.agent.full_name;
   document.getElementById('welcome-code').innerText = data.agent.code;
 
-  if (data.agent.role === 'sales_rep') renderRepDashboard(data);
-  else if (data.agent.role === 'sales_manager') renderManagerDashboard(data);
+  if (['marketer', 'sales_rep', 'sales_manager'].includes(data.agent.role)) renderMarketerDashboard(data);
   else renderFinanceDashboard(data); // accountant_hr and master share the base view
 
   loadResourcesTab();
@@ -258,47 +257,54 @@ function resetResourcesTab() {
   showTab('dashboard');
 }
 
-function renderRepDashboard(data) {
-  const c = document.getElementById('dash-content');
-  c.innerHTML = `
-    <div class="stat-cards">
-      <div class="stat-card"><div class="label">Total earned</div><div class="value">${GH(data.total)}</div></div>
-      <div class="stat-card"><div class="label">Unpaid</div><div class="value">${GH(data.unpaid)}</div></div>
-      <div class="stat-card"><div class="label">Sales attributed</div><div class="value">${(data.commissions||[]).length}</div></div>
-    </div>
-    <div class="section-title">Your commission history</div>
-    ${commissionTable(data.commissions, false)}
-  `;
-}
+const LEVEL_RATES = [10, 5, 4, 3, 2, 1]; // keep in step with netlify/functions/_lib/billing.js
 
-function renderManagerDashboard(data) {
+function renderMarketerDashboard(data) {
   const c = document.getElementById('dash-content');
   const link = window.location.origin + '/careers.html?ref=' + encodeURIComponent(data.agent.code);
+  const levels = data.levels || [];
+  const recruits = data.directRecruits || [];
   c.innerHTML = `
     <div class="copy-link">
       <span style="font-size:12px;color:var(--text-faint);">Recruiting link:</span>
       <input type="text" readonly value="${E(link)}" id="recruit-link">
       <button class="mini-btn" onclick="copyRecruitLink()">Copy</button>
     </div>
+    <p style="color:var(--text-dim);font-size:13.5px;margin:-8px 0 24px;">Customers enter your code <strong style="color:var(--gold);font-family:var(--font-mono);">${E(data.agent.code)}</strong> at checkout to credit the sale to you. New marketers who join through your link join your team.</p>
     <div class="stat-cards">
-      <div class="stat-card"><div class="label">Your override earnings</div><div class="value">${GH(data.ownTotal)}</div></div>
-      <div class="stat-card"><div class="label">Team size</div><div class="value">${(data.team||[]).length}</div></div>
-      <div class="stat-card"><div class="label">Team sales (all-time)</div><div class="value">${GH((data.team||[]).reduce((s,r)=>s+r.totalSales,0))}</div></div>
+      <div class="stat-card"><div class="label">Total earned</div><div class="value">${GH(data.total)}</div></div>
+      <div class="stat-card"><div class="label">Unpaid</div><div class="value">${GH(data.unpaid)}</div></div>
+      <div class="stat-card"><div class="label">From your sales</div><div class="value">${GH(data.ownSalesEarned)}</div></div>
+      <div class="stat-card"><div class="label">From your team</div><div class="value">${GH(data.teamEarned)}</div></div>
+      <div class="stat-card"><div class="label">Team size</div><div class="value">${data.teamSize || 0}</div></div>
     </div>
-    <div class="section-title">Your team</div>
+
+    <div class="section-title">Your team by level</div>
     <table class="dash-table">
-      <thead><tr><th>Name</th><th>Code</th><th>Sales</th><th>Their earnings</th><th>Status</th></tr></thead>
-      <tbody>${(data.team||[]).length ? data.team.map(r => `
+      <thead><tr><th>Level</th><th>Who</th><th>Your share of their sales</th><th>Marketers</th><th>You've earned</th></tr></thead>
+      <tbody>${[1,2,3,4,5].map(n => {
+        const l = levels.find(x => x.level === n) || { count: 0, active: 0, earned: 0 };
+        const who = n === 1 ? 'People you recruited' : n === 2 ? 'Their recruits' : 'Level ' + (n - 1) + "'s recruits";
+        return `<tr><td>${n}</td><td>${who}</td><td>${LEVEL_RATES[n]}%</td><td>${l.count}${l.count && l.active < l.count ? ` <span style="color:var(--text-faint);">(${l.active} active)</span>` : ''}</td><td>${GH(l.earned)}</td></tr>`;
+      }).join('')}</tbody>
+    </table>
+    <p style="color:var(--text-faint);font-size:12.5px;margin-top:8px;">You earn ${LEVEL_RATES[0]}% on your own sales, and the share above on sales made by your team, on first sales and every renewal.</p>
+
+    <div class="section-title">People you recruited</div>
+    <table class="dash-table">
+      <thead><tr><th>Name</th><th>Code</th><th>Their sales</th><th>Their recruits</th><th>Status</th></tr></thead>
+      <tbody>${recruits.length ? recruits.map(r => `
         <tr>
           <td>${E(r.full_name)}</td>
           <td style="font-family:var(--font-mono);">${E(r.code)}</td>
           <td>${r.saleCount} sale(s) \u2014 ${GH(r.totalSales)}</td>
-          <td>${GH(r.totalCommission)}</td>
+          <td>${r.recruits}</td>
           <td><span class="tag ${r.is_active?'active':'inactive'}">${r.is_active?'Active':'Inactive'}</span></td>
-        </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--text-faint);">No team members yet \u2014 share your recruiting link above.</td></tr>'}</tbody>
+        </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--text-faint);">No one yet \u2014 share your recruiting link above.</td></tr>'}</tbody>
     </table>
-    <div class="section-title">Your override commission history</div>
-    ${commissionTable(data.ownCommissions, false)}
+
+    <div class="section-title">Your commission history</div>
+    ${commissionTable(data.commissions, false)}
   `;
 }
 
@@ -314,12 +320,13 @@ function renderFinanceDashboard(data) {
     ${isMaster ? `
       <div class="section-title">Agents</div>
       <table class="dash-table">
-        <thead><tr><th>Name</th><th>Code</th><th>Role</th><th>Region</th><th>Status</th><th></th></tr></thead>
+        <thead><tr><th>Name</th><th>Code</th><th>Role</th><th>Sponsor</th><th>Region</th><th>Status</th><th></th></tr></thead>
         <tbody>${(data.allAgents||[]).map(a => `
           <tr>
             <td>${E(a.full_name)}</td>
             <td style="font-family:var(--font-mono);">${E(a.code)}</td>
             <td style="text-transform:capitalize;">${E((a.role||'').replace('_',' '))}</td>
+            <td style="font-family:var(--font-mono);">${E(((data.allAgents||[]).find(x => x.id === a.manager_id) || {}).code || '\u2014')}</td>
             <td>${E(a.region||'\u2014')}</td>
             <td><span class="tag ${a.is_active?'active':'inactive'}">${a.is_active?'Active':'Inactive'}</span></td>
             <td><button class="mini-btn" onclick="toggleAgentStatus('${a.id}',${!a.is_active})">${a.is_active?'Deactivate':'Reactivate'}</button></td>
@@ -337,7 +344,7 @@ function commissionTable(rows, showMarkPaid) {
     <table class="dash-table">
       <thead><tr>
         ${showMarkPaid ? '<th>Agent</th>' : ''}
-        <th>Date</th><th>Product</th><th>Type</th><th>Sale amount</th><th>Commission</th><th>Status</th>${showMarkPaid?'<th></th>':''}
+        <th>Date</th><th>Product</th><th>Type</th><th>From</th><th>Sale amount</th><th>Commission</th><th>Status</th>${showMarkPaid?'<th></th>':''}
       </tr></thead>
       <tbody>${rows.map(r => `
         <tr>
@@ -345,6 +352,7 @@ function commissionTable(rows, showMarkPaid) {
           <td>${new Date(r.created_at).toLocaleDateString()}</td>
           <td style="text-transform:uppercase;">${E(r.product)}</td>
           <td style="text-transform:capitalize;">${E((r.event_type||'').replace('_',' '))}</td>
+          <td>${r.level ? 'Level ' + r.level + ' team' : 'Own sale'}</td>
           <td>${GH(r.amount_paid)}</td>
           <td>${GH(r.commission_amount)}</td>
           <td><span class="tag ${r.status}">${E(r.status)}</span></td>

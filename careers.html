@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Join the Team — NYANSATEK Systems</title>
-<meta name="description" content="Apply to join NYANSATEK Systems as a Sales Representative, Sales Manager, or Accountant/HR — instant approval, start earning right away.">
+<meta name="description" content="Join NYANSATEK Systems as a marketer: earn 10% on every product you sell and a share of your team's sales, five levels deep. Joining is free and approval is instant.">
 <meta name="theme-color" content="#0D1320">
 <link rel="canonical" href="https://nyansatek.systems/careers">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NYANSATEK Systems">
 <meta property="og:title" content="Join the Team — NYANSATEK Systems">
-<meta property="og:description" content="Apply to join NYANSATEK Systems as a Sales Representative, Sales Manager, or Accountant/HR — instant approval, start earning right away.">
+<meta property="og:description" content="Join NYANSATEK Systems as a marketer: earn 10% on every product you sell and a share of your team's sales, five levels deep. Joining is free and approval is instant.">
 <meta property="og:url" content="https://nyansatek.systems/careers">
 <meta property="og:image" content="https://nyansatek.systems/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Join the Team — NYANSATEK Systems">
-<meta name="twitter:description" content="Apply to join NYANSATEK Systems as a Sales Representative, Sales Manager, or Accountant/HR — instant approval, start earning right away.">
+<meta name="twitter:description" content="Join NYANSATEK Systems as a marketer: earn 10% on every product you sell and a share of your team's sales, five levels deep. Joining is free and approval is instant.">
 <meta name="twitter:image" content="https://nyansatek.systems/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -26,6 +26,15 @@
 .role-tab.active { border-color: var(--gold); color: var(--gold); background: rgba(227,165,76,0.08); }
 .conditional-field { display: none; }
 .conditional-field.show { display: block; }
+.goal-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-bottom: 32px; }
+.goal-card h2 { font-size: 20px; margin: 6px 0 8px; }
+.goal-card p { color: var(--text-dim); font-size: 14px; margin: 0 0 14px; }
+.goal-ten { font-family: var(--font-display); font-weight: 700; color: var(--gold); }
+.level-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 14px; }
+.level-table td { padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--text-dim); }
+.level-table td:last-child { text-align: right; font-family: var(--font-mono); font-weight: 700; color: var(--gold); }
+.level-table tr:last-child td { border-bottom: none; }
+.goal-note { font-size: 12.5px !important; color: var(--text-faint) !important; margin: 0 !important; }
 .success-card { max-width: 480px; margin: 0 auto; text-align: center; padding: 40px 28px; }
 .success-card .code-display { font-family: var(--font-mono); font-size: 28px; font-weight: 700; color: var(--gold); background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin: 20px 0; letter-spacing: 2px; }
 </style>
@@ -73,17 +82,31 @@
 <div class="content-hero">
   <div class="wrap">
     <span class="eyebrow">Join the team</span>
-    <h1>Sell software you can actually explain in one sentence.</h1>
-    <p style="color:var(--text-dim);margin-top:12px;max-width:60ch;">Apply below — approval is instant, no interview to wait on. Sales Representatives earn 10% on every sale, forever, for as long as that customer keeps paying.</p>
+    <h1>Sell software you can explain in one sentence. Build a team that sells it too.</h1>
+    <p style="color:var(--text-dim);margin-top:12px;max-width:60ch;">Apply below. Joining is free and approval is instant, with no interview to wait on. You earn 10% on every product you sell, for as long as that customer keeps paying, and a share of what your team sells, five levels deep.</p>
   </div>
 </div>
 
 <div class="wrap" style="max-width:560px; padding: 48px 28px 100px;">
 
+  <div class="goal-card">
+    <span class="eyebrow">Your goal</span>
+    <h2>Recruit <span class="goal-ten">10</span> marketers to your team.</h2>
+    <p>Every NYANSATEK marketer aims to bring 10 people onto their team. When the people you recruit sell, you earn a share. When their recruits sell, you earn too, down five levels.</p>
+    <table class="level-table">
+      <tr><td>Your own sales</td><td>10%</td></tr>
+      <tr><td>Level 1: the people you recruit</td><td>5%</td></tr>
+      <tr><td>Level 2: their recruits</td><td>4%</td></tr>
+      <tr><td>Level 3</td><td>3%</td></tr>
+      <tr><td>Level 4</td><td>2%</td></tr>
+      <tr><td>Level 5</td><td>1%</td></tr>
+    </table>
+    <p class="goal-note">You earn on first sales and on every renewal. Example: if someone four levels below you sells a GH₵5,000 yearly plan, you earn GH₵100 (2%), and again each year the customer renews. Commission is paid only on real product sales, never for signing people up.</p>
+  </div>
+
   <div id="apply-form-wrap">
     <div class="role-tabs">
-      <div class="role-tab active" data-role="sales_rep">Sales Rep</div>
-      <div class="role-tab" data-role="sales_manager">Sales Manager</div>
+      <div class="role-tab active" data-role="marketer">Marketer</div>
       <div class="role-tab" data-role="accountant_hr">Accountant / HR</div>
     </div>
 
@@ -117,10 +140,10 @@
         </select>
       </div>
 
-      <div class="field conditional-field" id="field-managerCode">
-        <label for="managerCode">Recruiting manager's code</label>
-        <input type="text" id="managerCode" placeholder="e.g. NAS0002">
-        <div class="hint">Given to you by the Sales Manager who invited you.</div>
+      <div class="field conditional-field" id="field-sponsorCode">
+        <label for="sponsorCode">Your sponsor's code</label>
+        <input type="text" id="sponsorCode" placeholder="e.g. NAS0002">
+        <div class="hint">The code of the marketer who recruited you. Starting a new team? Enter the invite code NYANSATEK gave you.</div>
       </div>
 
       <div class="field conditional-field" id="field-inviteCode">
@@ -147,7 +170,7 @@
     <div class="success-card">
       <span class="eyebrow">You're in</span>
       <h2 style="margin-top:10px;">Application approved.</h2>
-      <p style="color:var(--text-dim);margin-top:10px;">Your unique code is ready. Sales Reps: this is what customers enter at checkout to credit you. Sales Managers: share this as your recruiting code with people you bring on.</p>
+      <p style="color:var(--text-dim);margin-top:10px;">Your unique code is ready. Customers enter it at checkout to credit the sale to you, and the people you recruit enter it to join your team. Your goal: 10 recruits.</p>
       <div class="code-display" id="success-code">—</div>
       <p style="color:var(--text-faint);font-size:13px;">Sign in any time with the email and password you just set.</p>
       <a href="portal.html" class="btn btn-gold btn-block" style="margin-top:16px;">Go to Team Portal</a>
@@ -215,7 +238,7 @@
 </footer>
 
 <script>
-let selectedRole = 'sales_rep';
+let selectedRole = 'marketer';
 
 document.querySelectorAll('.role-tab').forEach(tab => {
   tab.addEventListener('click', () => {
@@ -227,31 +250,26 @@ document.querySelectorAll('.role-tab').forEach(tab => {
 });
 
 function updateConditionalFields() {
-  const mgrField = document.getElementById('field-managerCode');
-  const inviteField = document.getElementById('field-inviteCode');
-  mgrField.classList.toggle('show', selectedRole === 'sales_rep');
-  inviteField.classList.toggle('show', selectedRole === 'sales_manager' || selectedRole === 'accountant_hr');
-  document.getElementById('managerCode').required = selectedRole === 'sales_rep';
-  document.getElementById('inviteCode').required = selectedRole !== 'sales_rep';
+  const isMarketer = selectedRole === 'marketer';
+  document.getElementById('field-sponsorCode').classList.toggle('show', isMarketer);
+  document.getElementById('field-inviteCode').classList.toggle('show', !isMarketer);
+  document.getElementById('sponsorCode').required = isMarketer;
+  document.getElementById('inviteCode').required = !isMarketer;
 }
 
-// If someone arrives via a manager's shared link (?ref=CODE), pre-fill
-// and lock the manager code field, and default to the Sales Rep tab.
+// A marketer's shared link (?ref=CODE) pre-fills and locks the sponsor code.
 const params = new URLSearchParams(window.location.search);
 const refCode = params.get('ref');
 if (refCode) {
-  document.getElementById('managerCode').value = refCode;
-  document.getElementById('managerCode').readOnly = true;
+  document.getElementById('sponsorCode').value = refCode;
+  document.getElementById('sponsorCode').readOnly = true;
 }
 
-// If someone arrives via a Manager/Accountant-HR invite link (?invite=CODE),
-// pre-fill and lock the invite code field, and default to the Sales Manager
-// tab (the code works for either role, so leave both tabs selectable).
+// An invite link (?invite=CODE) pre-fills the invite code in both places: as the
+// sponsor code for a marketer starting a new team, and for Accountant / HR.
 const inviteCode = params.get('invite');
 if (inviteCode) {
-  document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
-  document.querySelector('.role-tab[data-role="sales_manager"]').classList.add('active');
-  selectedRole = 'sales_manager';
+  if (!refCode) document.getElementById('sponsorCode').value = inviteCode;
   document.getElementById('inviteCode').value = inviteCode;
   document.getElementById('inviteCode').readOnly = true;
 }
@@ -282,8 +300,8 @@ document.getElementById('apply-form').addEventListener('submit', async (e) => {
     region: document.getElementById('region').value,
     password,
   };
-  if (selectedRole === 'sales_rep') {
-    payload.managerCode = document.getElementById('managerCode').value.trim();
+  if (selectedRole === 'marketer') {
+    payload.sponsorCode = document.getElementById('sponsorCode').value.trim();
   } else {
     payload.inviteCode = document.getElementById('inviteCode').value.trim();
   }
