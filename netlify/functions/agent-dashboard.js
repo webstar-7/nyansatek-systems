@@ -9,6 +9,7 @@
 
 const { getAgentsClient } = require("./_supabase");
 const { getAuthenticatedAgent } = require("./_lib/agent-auth");
+const { classifyAll, thisMonth, totalsByState } = require("./_lib/payout");
 
 // A marketer's own sales, earnings from each of the 5 levels below them, and
 // their team by level. Used for marketers and for the master, who is a marketer too.
@@ -18,11 +19,14 @@ async function marketerData(jobsDb, agent) {
     .select("*")
     .eq("agent_id", agent.id)
     .order("created_at", { ascending: false });
-  const rows = commissions || [];
+  // payout_state: paid | ready | held | expired (the monthly GH₵500 sales rule, _lib/payout.js)
+  const rows = classifyAll(commissions || [], () => agent.role);
+  const byState = totalsByState(rows);
+  const month = thisMonth(rows);
 
   const sum = (list) => list.reduce((s, c) => s + Number(c.commission_amount || 0), 0);
-  const total = sum(rows);
-  const unpaid = sum(rows.filter((c) => c.status === "unpaid"));
+  const total = sum(rows.filter((c) => c.payout_state !== "expired"));
+  const unpaid = byState.ready + byState.held; // owed or still to be unlocked (expired not included)
   const ownSalesEarned = sum(rows.filter((c) => !c.level));
   const teamEarned = total - ownSalesEarned;
 
@@ -70,6 +74,7 @@ async function marketerData(jobsDb, agent) {
 
   return {
     commissions: rows, total, unpaid, ownSalesEarned, teamEarned, levels, teamSize, directRecruits,
+    readyToPay: byState.ready, held: byState.held, expired: byState.expired, month,
   };
 }
 
@@ -92,8 +97,12 @@ exports.handler = async (event) => {
         .select("*, sales_agents(full_name, code, role)")
         .order("created_at", { ascending: false });
 
-      const totalOwed = (allCommissions || []).filter((c) => c.status === "unpaid").reduce((s, c) => s + c.commission_amount, 0);
-      const totalPaid = (allCommissions || []).filter((c) => c.status === "paid").reduce((s, c) => s + c.commission_amount, 0);
+      const classified = classifyAll(allCommissions || [], (r) => r.sales_agents?.role);
+      const t = totalsByState(classified);
+      const totalOwed = t.ready; // ready to pay now
+      const totalPaid = t.paid;
+      const totalHeld = t.held;
+      const totalExpired = t.expired;
 
       let allAgents = null;
       let mine = {};
@@ -103,7 +112,7 @@ exports.handler = async (event) => {
         mine = await marketerData(jobsDb, agent); // the master sells, recruits and earns like any marketer
       }
 
-      return { statusCode: 200, body: JSON.stringify({ ok: true, agent, ...mine, allCommissions, totalOwed, totalPaid, allAgents }) };
+      return { statusCode: 200, body: JSON.stringify({ ok: true, agent, ...mine, allCommissions: classified, totalOwed, totalPaid, totalHeld, totalExpired, allAgents }) };
     }
 
     return { statusCode: 400, body: JSON.stringify({ error: "Unknown role" }) };

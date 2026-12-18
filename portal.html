@@ -27,6 +27,13 @@ table.dash-table tr:last-child td { border-bottom: none; }
 .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
 .tag.unpaid { background: rgba(217,108,95,0.15); color: #F0A99C; }
 .tag.paid { background: rgba(62,144,136,0.15); color: var(--teal); }
+.tag.ready { background: rgba(227,165,76,0.15); color: var(--gold); }
+.tag.held { background: rgba(255,255,255,0.07); color: var(--text-dim); }
+.tag.expired { background: rgba(217,108,95,0.15); color: #F0A99C; }
+.month-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; margin-bottom: 24px; }
+.month-card .bar { height: 8px; border-radius: 6px; background: rgba(255,255,255,0.07); overflow: hidden; margin: 10px 0 8px; }
+.month-card .bar i { display: block; height: 100%; background: var(--gold); border-radius: 6px; }
+.month-card.done .bar i { background: var(--teal); }
 .tag.active { background: rgba(62,144,136,0.15); color: var(--teal); }
 .tag.inactive { background: rgba(217,108,95,0.15); color: #F0A99C; }
 .section-title { font-size: 16px; font-weight: 600; margin: 32px 0 12px; }
@@ -264,6 +271,35 @@ function resetResourcesTab() {
 }
 
 const LEVEL_RATES = [10, 5, 4, 3, 2, 1]; // keep in step with netlify/functions/_lib/billing.js
+const FMT_DATE = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+// The monthly GH₵500 sales rule (netlify/functions/_lib/payout.js). Not shown to the master, who is exempt.
+function monthCard(data) {
+  const m = data.month;
+  if (!m || data.agent.role === 'master') return '';
+  const pct = Math.min(100, Math.round(100 * m.sales / m.minimum));
+  const short = Math.max(0, m.minimum - m.sales);
+  const msg = !m.ruleStarted
+    ? `From 1 January 2027, team commissions are paid in any month you make at least ${GH(m.minimum)} of new sales yourself. Your own 10% is always paid.`
+    : m.qualified
+      ? `Done for this month. Your held team commissions are unlocked and ready to pay.`
+      : `Sell ${GH(short)} more this month to unlock ${data.held ? GH(data.held) + ' of held' : 'your'} team commissions. Your own 10% is always paid.`;
+  return `
+    <div class="month-card ${m.qualified ? 'done' : ''}">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;">
+        <strong>This month's new sales</strong>
+        <span style="font-family:var(--font-mono);">${GH(m.sales)} of ${GH(m.minimum)}</span>
+      </div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div style="color:var(--text-dim);font-size:13px;">${msg}${data.expired ? ` <span style="color:#F0A99C;">${GH(data.expired)} has expired.</span>` : ''}</div>
+    </div>`;
+}
+
+function stateTag(r) {
+  const st = r.payout_state || r.status;
+  const label = st === 'held' && r.expires_on ? 'held until ' + FMT_DATE(r.expires_on) : st === 'unpaid' ? 'unpaid' : st;
+  return `<span class="tag ${st}">${E(label)}</span>`;
+}
 
 function renderMarketerDashboard(data) {
   const c = document.getElementById('dash-content');
@@ -277,9 +313,11 @@ function renderMarketerDashboard(data) {
       <button class="mini-btn" onclick="copyRecruitLink()">Copy</button>
     </div>
     <p style="color:var(--text-dim);font-size:13.5px;margin:-8px 0 24px;">Customers enter your code <strong style="color:var(--gold);font-family:var(--font-mono);">${E(data.agent.code)}</strong> at checkout to credit the sale to you. New marketers who join through your link join your team.</p>
+    ${monthCard(data)}
     <div class="stat-cards">
       <div class="stat-card"><div class="label">Total earned</div><div class="value">${GH(data.total)}</div></div>
-      <div class="stat-card"><div class="label">Unpaid</div><div class="value">${GH(data.unpaid)}</div></div>
+      <div class="stat-card"><div class="label">Ready to pay</div><div class="value">${GH(data.readyToPay)}</div></div>
+      <div class="stat-card"><div class="label">Held team commission</div><div class="value">${GH(data.held)}</div></div>
       <div class="stat-card"><div class="label">From your sales</div><div class="value">${GH(data.ownSalesEarned)}</div></div>
       <div class="stat-card"><div class="label">From your team</div><div class="value">${GH(data.teamEarned)}</div></div>
       <div class="stat-card"><div class="label">Team size</div><div class="value">${data.teamSize || 0}</div></div>
@@ -318,9 +356,10 @@ function financeHtml(data) {
   const isMaster = data.agent.role === 'master';
   return `
     <div class="stat-cards">
-      <div class="stat-card"><div class="label">Total unpaid</div><div class="value">${GH(data.totalOwed)}</div></div>
+      <div class="stat-card"><div class="label">Ready to pay</div><div class="value">${GH(data.totalOwed)}</div></div>
+      <div class="stat-card"><div class="label">Held (sales rule)</div><div class="value">${GH(data.totalHeld)}</div></div>
       <div class="stat-card"><div class="label">Total paid out</div><div class="value">${GH(data.totalPaid)}</div></div>
-      <div class="stat-card"><div class="label">Total commission events</div><div class="value">${(data.allCommissions||[]).length}</div></div>
+      <div class="stat-card"><div class="label">Expired to NYANSATEK</div><div class="value">${GH(data.totalExpired)}</div></div>
     </div>
     ${isMaster ? `
       <div class="section-title">Agents</div>
@@ -360,8 +399,8 @@ function commissionTable(rows, showMarkPaid) {
           <td>${r.level ? 'Level ' + r.level + ' team' : 'Own sale'}</td>
           <td>${GH(r.amount_paid)}</td>
           <td>${GH(r.commission_amount)}</td>
-          <td><span class="tag ${r.status}">${E(r.status)}</span></td>
-          ${showMarkPaid ? `<td><button class="mini-btn" onclick="toggleCommissionPaid('${r.id}',${r.status!=='paid'})">${r.status==='paid'?'Mark unpaid':'Mark paid'}</button></td>` : ''}
+          <td>${stateTag(r)}</td>
+          ${showMarkPaid ? `<td>${(r.payout_state === 'held' || r.payout_state === 'expired') ? '' : `<button class="mini-btn" onclick="toggleCommissionPaid('${r.id}',${r.status!=='paid'})">${r.status==='paid'?'Mark unpaid':'Mark paid'}</button>`}</td>` : ''}
         </tr>`).join('')}</tbody>
     </table>
   `;
