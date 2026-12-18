@@ -76,45 +76,49 @@ async function chargeMomo({ email, amountPesewas, phone, provider, reference }) 
   return { ok: res.ok && json.status, data: json.data, raw: json };
 }
 
-// ---- Commission generation: rep gets their %, their manager (if any) ----
-// ---- gets their own separate override % -- same reference, two rows, ----
-// ---- made possible by the (agent_id, reference) composite unique key. ----
+// ---- Commission generation: 5-level marketer network. ----
+// ---- The seller earns 10%, then each sponsor above them earns 5, 4, 3, 2 and 1% ----
+// ---- (25% in all), on first sales, renewals and upgrades alike. One row per ----
+// ---- agent, same reference, made possible by the (agent_id, reference) unique key, ----
+// ---- so a retried webhook cannot pay anyone twice. ----
+const LEVEL_RATES = [10, 5, 4, 3, 2, 1]; // index 0 = the seller, 1-5 = sponsors above them
+const MARKETER_ROLES = ["marketer", "sales_rep", "sales_manager"]; // the last two: pre-remodel rows
+
 async function generateCommissions(_jobsDb, { tenantProduct, tenantId, agentId, reference, plan, amountPaidGHS, eventType }) {
   if (!agentId) return; // no sales code was ever linked to this tenant -- nothing to attribute
   const jobsDb = getAgentsClient(); // agents + commissions live in nyansatek-misc (first arg kept for callers)
 
-  const { data: rep } = await jobsDb.from("sales_agents").select("*").eq("id", agentId).maybeSingle();
-  if (!rep || !rep.is_active) return;
+  const fetchAgent = async (id) => (await jobsDb.from("sales_agents").select("*").eq("id", id).maybeSingle()).data;
 
-  const repCommission = Math.round(amountPaidGHS * (rep.commission_rate / 100) * 100) / 100;
-  await jobsDb.from("sales_attributions").insert({
-    agent_id: rep.id,
-    reference,
-    product: tenantProduct,
-    plan,
-    amount_paid: amountPaidGHS,
-    commission_amount: repCommission,
-    event_type: eventType,
-    tenant_product: tenantProduct,
-    tenant_id: tenantId,
-  });
+  let current = await fetchAgent(agentId);
+  // Only an active marketer's code earns anything (a master's or accountant's code earns nothing).
+  if (!current || !current.is_active || !MARKETER_ROLES.includes(current.role)) return;
 
-  if (rep.manager_id) {
-    const { data: manager } = await jobsDb.from("sales_agents").select("*").eq("id", rep.manager_id).maybeSingle();
-    if (manager && manager.is_active) {
-      const managerCommission = Math.round(amountPaidGHS * (manager.commission_rate / 100) * 100) / 100;
-      await jobsDb.from("sales_attributions").insert({
-        agent_id: manager.id,
+  const seen = new Set();
+  for (let level = 0; current && level < LEVEL_RATES.length; level++) {
+    if (seen.has(current.id)) break; // guard against a sponsor loop in bad data
+    seen.add(current.id);
+
+    // An inactive sponsor is skipped (their share stays with NYANSATEK), but still counts as a level.
+    if (current.is_active && MARKETER_ROLES.includes(current.role)) {
+      const commission = Math.round(amountPaidGHS * (LEVEL_RATES[level] / 100) * 100) / 100;
+      const { error } = await jobsDb.from("sales_attributions").insert({
+        agent_id: current.id,
         reference,
         product: tenantProduct,
         plan,
         amount_paid: amountPaidGHS,
-        commission_amount: managerCommission,
+        commission_amount: commission,
         event_type: eventType,
         tenant_product: tenantProduct,
         tenant_id: tenantId,
+        level,
       });
+      if (error && error.code !== "23505") console.error(`Commission row failed (level ${level}):`, error);
     }
+
+    if (!current.manager_id) break; // top of this line: nobody above to pay
+    current = await fetchAgent(current.manager_id);
   }
 }
 

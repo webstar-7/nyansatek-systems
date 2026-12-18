@@ -4,9 +4,9 @@
    Body: { agentId, isActive: true|false }
 
    Master only -- deactivating blocks that agent's portal login
-   immediately and (for a Sales Manager) stops new reps from being
-   able to register under their code, without deleting their
-   history or existing commission records.
+   immediately, stops new marketers from registering under their
+   code and pauses their commissions (their share stays with
+   NYANSATEK), without deleting their history or existing records.
    ============================================================ */
 
 const { getAgentsClient } = require("./_supabase");

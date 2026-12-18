@@ -1,14 +1,16 @@
 /* ============================================================
    POST /.netlify/functions/register-agent
    Body: { role, fullName, email, phone, region, password,
-           inviteCode (Manager/Accountant only), managerCode (Rep only) }
+           sponsorCode (Marketer only), inviteCode (Accountant/HR only) }
 
    Zero human review, instant approval -- this IS the application
    process. Two gates keep it from being wide open:
-     - Sales Manager / Accountant-HR require MASTER_INVITE_CODE
-       (a private env var only Robert knows and hands out personally).
-     - Sales Rep requires an EXISTING active Sales Manager's own code,
-       which permanently links them to that manager's team.
+     - Marketer requires a sponsor: an EXISTING active marketer's own
+       code, which permanently places them under that marketer in the
+       5-level network. To start a new line at the top (no sponsor),
+       the MASTER_INVITE_CODE goes in the sponsor field instead.
+     - Accountant-HR requires MASTER_INVITE_CODE (a private env var
+       only Robert knows and hands out personally).
    Master itself is never created here -- there's only one, created
    directly, not through this form.
 
@@ -25,7 +27,9 @@ const REGION_CODES = {
   Volta: "VO", Western: "WE", "Western North": "WN",
 };
 
-const COMMISSION_RATES = { sales_rep: 10, sales_manager: 5, accountant_hr: 0 };
+// A marketer's own-sale rate; the sponsor shares (5/4/3/2/1%) live in _lib/billing.js.
+const COMMISSION_RATES = { marketer: 10, accountant_hr: 0 };
+const SPONSOR_ROLES = ["marketer", "sales_rep", "sales_manager"]; // the last two: pre-remodel rows
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
@@ -39,9 +43,10 @@ exports.handler = async (event) => {
     return { statusCode: 400, body: JSON.stringify({ error: "Invalid JSON" }) };
   }
 
-  const { role, fullName, email, phone, region, password, inviteCode, managerCode } = body;
+  const { role, fullName, email, phone, region, password, inviteCode } = body;
+  const sponsorCode = body.sponsorCode || body.managerCode; // managerCode: older form field name
 
-  if (!["sales_rep", "sales_manager", "accountant_hr"].includes(role)) {
+  if (!["marketer", "accountant_hr"].includes(role)) {
     return { statusCode: 400, body: JSON.stringify({ error: "Invalid role" }) };
   }
   if (!fullName || !email || !phone || !region || !password) {
@@ -59,25 +64,30 @@ exports.handler = async (event) => {
   try {
     let managerId = null;
 
-    if (role === "sales_manager" || role === "accountant_hr") {
+    if (role === "accountant_hr") {
       if (!inviteCode || inviteCode !== process.env.MASTER_INVITE_CODE) {
         return { statusCode: 403, body: JSON.stringify({ error: "Invalid invite code" }) };
       }
-    } else if (role === "sales_rep") {
-      if (!managerCode) {
-        return { statusCode: 400, body: JSON.stringify({ error: "A recruiting manager's code is required" }) };
+    } else {
+      if (!sponsorCode || !sponsorCode.trim()) {
+        return { statusCode: 400, body: JSON.stringify({ error: "Your sponsor's code is required" }) };
       }
-      const { data: manager } = await jobsDb
-        .from("sales_agents")
-        .select("*")
-        .eq("role", "sales_manager")
-        .ilike("code", managerCode.trim())
-        .eq("is_active", true)
-        .maybeSingle();
-      if (!manager) {
-        return { statusCode: 404, body: JSON.stringify({ error: "That manager code wasn't found or is inactive" }) };
+      const given = sponsorCode.trim();
+      if (process.env.MASTER_INVITE_CODE && given === process.env.MASTER_INVITE_CODE) {
+        managerId = null; // starts a new line at the top of the network
+      } else {
+        const { data: sponsor } = await jobsDb
+          .from("sales_agents")
+          .select("*")
+          .in("role", SPONSOR_ROLES)
+          .ilike("code", given)
+          .eq("is_active", true)
+          .maybeSingle();
+        if (!sponsor) {
+          return { statusCode: 404, body: JSON.stringify({ error: "That sponsor code wasn't found or is inactive" }) };
+        }
+        managerId = sponsor.id; // manager_id holds the sponsor
       }
-      managerId = manager.id;
     }
 
     // ---- generate the unique code first: N + region + global sequence ----
@@ -147,5 +157,6 @@ exports.handler = async (event) => {
    Also add MASTER_INVITE_CODE as a new Netlify environment variable
    on the storefront site -- pick your own private phrase, never
    share it publicly, hand it out personally to whoever you're
-   bringing on as a Sales Manager or Accountant/HR.
+   bringing on as an Accountant/HR, or as a marketer who starts a
+   new line at the top of the network (no sponsor above them).
    ============================================================ */
