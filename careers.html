@@ -21,9 +21,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 <style>
-.role-tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
-.role-tab { flex: 1; min-width: 140px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-card); cursor: pointer; text-align: center; font-size: 13.5px; font-weight: 600; color: var(--text-dim); transition: all 0.15s ease; }
-.role-tab.active { border-color: var(--gold); color: var(--gold); background: rgba(227,165,76,0.08); }
 .conditional-field { display: none; }
 .conditional-field.show { display: block; }
 .goal-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-bottom: 32px; }
@@ -105,10 +102,6 @@
   </div>
 
   <div id="apply-form-wrap">
-    <div class="role-tabs">
-      <div class="role-tab active" data-role="marketer">Marketer</div>
-      <div class="role-tab" data-role="accountant_hr">Accountant / HR</div>
-    </div>
 
     <div id="apply-error" class="status-msg error"></div>
 
@@ -140,16 +133,12 @@
         </select>
       </div>
 
-      <div class="field conditional-field" id="field-sponsorCode">
+      <div class="field" id="field-sponsorCode">
         <label for="sponsorCode">Your sponsor's code</label>
-        <input type="text" id="sponsorCode" placeholder="e.g. NAS0002">
-        <div class="hint">The code of the marketer who recruited you. Starting a new team? Enter the invite code NYANSATEK gave you.</div>
+        <input type="text" id="sponsorCode" placeholder="e.g. NAS0001" required>
+        <div class="hint">The code of the marketer who recruited you.</div>
       </div>
 
-      <div class="field conditional-field" id="field-inviteCode">
-        <label for="inviteCode">Invite code</label>
-        <input type="text" id="inviteCode" placeholder="Given to you personally by NYANSATEK">
-      </div>
 
       <div class="field-row">
         <div class="field">
@@ -238,42 +227,14 @@
 </footer>
 
 <script>
-let selectedRole = 'marketer';
-
-document.querySelectorAll('.role-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    selectedRole = tab.dataset.role;
-    updateConditionalFields();
-  });
-});
-
-function updateConditionalFields() {
-  const isMarketer = selectedRole === 'marketer';
-  document.getElementById('field-sponsorCode').classList.toggle('show', isMarketer);
-  document.getElementById('field-inviteCode').classList.toggle('show', !isMarketer);
-  document.getElementById('sponsorCode').required = isMarketer;
-  document.getElementById('inviteCode').required = !isMarketer;
-}
-
-// A marketer's shared link (?ref=CODE) pre-fills and locks the sponsor code.
+// This page is for marketers only. A marketer's shared link (?ref=CODE)
+// pre-fills and locks their code as the new marketer's sponsor.
 const params = new URLSearchParams(window.location.search);
 const refCode = params.get('ref');
 if (refCode) {
   document.getElementById('sponsorCode').value = refCode;
   document.getElementById('sponsorCode').readOnly = true;
 }
-
-// An invite link (?invite=CODE) pre-fills the invite code in both places: as the
-// sponsor code for a marketer starting a new team, and for Accountant / HR.
-const inviteCode = params.get('invite');
-if (inviteCode) {
-  if (!refCode) document.getElementById('sponsorCode').value = inviteCode;
-  document.getElementById('inviteCode').value = inviteCode;
-  document.getElementById('inviteCode').readOnly = true;
-}
-updateConditionalFields();
 
 document.getElementById('apply-form').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -293,18 +254,14 @@ document.getElementById('apply-form').addEventListener('submit', async (e) => {
   submitBtn.innerText = 'Submitting...';
 
   const payload = {
-    role: selectedRole,
+    role: 'marketer',
     fullName: document.getElementById('fullName').value.trim(),
     email: document.getElementById('email').value.trim(),
     phone: document.getElementById('phone').value.trim(),
     region: document.getElementById('region').value,
     password,
   };
-  if (selectedRole === 'marketer') {
-    payload.sponsorCode = document.getElementById('sponsorCode').value.trim();
-  } else {
-    payload.inviteCode = document.getElementById('inviteCode').value.trim();
-  }
+  payload.sponsorCode = document.getElementById('sponsorCode').value.trim();
 
   try {
     const res = await fetch('/.netlify/functions/register-agent', {

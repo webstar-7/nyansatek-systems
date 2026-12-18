@@ -1,7 +1,11 @@
 /* ============================================================
    POST /.netlify/functions/register-agent
    Body: { role, fullName, email, phone, region, password,
-           sponsorCode (Marketer only), inviteCode (Accountant/HR only) }
+           sponsorCode }
+
+   Marketers only: the sign-up page is the recruiting link, and the
+   Accountant/HR role is no longer created here (add one directly in
+   the database if ever needed).
 
    Zero human review, instant approval -- this IS the application
    process. Two gates keep it from being wide open:
@@ -9,8 +13,7 @@
        code, which permanently places them under that marketer in the
        5-level network. To start a new line at the top (no sponsor),
        the MASTER_INVITE_CODE goes in the sponsor field instead.
-     - Accountant-HR requires MASTER_INVITE_CODE (a private env var
-       only Robert knows and hands out personally).
+
    Master itself is never created here -- there's only one, created
    directly, not through this form.
 
@@ -28,7 +31,7 @@ const REGION_CODES = {
 };
 
 // A marketer's own-sale rate; the sponsor shares (5/4/3/2/1%) live in _lib/billing.js.
-const COMMISSION_RATES = { marketer: 10, accountant_hr: 0 };
+const COMMISSION_RATES = { marketer: 10 };
 // "master" too: Robert recruits marketers directly under himself with his own link.
 // The master is a marketer too, and earns on his team like any sponsor (see _lib/billing.js).
 const SPONSOR_ROLES = ["marketer", "master", "sales_rep", "sales_manager"]; // the last two: pre-remodel rows
@@ -48,7 +51,7 @@ exports.handler = async (event) => {
   const { role, fullName, email, phone, region, password, inviteCode } = body;
   const sponsorCode = body.sponsorCode || body.managerCode; // managerCode: older form field name
 
-  if (!["marketer", "accountant_hr"].includes(role)) {
+  if (role !== "marketer") {
     return { statusCode: 400, body: JSON.stringify({ error: "Invalid role" }) };
   }
   if (!fullName || !email || !phone || !region || !password) {
@@ -66,30 +69,24 @@ exports.handler = async (event) => {
   try {
     let managerId = null;
 
-    if (role === "accountant_hr") {
-      if (!inviteCode || inviteCode !== process.env.MASTER_INVITE_CODE) {
-        return { statusCode: 403, body: JSON.stringify({ error: "Invalid invite code" }) };
-      }
+    if (!sponsorCode || !sponsorCode.trim()) {
+      return { statusCode: 400, body: JSON.stringify({ error: "Your sponsor's code is required" }) };
+    }
+    const given = sponsorCode.trim();
+    if (process.env.MASTER_INVITE_CODE && given === process.env.MASTER_INVITE_CODE) {
+      managerId = null; // starts a new line at the top of the network
     } else {
-      if (!sponsorCode || !sponsorCode.trim()) {
-        return { statusCode: 400, body: JSON.stringify({ error: "Your sponsor's code is required" }) };
+      const { data: sponsor } = await jobsDb
+        .from("sales_agents")
+        .select("*")
+        .in("role", SPONSOR_ROLES)
+        .ilike("code", given)
+        .eq("is_active", true)
+        .maybeSingle();
+      if (!sponsor) {
+        return { statusCode: 404, body: JSON.stringify({ error: "That sponsor code wasn't found or is inactive" }) };
       }
-      const given = sponsorCode.trim();
-      if (process.env.MASTER_INVITE_CODE && given === process.env.MASTER_INVITE_CODE) {
-        managerId = null; // starts a new line at the top of the network
-      } else {
-        const { data: sponsor } = await jobsDb
-          .from("sales_agents")
-          .select("*")
-          .in("role", SPONSOR_ROLES)
-          .ilike("code", given)
-          .eq("is_active", true)
-          .maybeSingle();
-        if (!sponsor) {
-          return { statusCode: 404, body: JSON.stringify({ error: "That sponsor code wasn't found or is inactive" }) };
-        }
-        managerId = sponsor.id; // manager_id holds the sponsor
-      }
+      managerId = sponsor.id; // manager_id holds the sponsor
     }
 
     // ---- generate the unique code first: N + region + global sequence ----
