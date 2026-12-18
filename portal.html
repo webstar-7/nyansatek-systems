@@ -85,7 +85,7 @@ table.dash-table tr:last-child td { border-bottom: none; }
 <body>
 
 <div class="login-wrap" id="login-wrap">
-  <div class="card" style="background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;">
+  <div class="card" id="login-card" style="background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;">
     <h1 style="font-size:20px;margin-bottom:4px;">Team Portal</h1>
     <p style="color:var(--text-dim);font-size:13.5px;margin-bottom:20px;">Sign in with the email and password from your application.</p>
     <div id="login-error" class="status-msg error"></div>
@@ -93,6 +93,31 @@ table.dash-table tr:last-child td { border-bottom: none; }
       <div class="field"><label for="login-email">Email</label><input type="email" id="login-email" required></div>
       <div class="field"><label for="login-password">Password</label><input type="password" id="login-password" required></div>
       <button type="submit" class="btn btn-gold btn-block" id="login-submit">Sign In</button>
+    </form>
+    <p style="text-align:center;margin:16px 0 0;"><a href="#" id="forgot-link" style="color:var(--gold);font-size:13.5px;">Forgot password?</a></p>
+  </div>
+
+  <!-- Forgot password: ask for a reset link by email -->
+  <div class="card" id="forgot-card" style="display:none;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;">
+    <h1 style="font-size:20px;margin-bottom:4px;">Reset your password</h1>
+    <p style="color:var(--text-dim);font-size:13.5px;margin-bottom:20px;">Enter the email you sign in with, and we'll email you a link to set a new password.</p>
+    <div id="forgot-msg" class="status-msg"></div>
+    <form id="forgot-form">
+      <div class="field"><label for="forgot-email">Email</label><input type="email" id="forgot-email" required></div>
+      <button type="submit" class="btn btn-gold btn-block" id="forgot-submit">Send reset link</button>
+    </form>
+    <p style="text-align:center;margin:16px 0 0;"><a href="#" id="back-to-login" style="color:var(--gold);font-size:13.5px;">Back to sign in</a></p>
+  </div>
+
+  <!-- Set a new password: shown when they arrive from the reset email -->
+  <div class="card" id="reset-card" style="display:none;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;">
+    <h1 style="font-size:20px;margin-bottom:4px;">Set a new password</h1>
+    <p style="color:var(--text-dim);font-size:13.5px;margin-bottom:20px;">Choose a new password of at least 8 characters.</p>
+    <div id="reset-msg" class="status-msg"></div>
+    <form id="reset-form">
+      <div class="field"><label for="reset-password">New password</label><input type="password" id="reset-password" minlength="8" autocomplete="new-password" required></div>
+      <div class="field"><label for="reset-password2">Confirm new password</label><input type="password" id="reset-password2" minlength="8" autocomplete="new-password" required></div>
+      <button type="submit" class="btn btn-gold btn-block" id="reset-submit">Save and sign in</button>
     </form>
   </div>
 </div>
@@ -424,9 +449,88 @@ async function toggleAgentStatus(agentId, isActive) {
   await loadDashboard();
 }
 
+/* ---------- Forgot password ----------
+   1. "Forgot password?" -> they enter their email -> Supabase emails a one-time link.
+   2. The link brings them back here with #...type=recovery, signed in for the reset only.
+   3. They set a new password, then go straight to their dashboard.
+   The redirect address must be in Supabase > Authentication > URL Configuration > Redirect URLs. */
+function showCard(id) {
+  ['login-card', 'forgot-card', 'reset-card'].forEach(c => document.getElementById(c).style.display = c === id ? 'block' : 'none');
+}
+function setMsg(id, text, kind) {
+  const el = document.getElementById(id);
+  el.className = 'status-msg ' + kind + ' show';
+  el.innerText = text;
+}
+
+document.getElementById('forgot-link').addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById('forgot-email').value = document.getElementById('login-email').value.trim();
+  document.getElementById('forgot-msg').className = 'status-msg';
+  showCard('forgot-card');
+});
+document.getElementById('back-to-login').addEventListener('click', e => { e.preventDefault(); showCard('login-card'); });
+
+document.getElementById('forgot-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('forgot-submit');
+  btn.disabled = true; btn.innerText = 'Sending...';
+  try {
+    const { error } = await sb.auth.resetPasswordForEmail(document.getElementById('forgot-email').value.trim(), {
+      redirectTo: window.location.origin + '/portal.html',
+    });
+    if (error && /rate|too many|seconds/i.test(error.message || '')) {
+      setMsg('forgot-msg', 'Too many reset emails were asked for just now. Please wait a few minutes and try again.', 'error');
+    } else {
+      // Same answer whether or not the email has an account, so nobody can use this to check who does.
+      setMsg('forgot-msg', "If that email has a NYANSATEK account, a reset link is on its way. Check your inbox and spam folder. The link works once and expires in an hour.", 'info');
+    }
+  } catch (err) {
+    setMsg('forgot-msg', 'Could not reach the server. Check your internet connection and try again.', 'error');
+  } finally {
+    btn.disabled = false; btn.innerText = 'Send reset link';
+  }
+});
+
+document.getElementById('reset-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pw = document.getElementById('reset-password').value;
+  if (pw !== document.getElementById('reset-password2').value) { setMsg('reset-msg', 'The two passwords do not match.', 'error'); return; }
+  const btn = document.getElementById('reset-submit');
+  btn.disabled = true; btn.innerText = 'Saving...';
+  try {
+    const { data, error } = await sb.auth.updateUser({ password: pw });
+    if (error) {
+      setMsg('reset-msg', /different from the old/i.test(error.message || '') ? 'Please choose a password different from your old one.' : 'This reset link has expired or was already used. Go back and ask for a new one.', 'error');
+      return;
+    }
+    history.replaceState(null, '', location.pathname);
+    const { data: { session } } = await sb.auth.getSession();
+    accessToken = session.access_token;
+    showCard('login-card');
+    await loadDashboard();
+  } catch (err) {
+    setMsg('reset-msg', 'Could not reach the server. Check your internet connection and try again.', 'error');
+  } finally {
+    btn.disabled = false; btn.innerText = 'Save and sign in';
+  }
+});
+
+// Arriving from a reset email: the address ends in #...type=recovery (or an error if the link is old).
+const arrivedForReset = /type=recovery/.test(location.hash);
+const resetLinkError = /error_code=|error=/.test(location.hash) ? new URLSearchParams(location.hash.slice(1)) : null;
+sb.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') showCard('reset-card'); });
+
 // If already signed in from a previous visit, skip straight to the dashboard.
 (async () => {
+  if (resetLinkError) {
+    history.replaceState(null, '', location.pathname);
+    showCard('forgot-card');
+    setMsg('forgot-msg', 'That reset link has expired or was already used. Enter your email to get a new one.', 'error');
+    return;
+  }
   const { data: { session } } = await sb.auth.getSession();
+  if (arrivedForReset) { showCard('reset-card'); return; }
   if (session) { accessToken = session.access_token; await loadDashboard(); }
 })();
 </script>
