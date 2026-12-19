@@ -86,6 +86,11 @@ const CATALOG = {
     loginUrl: "https://webstar-7.github.io/pharmacy/",
     plans: BIZ_500,
   },
+  clinic: {
+    name: "NYANSATEK Clinic",
+    loginUrl: "https://webstar-7.github.io/clinic/",
+    plans: BIZ_500,
+  },
   rest: {
     name: "NYANSATEK Restaurant",
     loginUrl: "https://nyansatek.rest",
