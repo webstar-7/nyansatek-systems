@@ -76,6 +76,11 @@ const CATALOG = {
     loginUrl: "https://webstar-7.github.io/accounts/",
     plans: BIZ_500,
   },
+  hotel: {
+    name: "NYANSATEK Hotel & Lodge",
+    loginUrl: "https://webstar-7.github.io/hotel/",
+    plans: BIZ_500,
+  },
   rest: {
     name: "NYANSATEK Restaurant",
     loginUrl: "https://nyansatek.rest",
