@@ -95,6 +95,13 @@ table.dash-table tr:last-child td { border-bottom: none; }
 .deck-pdf { display: inline-flex; gap: 8px; flex-wrap: wrap; }
 .deck-pdf a { font-size: 13px; color: var(--gold); text-decoration: none; border: 1px solid rgba(227,165,76,0.45); border-radius: 999px; padding: 7px 14px; white-space: nowrap; }
 .deck-pdf a:hover { background: rgba(227,165,76,0.12); }
+/* marketing materials */
+.mk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+.mk-item { background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+.mk-item img { width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; display: block; background: #0D1320; }
+.mk-item b { font-size: 12.5px; }
+.mk-item .mk-acts { display: flex; gap: 6px; }
+.mk-item .mk-acts button { flex: 1; }
 /* clickable team names and the team panel */
 .member-link { background: none; border: 0; padding: 0; font: inherit; color: var(--gold); cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: rgba(227,165,76,0.4); text-underline-offset: 3px; }
 .member-link:hover { text-decoration-color: var(--gold); }
@@ -473,6 +480,14 @@ function renderMarketerDashboard(data) {
       </div>
       <p style="color:var(--text-faint);font-size:12px;margin:10px 0 0;">Slides not showing? Use <a href="assets/training/M1-M6-Plan.pdf" target="_blank" rel="noopener" style="color:var(--gold);">the PDF version</a>.</p>
     </div>
+    <div class="deck" id="mk">
+      <div class="deck-head"><div>
+        <div class="eyebrow" style="font-size:11px;">Marketing materials</div>
+        <h3>Flyers and a price list with your details on them</h3>
+        <p>Your name, phone and code ${E(data.agent.code)} are printed on each one, so customers who buy enter your code at checkout. Share them on WhatsApp or print them.</p>
+      </div></div>
+      <div class="mk-grid" id="mk-grid"></div>
+    </div>
     ${monthCard(data)}
     <div class="stat-cards">
       <div class="stat-card"><div class="label">Total earned</div><div class="value">${GH(data.total)}</div></div>
@@ -510,6 +525,7 @@ function renderMarketerDashboard(data) {
     <div class="section-title">Your commission history</div>
     ${commissionTable(data.commissions, false)}
   `;
+  try { drawMaterials(data.agent); } catch (e) { console.error(e); }
 }
 
 function financeHtml(data) {
@@ -754,6 +770,93 @@ sb.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') showCard
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+// marketing materials: flyers and a price list drawn with the marketer's own details, saved as images
+var MK_APPS = [
+  ['pricelist','All systems','Price list',null,'#E3A54C',[]],
+  ['school','NYANSATEK School','Run your school from one app','product-school',500,'#17264a',['Attendance at the gate, with SMS to parents','Fees, receipts and defaulter reminders','Scores, results and report cards','Teacher, parent and admin logins','Works on phone, tablet or PC']],
+  ['pos','NYANSATEK POS','Sell faster, never lose track of stock','product-pos',200,'#1a2e4a',['Fast checkout with printed or SMS receipts','Stock across stores and warehouse','Credit customers and suppliers','Cashier logins and daily reports','Works without internet']],
+  ['rest','NYANSATEK Restaurant','Orders, kitchen and menu in one place','product-rest',200,'#6b1f30',['Eat in, takeaway and delivery orders','Kitchen screen for your cooks','Menu with sold-out switches','Online orders through NYANSATEK Food','Sales and profit reports']],
+  ['gold','NYANSATEK Gold','Buy gold the way the market works','product-gold',500,'#2B2110',['Refined and Box pricing, calculated for you','Karat density chart built in','World gold price in USD and cedis','Daily cash float and balance','Stock on hand by type']],
+  ['hrms','NYANSATEK HRMS','Your staff, leave and payroll, sorted','product-hrms',500,'#0E4142',['Employee files and contracts','Leave requests and approvals','Clock-in and gate scanning','Payroll with payslips','A login for every employee']],
+  ['accounts','NYANSATEK Accounts','Proper books, without the headache','product-accounts',500,'#123a2e',['Journal entries that always balance','Chart of accounts and general ledger','Live trial balance','Profit and loss and balance sheet','Works without internet']],
+  ['hotel','NYANSATEK Hotel & Lodge','The front desk on one screen','product-hotel',500,'#22303f',['Room board: who is in, who is due','Bookings and deposits, no double booking','Meals and laundry added to the bill','Printed invoice at check-out','Cash, MoMo and card totals each day']],
+  ['pharmacy','NYANSATEK Pharmacy','Never sell an expired medicine','product-pharmacy',500,'#14472f',['Fast dispensing with receipts','Stock by batch and expiry date','Oldest batch sold first','Alerts before medicines expire','Reorder list before you run out']],
+  ['clinic','NYANSATEK Clinic','From check-in to payment','product-clinic',500,'#0c4a63',['Patient queue and appointments','Records with vitals and allergies','Printed prescriptions','Fees, payments and balances','Notes private to clinical staff']],
+  ['gym','NYANSATEK Gym','Members in, payments on time','product-gym',200,'#2d2a63',['Check members in by number','Expired members refused at the door','Plans, renewals and receipts','Walk-in day passes','Who is expiring this week']],
+  ['church','NYANSATEK Church & Association','Every member, every cedi, in order','product-church',200,'#4b2142',['Members and groups','Tithes, offerings and dues with receipts','Pledges and progress','Attendance at every service','Yearly giving statements']],
+  ['transport','NYANSATEK Transport','Sell seats, never twice','product-transport',200,'#11222b',['Seat booking on a seat map','Printed tickets and refunds','Trips and passenger manifests','Takings by clerk, cash and MoMo','Works without internet']]
+];
+var MK_KNOT = '<g fill="none" stroke="#D9A833" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 32C32 21 24 15 18 20C12 25 15 34 24 34C29 34 32 31 32 32C32 40 40 47 46 43"/><path d="M32 32C32 21 40 15 46 20C52 25 49 34 40 34C36.4 34 33.6 32.6 32.4 30.8M30.2 33.6C27 39 20 45 18 43"/></g>';
+function mkEsc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function mkWrap(text, max) { var w = String(text).split(' '), lines = [], cur = ''; w.forEach(function (x) { if ((cur + ' ' + x).trim().length > max) { lines.push(cur.trim()); cur = x; } else cur += ' ' + x; }); if (cur.trim()) lines.push(cur.trim()); return lines; }
+function mkFooter(a) {
+  var phone = a.phone ? ' \u00B7 ' + a.phone : '';
+  return '<rect x="0" y="1160" width="1080" height="190" fill="#E3A54C"/>' +
+    '<text x="70" y="1222" font-size="30" font-weight="700" fill="#14130F">Your NYANSATEK marketer</text>' +
+    '<text x="70" y="1272" font-size="40" font-weight="800" fill="#14130F">' + mkEsc(a.full_name + phone) + '</text>' +
+    '<text x="70" y="1318" font-size="28" fill="#14130F">Buy at nyansatek.systems and enter code ' + mkEsc(a.code) + ' at checkout</text>';
+}
+function mkHeader(color) {
+  return '<rect width="1080" height="1350" fill="#0D1320"/><rect width="1080" height="14" fill="' + color + '"/>' +
+    '<g transform="translate(70 62) scale(1.05)">' + MK_KNOT + '</g><text x="150" y="108" font-size="38" font-weight="800" fill="#F1ECE1" letter-spacing="3">NYANSATEK</text>';
+}
+function mkFlyerSVG(app, a) {
+  var name = app[1], tag = app[2], price = app[4], color = app[5], pts = app[6];
+  var nameLines = mkWrap(name.replace('NYANSATEK ', ''), 16), y = 280, out = mkHeader(color);
+  out += '<rect x="70" y="160" width="300" height="44" rx="22" fill="' + color + '" stroke="#E3A54C" stroke-width="2"/><text x="90" y="190" font-size="22" font-weight="700" fill="#E3A54C" letter-spacing="2">NYANSATEK SYSTEM</text>';
+  nameLines.forEach(function (l) { y += 100; out += '<text x="70" y="' + y + '" font-size="100" font-weight="800" fill="#F1ECE1">' + mkEsc(l) + '</text>'; });
+  y += 70; mkWrap(tag, 34).forEach(function (l) { out += '<text x="70" y="' + y + '" font-size="44" fill="#E3A54C">' + mkEsc(l) + '</text>'; y += 56; });
+  y += 44;
+  var gap = Math.min(74, Math.floor((960 - y) / pts.length));   // the price box sits just above the footer
+  pts.forEach(function (pt) { out += '<circle cx="86" cy="' + (y - 13) + '" r="10" fill="#E3A54C"/><text x="120" y="' + y + '" font-size="' + (gap < 66 ? 36 : 40) + '" fill="#F1ECE1">' + mkEsc(pt) + '</text>'; y += gap; });
+  y = 975;
+  var yr = price === 500 ? '5,000' : '2,000';
+  out += '<rect x="70" y="' + (y + 10) + '" width="940" height="150" rx="22" fill="' + color + '" stroke="rgba(227,165,76,.5)" stroke-width="2"/>' +
+    '<text x="105" y="' + (y + 82) + '" font-size="64" font-weight="800" fill="#F1ECE1">GH\u20B5' + price + '<tspan font-size="34" font-weight="600" fill="#BFC6D6"> /month</tspan></text>' +
+    '<text x="105" y="' + (y + 130) + '" font-size="30" fill="#BFC6D6">or GH\u20B5' + yr + ' a year \u00B7 no setup fee \u00B7 live the same day</text>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="Arial, Helvetica, sans-serif">' + out + mkFooter(a) + '</svg>';
+}
+function mkPriceSVG(a) {
+  var out = mkHeader('#E3A54C');
+  out += '<text x="70" y="226" font-size="72" font-weight="800" fill="#F1ECE1">Business systems</text><text x="70" y="282" font-size="38" fill="#E3A54C">Built for Ghana. Live the same day you pay.</text>';
+  var tiers = [[500, '5,000'], [200, '2,000']], y = 326, RH = 46;
+  tiers.forEach(function (t) {
+    var apps = MK_APPS.filter(function (x) { return x[4] === t[0]; });
+    out += '<rect x="70" y="' + y + '" width="940" height="' + (88 + apps.length * RH) + '" rx="22" fill="#141C2E" stroke="rgba(227,165,76,.35)" stroke-width="2"/>' +
+      '<text x="105" y="' + (y + 62) + '" font-size="46" font-weight="800" fill="#E3A54C">GH\u20B5' + t[0] + ' a month</text><text x="985" y="' + (y + 62) + '" font-size="30" fill="#BFC6D6" text-anchor="end">or GH\u20B5' + t[1] + ' a year</text>';
+    apps.forEach(function (x, i) { var yy = y + 112 + i * RH; out += '<text x="105" y="' + yy + '" font-size="31" font-weight="700" fill="#F1ECE1">' + mkEsc(x[1].replace('NYANSATEK ', '')) + '</text><text x="985" y="' + yy + '" font-size="24" fill="#BFC6D6" text-anchor="end">' + mkEsc(x[2]) + '</text>'; });
+    y += 88 + apps.length * RH + 22;
+  });
+  out += '<text x="70" y="' + (y + 18) + '" font-size="26" fill="#BFC6D6">Every staff login included \u00B7 phone, tablet or PC \u00B7 pay by MoMo or card</text>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="Arial, Helvetica, sans-serif">' + out + mkFooter(a) + '</svg>';
+}
+function mkSVG(id, a) { var app = MK_APPS.filter(function (x) { return x[0] === id; })[0]; return id === 'pricelist' ? mkPriceSVG(a) : mkFlyerSVG(app, a); }
+function mkPNG(svg) {
+  return new Promise(function (ok, fail) {
+    var img = new Image();
+    img.onload = function () { var c = document.createElement('canvas'); c.width = 1080; c.height = 1350; c.getContext('2d').drawImage(img, 0, 0); c.toBlob(function (b) { b ? ok(b) : fail(new Error('Could not make the image')); }, 'image/png'); };
+    img.onerror = function () { fail(new Error('Could not make the image')); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  });
+}
+function mkFileName(id) { return 'NYANSATEK ' + (id === 'pricelist' ? 'price list' : MK_APPS.filter(function (x) { return x[0] === id; })[0][1].replace('NYANSATEK ', '').replace('&', 'and')) + '.png'; }
+function drawMaterials(agent) {
+  var g = document.getElementById('mk-grid'); if (!g) return;
+  g.innerHTML = MK_APPS.map(function (x) {
+    return '<div class="mk-item"><img alt="' + mkEsc(x[1]) + ' flyer" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(mkSVG(x[0], agent)) + '"><b>' + mkEsc(x[0] === 'pricelist' ? 'Price list' : x[1].replace('NYANSATEK ', '')) + '</b>' +
+      '<div class="mk-acts"><button class="mini-btn" data-mk="save" data-id="' + x[0] + '">Save</button>' + (navigator.canShare ? '<button class="mini-btn" data-mk="share" data-id="' + x[0] + '">Share</button>' : '') + '</div></div>';
+  }).join('');
+  g.onclick = function (e) {
+    var b = e.target.closest('[data-mk]'); if (!b) return;
+    var id = b.dataset.id, name = mkFileName(id);
+    mkPNG(mkSVG(id, agent)).then(function (blob) {
+      var file = new File([blob], name, { type: 'image/png' });
+      if (b.dataset.mk === 'share' && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], title: name });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    }).catch(function (err) { if (err && err.name !== 'AbortError') alert(err.message); });
+  };
+}
 
 // training deck viewer
 var deckIdx = 1; var DECK_N = 13;
