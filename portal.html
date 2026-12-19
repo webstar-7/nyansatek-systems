@@ -465,10 +465,10 @@ function renderMarketerDashboard(data) {
           <a href="assets/training/M1-M6-Plan.pdf" download="NYANSATEK M1-M6 Plan.pdf">Download PDF</a>
         </div>
       </div>
-      <div class="deck-stage" id="deck-stage"><img id="deck-img" src="assets/training/m1-m6-${String(deckIdx).padStart(2,'0')}.jpg" alt="Slide ${deckIdx} of 12" width="1600" height="900"></div>
+      <div class="deck-stage" id="deck-stage"><img id="deck-img" src="assets/training/m1-m6-${String(deckIdx).padStart(2,'0')}.jpg" alt="Slide ${deckIdx} of ${DECK_N}" width="1600" height="900"></div>
       <div class="deck-nav">
         <button class="mini-btn" onclick="deckGo(-1)" aria-label="Previous slide">‹ Prev</button>
-        <span class="count" id="deck-count">${deckIdx} / 12</span>
+        <span class="count" id="deck-count">${deckIdx} / ${DECK_N}</span>
         <button class="mini-btn" onclick="deckGo(1)" aria-label="Next slide">Next ›</button>
       </div>
       <p style="color:var(--text-faint);font-size:12px;margin:10px 0 0;">Slides not showing? Use <a href="assets/training/M1-M6-Plan.pdf" target="_blank" rel="noopener" style="color:var(--gold);">the PDF version</a>.</p>
@@ -756,7 +756,7 @@ sb.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') showCard
 })();
 
 // training deck viewer
-var deckIdx = 1; var DECK_N = 12;
+var deckIdx = 1; var DECK_N = 13;
 function deckGo(d) {
   deckIdx = Math.min(DECK_N, Math.max(1, deckIdx + d));
   const img = document.getElementById('deck-img'); if (!img) return;
