@@ -72,6 +72,17 @@ const NYANSATEK_CATALOG = {
       yearly:   { label: "Yearly", price: 500000, cycle: "yearly", cycleLabel: "per year" }
     }
   },
+  // NYANSATEK Pharmacy: one of the business apps on the shared backend. The owner signs in with their email.
+  pharmacy: {
+    name: "NYANSATEK Pharmacy",
+    liveUrl: "https://webstar-7.github.io/pharmacy/",
+    loginBy: "email",
+    plans: {
+      // GH₵500 per month, GH₵5,000 per year. Keep in sync with _catalog.js.
+      standard: { label: "Monthly", price: 50000, cycle: "monthly", cycleLabel: "per month" },
+      yearly:   { label: "Yearly", price: 500000, cycle: "yearly", cycleLabel: "per year" }
+    }
+  },
   // The NYANSATEK Employee Management System. The owner signs in with their email, not a business name.
   hrms: {
     name: "NYANSATEK HRMS",
