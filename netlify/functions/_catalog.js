@@ -69,6 +69,12 @@ const BIZ_500 = {
   yearly:   { label: "Yearly", price: 500000, cycle: "yearly", paystackPlanCode: null },
 };
 
+// GH₵200/mo, GH₵2,000/yr: Gym, Church & Association and Transport.
+const BIZ_200 = {
+  standard: { label: "Monthly", price: 20000, cycle: "monthly", paystackPlanCode: null },
+  yearly:   { label: "Yearly", price: 200000, cycle: "yearly", paystackPlanCode: null },
+};
+
 const CATALOG = {
   // ---- business apps on the shared nyansatek-misc backend (see _provisioners/biz.js) ----
   accounts: {
@@ -90,6 +96,21 @@ const CATALOG = {
     name: "NYANSATEK Clinic",
     loginUrl: "https://webstar-7.github.io/clinic/",
     plans: BIZ_500,
+  },
+  gym: {
+    name: "NYANSATEK Gym",
+    loginUrl: "https://webstar-7.github.io/gym/",
+    plans: BIZ_200,
+  },
+  church: {
+    name: "NYANSATEK Church & Association",
+    loginUrl: "https://webstar-7.github.io/church/",
+    plans: BIZ_200,
+  },
+  transport: {
+    name: "NYANSATEK Transport",
+    loginUrl: "https://webstar-7.github.io/transport/",
+    plans: BIZ_200,
   },
   rest: {
     name: "NYANSATEK Restaurant",

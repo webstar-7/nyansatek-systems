@@ -94,6 +94,39 @@ const NYANSATEK_CATALOG = {
       yearly:   { label: "Yearly", price: 500000, cycle: "yearly", cycleLabel: "per year" }
     }
   },
+  // NYANSATEK Gym: one of the business apps on the shared backend. The owner signs in with their email.
+  gym: {
+    name: "NYANSATEK Gym",
+    liveUrl: "https://webstar-7.github.io/gym/",
+    loginBy: "email",
+    plans: {
+      // GH₵200 per month, GH₵2,000 per year. Keep in sync with _catalog.js.
+      standard: { label: "Monthly", price: 20000, cycle: "monthly", cycleLabel: "per month" },
+      yearly:   { label: "Yearly", price: 200000, cycle: "yearly", cycleLabel: "per year" }
+    }
+  },
+  // NYANSATEK Church & Association: one of the business apps on the shared backend. The owner signs in with their email.
+  church: {
+    name: "NYANSATEK Church & Association",
+    liveUrl: "https://webstar-7.github.io/church/",
+    loginBy: "email",
+    plans: {
+      // GH₵200 per month, GH₵2,000 per year. Keep in sync with _catalog.js.
+      standard: { label: "Monthly", price: 20000, cycle: "monthly", cycleLabel: "per month" },
+      yearly:   { label: "Yearly", price: 200000, cycle: "yearly", cycleLabel: "per year" }
+    }
+  },
+  // NYANSATEK Transport: one of the business apps on the shared backend. The owner signs in with their email.
+  transport: {
+    name: "NYANSATEK Transport",
+    liveUrl: "https://webstar-7.github.io/transport/",
+    loginBy: "email",
+    plans: {
+      // GH₵200 per month, GH₵2,000 per year. Keep in sync with _catalog.js.
+      standard: { label: "Monthly", price: 20000, cycle: "monthly", cycleLabel: "per month" },
+      yearly:   { label: "Yearly", price: 200000, cycle: "yearly", cycleLabel: "per year" }
+    }
+  },
   // The NYANSATEK Employee Management System. The owner signs in with their email, not a business name.
   hrms: {
     name: "NYANSATEK HRMS",
