@@ -16,9 +16,12 @@ const { getSupabaseFor, getJobsClient } = require("./_supabase");
 const { addCycle, generateCommissions } = require("./_lib/billing");
 const { corsHeaders, handlePreflight } = require("./_lib/cors");
 
+const { BIZ_APPS } = require("./_provisioners/biz");
 const TENANT_TABLES = { pos: "organizations", school: "institutions", hrms: "organizations" };
 // HRMS calls its status column `status`; POS and School call it `subscription_status`.
 const STATUS_COLUMN = { hrms: "status" };
+// The business apps (Accounts, Hotel & Lodge, ...): one shared table, status column `status`.
+for (const app of BIZ_APPS) { TENANT_TABLES[app] = "biz_orgs"; STATUS_COLUMN[app] = "status"; }
 
 exports.handler = async (event) => {
   const preflight = handlePreflight(event);
@@ -88,9 +91,17 @@ exports.handler = async (event) => {
 
     // Extend from the CURRENT due date, not today -- paying early tops
     // up the existing cycle rather than shifting it forward.
-    const newPaidThrough = addCycle(tenant.paid_through_date || new Date(), catalogPlan.cycle);
+    // A business app that had already been locked (more than 7 days past due) starts a fresh cycle today.
+    let from = tenant.paid_through_date || new Date();
+    if (BIZ_APPS.includes(tenantProduct) && tenant.paid_through_date && new Date(tenant.paid_through_date) < new Date(Date.now() - 7 * 864e5)) from = new Date();
+    const newPaidThrough = addCycle(from, catalogPlan.cycle);
     await db.from(table).update({ paid_through_date: newPaidThrough, [STATUS_COLUMN[tenantProduct] || "subscription_status"]: "active" }).eq("id", tenantId);
 
+    // the business apps keep the marketer on biz_billing, not on the business row
+    if (BIZ_APPS.includes(tenantProduct) && !tenant.sales_agent_id) {
+      const { data: bill } = await db.from("biz_billing").select("sales_agent_id").eq("org_id", tenantId).maybeSingle();
+      if (bill && bill.sales_agent_id) tenant.sales_agent_id = bill.sales_agent_id;
+    }
     if (tenant.sales_agent_id) {
       try {
         await generateCommissions(jobsDb, {

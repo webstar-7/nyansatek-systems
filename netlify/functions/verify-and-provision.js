@@ -30,7 +30,8 @@ const { provisionSchool } = require("./_provisioners/school");
 const { provisionGold } = require("./_provisioners/gold");
 const { provisionHRMS } = require("./_provisioners/hrms");
 
-const PROVISIONERS = { pos: provisionPOS, rest: provisionRest, school: provisionSchool, gold: provisionGold, hrms: provisionHRMS };
+const { BIZ_APPS, BIZ_PROVISIONERS } = require("./_provisioners/biz");
+const PROVISIONERS = { pos: provisionPOS, rest: provisionRest, school: provisionSchool, gold: provisionGold, hrms: provisionHRMS, ...BIZ_PROVISIONERS };
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
@@ -200,7 +201,13 @@ exports.handler = async (event) => {
     }
     if (matchedAgentId) billingUpdate.sales_agent_id = matchedAgentId;
 
-    if (order.product === "hrms") {
+    if (BIZ_APPS.includes(order.product)) {
+      // The business apps keep the plan on biz_orgs (which members can read) and the payment details in
+      // biz_billing (which they cannot), like HRMS. Their status column is `status`.
+      const { paid_through_date, subscription_status, ...paymentDetails } = billingUpdate;
+      await tenantDb.from("biz_orgs").update({ paid_through_date, status: subscription_status }).eq("id", tenant.id);
+      await tenantDb.from("biz_billing").update({ ...paymentDetails, updated_at: new Date().toISOString() }).eq("org_id", tenant.id);
+    } else if (order.product === "hrms") {
       // HRMS keeps the plan on the organization row (which its members can read) and the payment
       // details in hrms.org_billing (which they cannot). Its status column is `status`.
       const { paid_through_date, subscription_status, ...paymentDetails } = billingUpdate;
@@ -242,9 +249,12 @@ exports.handler = async (event) => {
     //     parents log in by email too) -- the slug isn't an email at
     //     all, and the field HTML5-validates as one.
     // School and HRMS sign in with the email; POS, Restaurant and Gold with the business name
-    const loginIdentifier = order.product === "school" || order.product === "hrms" ? order.email : order.businessName;
+    const loginIdentifier = order.product === "school" || order.product === "hrms" || BIZ_APPS.includes(order.product) ? order.email : order.businessName;
 
     let smsText = `Welcome to ${catalogProduct.name}! Login: ${catalogProduct.loginUrl} | User: ${loginIdentifier} | Pass: ${tempPassword}`;
+    // A business app bought with an email that already has a NYANSATEK login: the password is unchanged.
+    const shownPassword = tenant.existingLogin ? "The password you already use with this email" : tempPassword;
+    if (tenant.existingLogin) smsText = `Welcome to ${catalogProduct.name}! Login: ${catalogProduct.loginUrl} | User: ${loginIdentifier} | Use the password you already have for this email.`;
     // Businesses that signed up from their marketplace (see _provisioners/pos.js): say their listing is in review.
     if (tenant.marketListing) smsText += ` | Your ${tenant.marketListing.site} request is in review. Add your ${tenant.marketListing.vertical === "food" ? "dishes" : "products"} with photos meanwhile.`;
     await Promise.allSettled([
@@ -257,7 +267,7 @@ exports.handler = async (event) => {
           productName: catalogProduct.name,
           loginUrl: catalogProduct.loginUrl,
           username: loginIdentifier,
-          tempPassword,
+          tempPassword: shownPassword,
           marketListing: tenant.marketListing,
         }),
       }),
@@ -268,7 +278,7 @@ exports.handler = async (event) => {
       productName: catalogProduct.name,
       loginUrl: catalogProduct.loginUrl,
       username: loginIdentifier,
-      tempPassword,
+      tempPassword: shownPassword,
       tenantId: tenant.id,
     };
 

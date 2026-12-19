@@ -30,6 +30,9 @@ const PROJECTS = {
     key: process.env.SUPABASE_MISC_SERVICE_ROLE_KEY,
   },
 };
+// The business apps (Accounts, Hotel & Lodge, Church, Clinic, Gym, Pharmacy, Transport) share one
+// backend in nyansatek-misc: public.biz_orgs / biz_members / biz_billing / biz_records. No new keys needed.
+for (const app of require("./_provisioners/biz").BIZ_APPS) PROJECTS[app] = PROJECTS.misc;
 
 const clientCache = {};
 

@@ -63,7 +63,19 @@ const POS_PLANS = {
   yearly:   { label: "Yearly", price: 200000, cycle: "yearly", paystackPlanCode: "PLN_dkear4a4gtcs5lo" },
 };
 
+// GH₵500/mo, GH₵5,000/yr, the same as HRMS. Renewed from inside the app (Settings > Your plan).
+const BIZ_500 = {
+  standard: { label: "Monthly", price: 50000, cycle: "monthly", paystackPlanCode: null },
+  yearly:   { label: "Yearly", price: 500000, cycle: "yearly", paystackPlanCode: null },
+};
+
 const CATALOG = {
+  // ---- business apps on the shared nyansatek-misc backend (see _provisioners/biz.js) ----
+  accounts: {
+    name: "NYANSATEK Accounts",
+    loginUrl: "https://webstar-7.github.io/accounts/",
+    plans: BIZ_500,
+  },
   rest: {
     name: "NYANSATEK Restaurant",
     loginUrl: "https://nyansatek.rest",
