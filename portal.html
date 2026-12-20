@@ -821,7 +821,8 @@ function mkFlyerSVG(app, a) {
 function mkPriceSVG(a) {
   var out = mkHeader('#E3A54C');
   out += '<text x="70" y="226" font-size="72" font-weight="800" fill="#F1ECE1">Business systems</text><text x="70" y="282" font-size="38" fill="#E3A54C">Built for Ghana. Live the same day you pay.</text>';
-  var tiers = [[500, '5,000'], [200, '2,000']], y = 326, RH = 46;
+  var tiers = [[500, '5,000'], [200, '2,000']], y = 326, NAPPS = MK_APPS.filter(function (x) { return x[4] === 500 || x[4] === 200; }).length,
+    RH = Math.min(46, Math.floor((1110 - 326 - tiers.length * 110) / NAPPS));   // rows shrink as products are added, so the list never runs into the footer
   tiers.forEach(function (t) {
     var apps = MK_APPS.filter(function (x) { return x[4] === t[0]; });
     out += '<rect x="70" y="' + y + '" width="940" height="' + (88 + apps.length * RH) + '" rx="22" fill="#141C2E" stroke="rgba(227,165,76,.35)" stroke-width="2"/>' +
