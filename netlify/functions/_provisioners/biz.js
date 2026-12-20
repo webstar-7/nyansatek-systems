@@ -22,7 +22,7 @@
    too if this purchase created it.
    ============================================================ */
 
-const BIZ_APPS = ["accounts", "hotel", "church", "clinic", "gym", "pharmacy", "transport"];
+const BIZ_APPS = ["accounts", "hotel", "church", "clinic", "diagnostics", "gym", "pharmacy", "transport"];
 
 function makeBizProvisioner(app) {
   return async function provisionBiz({ supabase, business, credentials, catalogPlan, reference }) {

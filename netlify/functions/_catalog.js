@@ -97,6 +97,11 @@ const CATALOG = {
     loginUrl: "https://webstar-7.github.io/clinic/",
     plans: BIZ_500,
   },
+  diagnostics: {
+    name: "NYANSATEK Diagnostics",
+    loginUrl: "https://webstar-7.github.io/diagnostics/",
+    plans: BIZ_500,
+  },
   gym: {
     name: "NYANSATEK Gym",
     loginUrl: "https://webstar-7.github.io/gym/",
