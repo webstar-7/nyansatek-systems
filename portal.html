@@ -101,6 +101,12 @@ table.dash-table tr:last-child td { border-bottom: none; }
 .mk-item img { width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; display: block; background: #0D1320; }
 .mk-item b { font-size: 12.5px; }
 .mk-item .mk-acts { display: flex; gap: 6px; }
+.sr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+.sr-item { background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+.sr-item video { width: 100%; aspect-ratio: 9 / 16; border-radius: 6px; display: block; background: #0D1320; object-fit: cover; }
+.sr-item b { font-size: 12.5px; }
+.sr-item .mk-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.sr-tips { color: var(--text-dim); font-size: 13.5px; margin: 10px 0 0; padding-left: 18px; line-height: 1.6; }
 .mk-item .mk-acts button { flex: 1; }
 /* clickable team names and the team panel */
 .member-link { background: none; border: 0; padding: 0; font: inherit; color: var(--gold); cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: rgba(227,165,76,0.4); text-underline-offset: 3px; }
@@ -488,6 +494,24 @@ function renderMarketerDashboard(data) {
       </div></div>
       <div class="mk-grid" id="mk-grid"></div>
     </div>
+    <div class="deck" id="sr">
+      <div class="deck-head"><div>
+        <div class="eyebrow" style="font-size:11px;">Social media reels</div>
+        <h3>Reels for TikTok, Instagram, Facebook and WhatsApp Status</h3>
+        <p>Each reel ends with “Link in bio”. Put your own link in your bio, so everyone who buys through it is credited to you automatically.</p>
+      </div></div>
+      <div class="copy-link" style="margin-top:12px">
+        <span style="font-size:12px;color:var(--text-faint);">Your link for your bio:</span>
+        <input type="text" readonly value="${E(window.location.origin + '/go?ref=' + encodeURIComponent(data.agent.code))}" id="bio-link">
+        <button class="mini-btn" onclick="srCopy(document.getElementById('bio-link').value, this)">Copy</button>
+      </div>
+      <ul class="sr-tips">
+        <li>Put that link in your TikTok, Instagram and Facebook bio. On WhatsApp Status, paste it in the caption.</li>
+        <li>Post one reel every day or two. In TikTok or Instagram, add a trending sound and keep the voice on.</li>
+        <li>Each caption below already ends with your link. Tap <b>Copy caption</b> and paste it when you post.</li>
+      </ul>
+      <div class="sr-grid" id="sr-grid"></div>
+    </div>
     ${monthCard(data)}
     <div class="stat-cards">
       <div class="stat-card"><div class="label">Total earned</div><div class="value">${GH(data.total)}</div></div>
@@ -526,6 +550,7 @@ function renderMarketerDashboard(data) {
     ${commissionTable(data.commissions, false)}
   `;
   try { drawMaterials(data.agent); } catch (e) { console.error(e); }
+  try { drawReels(data.agent); } catch (e) { console.error(e); }
 }
 
 function financeHtml(data) {
@@ -857,6 +882,37 @@ function drawMaterials(agent) {
       if (b.dataset.mk === 'share' && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], title: name });
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
     }).catch(function (err) { if (err && err.name !== 'AbortError') alert(err.message); });
+  };
+}
+
+// social media reels: watch, save, share, and a caption that carries the marketer's own link
+var SR_REELS = [{"id": "pos", "title": "POS for shops", "caption": "Still writing your sales in a book? 📒\n\nNYANSATEK POS: sell in seconds with cash, MoMo or card, see what's running out before it does, and get your own online shop free. Every cashier has their own login, so every cedi is accounted for.\n\nGH₵200 a month. Works without internet.\n👉 {LINK}\n\n#Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #ShopOwner #RetailGhana #POS"}, {"id": "rest", "title": "Restaurant", "caption": "Orders getting lost between the counter and the kitchen? 🍛\n\nNYANSATEK Restaurant sends every order straight to the kitchen screen: eat in, takeaway or delivery. Sold out? Switch it off in one tap. Plus your own online menu.\n\nGH₵200 a month.\n👉 {LINK}\n\n#Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #RestaurantGhana #ChopBar #FoodBusiness"}, {"id": "school", "title": "School", "caption": "Do you know which students are absent today? 🏫\n\nNYANSATEK School: attendance class by class, parents can follow their child's attendance, and term grades and reports ready to print. Teachers see their classes; the head teacher sees the whole school.\n\nGH₵500 a month.\n👉 {LINK}\n\n#Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #SchoolsInGhana #Education #PrivateSchool"}, {"id": "gold", "title": "Gold", "caption": "Buying gold on paper and memory? ⚖️\n\nNYANSATEK Gold works out refined and box prices for you, balances your cash float against what you've paid out, and keeps every seller's history with receipts. With the world gold price in dollars and cedis on your screen.\n\nGH₵500 a month.\n👉 {LINK}\n\n#Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #GoldGhana #GoldDealer #Obuasi"}, {"id": "hrms", "title": "HRMS", "caption": "Who is at work today? Do you really know? 👥\n\nNYANSATEK HRMS: staff clock in and out, leave approved from your phone, and payroll with payslips, advances and loans. Plus ID cards and alerts before contracts expire.\n\nGH₵500 a month.\n👉 {LINK}\n\n#Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #HRGhana #Payroll #StaffManagement"}, {"id": "accounts", "title": "Accounts", "caption": "Does your business keep proper books? 📊\n\nNYANSATEK Accounts: every entry balances, a trial balance that always agrees, and profit and loss in one tap. Ready for your accountant, your bank and the tax office.\n\nGH₵500 a month.\n👉 {LINK}\n\n#Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #Accounting #Bookkeeping #SMEGhana"}, {"id": "hotel", "title": "Hotel & Lodge", "caption": "Is a room ever booked twice at your lodge? 🛏️\n\nNYANSATEK Hotel & Lodge: every room at a glance, deposits taken, no double bookings, and a clean invoice at check-out. Cash, MoMo and card counted every day.\n\nGH₵500 a month.\n👉 {LINK}\n\n#Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #HotelGhana #Guesthouse #Hospitality"}, {"id": "pharmacy", "title": "Pharmacy", "caption": "Expired medicine still on your shelf? 💊\n\nNYANSATEK Pharmacy: fast dispensing, the oldest batch sells first, and you're warned before anything expires. Prescription medicines need an Rx number.\n\nGH₵500 a month.\n👉 {LINK}\n\n#Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #PharmacyGhana #Chemist #HealthGhana"}, {"id": "clinic", "title": "Clinic", "caption": "Patients waiting with no idea who's next? 🩺\n\nNYANSATEK Clinic: a queue everyone can follow, vitals, diagnosis and prescription in one place, appointment reminders by text, and balances tracked.\n\nGH₵500 a month.\n👉 {LINK}\n\n#Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #ClinicGhana #HealthcareGhana"}, {"id": "diagnostics", "title": "Diagnostics", "caption": "Lab results still handwritten? 🧪\n\nNYANSATEK Diagnostics: request, bill and label every sample, High and Low flagged instantly, and every report approved before it leaves. Patients and doctors get a text when results are ready.\n\nGH₵500 a month.\n👉 {LINK}\n\n#Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #LabGhana #DiagnosticCentre #MedicalLab"}, {"id": "gym", "title": "Gym", "caption": "Expired members still walking into your gym? 🏋️\n\nNYANSATEK Gym: scan the membership card at the door, green for welcome, red for expired. Cards with photo and QR code, renewals, day passes and reminders by text.\n\nGH₵200 a month.\n👉 {LINK}\n\n#Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #GymGhana #Fitness #GymOwner"}, {"id": "church", "title": "Church & Association", "caption": "Can every member see what they've given this year? ⛪\n\nNYANSATEK Church & Association: every cedi with a receipt, pledges followed to the end, and attendance for every service. For churches, mosques and associations.\n\nGH₵200 a month.\n👉 {LINK}\n\n#Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #ChurchGhana #Association #Welfare"}, {"id": "transport", "title": "Transport", "caption": "Two passengers, one seat? 🚌\n\nNYANSATEK Transport: pick a seat on the map, a seat can only be sold once, the manifest printed for the driver, and takings by clerk every day.\n\nGH₵200 a month.\n👉 {LINK}\n\n#Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #TransportGhana #Station #Travel"}, {"id": "brand", "title": "All 13 systems", "caption": "Running your business on paper? 📄➡️📱\n\nThirteen NYANSATEK systems for Ghanaian businesses: shops, restaurants, schools, hotels, pharmacies, clinics, labs, gyms, churches, transport, gold, staff and accounts. They work without internet, with MoMo payments and texts to your customers.\n\nFind yours 👉 {LINK}\n\n#Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #Business #Entrepreneur"}, {"id": "earn", "title": "Earn as a marketer", "caption": "Want to earn selling software? 💰\n\nAs a NYANSATEK marketer you earn 10% on every sale you make, plus a share of your team's sales five levels deep. Thirteen products every business needs. Free to join. We train you.\n\nJoin 👉 {LINK} and tap Earn as a marketer.\n\n#Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #Jobs #EarnMoney #SalesJobsGhana"}];
+function srCopy(text, btn) {
+  var done = function () { var t = btn.innerText; btn.innerText = 'Copied'; setTimeout(function () { btn.innerText = t; }, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { prompt('Copy this:', text); });
+  else { prompt('Copy this:', text); }
+}
+function drawReels(agent) {
+  var g = document.getElementById('sr-grid'); if (!g) return;
+  var link = window.location.origin + '/go?ref=' + encodeURIComponent(agent.code);
+  g.innerHTML = SR_REELS.map(function (r) {
+    var f = 'assets/social/nyansatek-' + r.id;
+    return '<div class="sr-item"><video controls playsinline preload="none" poster="' + f + '.jpg"><source src="' + f + '.mp4" type="video/mp4"></video><b>' + mkEsc(r.title) + '</b>' +
+      '<div class="mk-acts"><a class="mini-btn" href="' + f + '.mp4" download="NYANSATEK ' + mkEsc(r.title).replace('&amp;', 'and') + '.mp4">Save</a>' +
+      (navigator.canShare ? '<button class="mini-btn" data-sr="share" data-id="' + r.id + '">Share</button>' : '') +
+      '<button class="mini-btn" data-sr="cap" data-id="' + r.id + '">Copy caption</button></div></div>';
+  }).join('');
+  g.onclick = function (e) {
+    var b = e.target.closest('[data-sr]'); if (!b) return;
+    var r = SR_REELS.filter(function (x) { return x.id === b.dataset.id; })[0], cap = r.caption.split('{LINK}').join(link);
+    if (b.dataset.sr === 'cap') return srCopy(cap, b);
+    b.disabled = true; b.innerText = 'Preparing\u2026';
+    fetch('assets/social/nyansatek-' + r.id + '.mp4').then(function (x) { return x.blob(); }).then(function (blob) {
+      var file = new File([blob], 'NYANSATEK ' + r.title.replace('&', 'and') + '.mp4', { type: 'video/mp4' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], text: cap });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+    }).catch(function (err) { if (err && err.name !== 'AbortError') alert(err.message); })
+      .then(function () { b.disabled = false; b.innerText = 'Share'; });
   };
 }
 
