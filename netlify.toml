@@ -28,3 +28,10 @@
 #                                                            the checkout refuses HRMS orders before payment)
 #   HUBTEL_CLIENT_ID / HUBTEL_CLIENT_SECRET / HUBTEL_SENDER_ID
 #   RESEND_API_KEY / EMAIL_FROM
+
+# Link-in-bio: short address for social media bios. nyansatek.systems/go?ref=CODE keeps the
+# marketer's code (Netlify passes the query string through on redirects).
+[[redirects]]
+  from = "/go"
+  to = "/links.html"
+  status = 301
