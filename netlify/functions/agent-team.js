@@ -12,7 +12,8 @@
 
    Returns the member, the path from the viewer down to them (for the
    breadcrumbs), and each of their recruits with their own sales and
-   how many people they have recruited. No emails or phone numbers.
+   how many people they have recruited. Phone numbers and emails are
+   included only for the master and Accountant/HR, who run the network.
    ============================================================ */
 
 const { getAgentsClient } = require("./_supabase");
@@ -20,6 +21,7 @@ const { getAuthenticatedAgent } = require("./_lib/agent-auth");
 
 const MAX_DEPTH = 5;
 const PUBLIC_FIELDS = "id, full_name, code, region, is_active, created_at, manager_id, role";
+const CONTACT_FIELDS = PUBLIC_FIELDS + ", phone, email";
 
 exports.handler = async (event) => {
   const { agent: viewer, error } = await getAuthenticatedAgent(event);
@@ -30,7 +32,9 @@ exports.handler = async (event) => {
 
   const db = getAgentsClient();
   try {
-    const { data: member } = await db.from("sales_agents").select(PUBLIC_FIELDS).eq("code", code).maybeSingle();
+    const seesContacts = viewer.role === "master" || viewer.role === "accountant_hr";
+    const FIELDS = seesContacts ? CONTACT_FIELDS : PUBLIC_FIELDS;
+    const { data: member } = await db.from("sales_agents").select(FIELDS).eq("code", code).maybeSingle();
     if (!member) return { statusCode: 404, body: JSON.stringify({ error: "Member not found" }) };
 
     // Walk up from the member towards the top, collecting the path.
@@ -61,7 +65,7 @@ exports.handler = async (event) => {
     // The member's recruits, with their own sales and their own recruit counts.
     const { data: recruits } = await db
       .from("sales_agents")
-      .select(PUBLIC_FIELDS)
+      .select(FIELDS)
       .eq("manager_id", member.id)
       .order("full_name");
     const ids = (recruits || []).map((r) => r.id);
@@ -94,6 +98,7 @@ exports.handler = async (event) => {
           region: member.region,
           is_active: member.is_active,
           joined: member.created_at,
+          ...(seesContacts ? { phone: member.phone || null, email: member.email || null } : {}),
           depth,
           saleCount: (memberSales || []).length,
           totalSales: (memberSales || []).reduce((t, x) => t + Number(x.amount_paid || 0), 0),
@@ -109,6 +114,7 @@ exports.handler = async (event) => {
             region: r.region,
             is_active: r.is_active,
             joined: r.created_at,
+            ...(seesContacts ? { phone: r.phone || null, email: r.email || null } : {}),
             saleCount: mine.length,
             totalSales: mine.reduce((t, x) => t + Number(x.amount_paid || 0), 0),
             recruits: grand.filter((x) => x.manager_id === r.id).length,

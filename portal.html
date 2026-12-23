@@ -384,6 +384,21 @@ function stateTag(r) {
   return `<span class="tag ${st}">${E(label)}</span>`;
 }
 
+// Phone (tap to call), WhatsApp and email for an agent; shown to the master and Accountant/HR only
+// (the server sends contacts to no one else).
+function waNum(p) { const d = String(p || '').replace(/\D/g, ''); return d.startsWith('0') && d.length === 10 ? '233' + d.slice(1) : d; }
+function contactHtml(a, compact) {
+  if (!a || (!a.phone && !a.email)) return '<span style="color:var(--text-faint);">\u2014</span>';
+  const ph = a.phone ? `<a href="tel:${E(a.phone)}" style="color:var(--text);white-space:nowrap;">${E(a.phone)}</a> <a href="https://wa.me/${waNum(a.phone)}" target="_blank" rel="noopener" title="WhatsApp" style="color:#25d366;font-weight:600;font-size:12px;">WhatsApp</a>` : '';
+  const em = a.email ? `<a href="mailto:${E(a.email)}" style="color:var(--text-dim);font-size:12.5px;">${E(a.email)}</a>` : '';
+  return compact ? [ph, em].filter(Boolean).join('<br>') : [ph, em].filter(Boolean).join(' \u00B7 ');
+}
+function joinedHtml(iso) {
+  if (!iso) return '\u2014';
+  const d = new Date(iso), days = (Date.now() - d) / 864e5;
+  return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) + (days < 7 ? ' <span class="tag active">New</span>' : '');
+}
+
 // A team member's name that opens their recruits in the team panel.
 function memberLink(m) {
   return `<button class="member-link" onclick="openMember('${E(m.code)}')">${E(m.full_name)}</button>`;
@@ -413,7 +428,9 @@ async function openMember(code) {
         <span style="font-family:var(--font-mono);color:var(--gold);">${E(m.code)}</span>
         ${levelNote ? ' \u00B7 ' + levelNote : ''}${m.region ? ' \u00B7 ' + E(m.region) : ''}
         \u00B7 <span class="tag ${m.is_active ? 'active' : 'inactive'}">${m.is_active ? 'Active' : 'Inactive'}</span>
+        \u00B7 Joined ${joinedHtml(m.joined)}
       </p>
+      ${(m.phone || m.email) ? `<p style="font-size:14px;margin:-12px 0 20px;">${contactHtml(m)}</p>` : ''}
       <div class="stat-cards" style="margin-bottom:22px;">
         <div class="stat-card"><div class="label">Their sales</div><div class="value">${m.saleCount}</div></div>
         <div class="stat-card"><div class="label">Sales value</div><div class="value">GH\u20B5${Math.round(m.totalSales).toLocaleString('en-US')}</div></div>
@@ -421,15 +438,17 @@ async function openMember(code) {
       </div>
       <div class="section-title" style="margin-top:0;">Who they recruited</div>
       <table class="dash-table">
-        <thead><tr><th>Name</th><th>Code</th><th>Their sales</th><th>Their recruits</th><th>Status</th></tr></thead>
+        <thead><tr><th>Name</th><th>Code</th>${d.recruits.some(r => r.phone || r.email) ? '<th>Contact</th>' : ''}<th>Joined</th><th>Their sales</th><th>Their recruits</th><th>Status</th></tr></thead>
         <tbody>${d.recruits.length ? d.recruits.map(r => `
           <tr>
             <td>${d.canOpenRecruits ? memberLink(r) : E(r.full_name)}</td>
             <td style="font-family:var(--font-mono);">${E(r.code)}</td>
+            ${d.recruits.some(x => x.phone || x.email) ? `<td>${contactHtml(r, true)}</td>` : ''}
+            <td style="white-space:nowrap;">${joinedHtml(r.joined)}</td>
             <td>${r.saleCount} sale(s) \u2014 ${GH(r.totalSales)}</td>
             <td>${r.recruits}</td>
             <td><span class="tag ${r.is_active ? 'active' : 'inactive'}">${r.is_active ? 'Active' : 'Inactive'}</span></td>
-          </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--text-faint);">No recruits yet.</td></tr>'}</tbody>
+          </tr>`).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--text-faint);">No recruits yet.</td></tr>'}</tbody>
       </table>
       ${d.canOpenRecruits ? '' : '<p style="color:var(--text-faint);font-size:12.5px;margin-top:8px;">This is level 5, the deepest level you earn on, so their recruits can\'t be opened from your account.</p>'}
     `;
@@ -565,11 +584,13 @@ function financeHtml(data) {
     ${isMaster ? `
       <div class="section-title">Agents</div>
       <table class="dash-table">
-        <thead><tr><th>Name</th><th>Code</th><th>Role</th><th>Sponsor</th><th>Region</th><th>Status</th><th></th></tr></thead>
+        <thead><tr><th>Name</th><th>Code</th><th>Contact</th><th>Joined</th><th>Role</th><th>Sponsor</th><th>Region</th><th>Status</th><th></th></tr></thead>
         <tbody>${(data.allAgents||[]).map(a => `
           <tr>
             <td>${a.role === 'accountant_hr' ? E(a.full_name) : memberLink(a)}</td>
             <td style="font-family:var(--font-mono);">${E(a.code)}</td>
+            <td>${contactHtml(a, true)}</td>
+            <td style="white-space:nowrap;">${joinedHtml(a.created_at)}</td>
             <td style="text-transform:capitalize;">${E((a.role||'').replace('_',' '))}</td>
             <td style="font-family:var(--font-mono);">${E(((data.allAgents||[]).find(x => x.id === a.manager_id) || {}).code || '\u2014')}</td>
             <td>${E(a.region||'\u2014')}</td>
