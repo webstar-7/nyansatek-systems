@@ -554,15 +554,17 @@ function renderMarketerDashboard(data) {
 
     <div class="section-title">People you recruited</div>
     <table class="dash-table">
-      <thead><tr><th>Name</th><th>Code</th><th>Their sales</th><th>Their recruits</th><th>Status</th></tr></thead>
+      <thead><tr><th>Name</th><th>Code</th><th>Contact</th><th>Joined</th><th>Their sales</th><th>Their recruits</th><th>Status</th></tr></thead>
       <tbody>${recruits.length ? recruits.map(r => `
         <tr>
           <td>${memberLink(r)}</td>
           <td style="font-family:var(--font-mono);">${E(r.code)}</td>
+          <td>${contactHtml(r, true)}</td>
+          <td style="white-space:nowrap;">${joinedHtml(r.joined)}</td>
           <td>${r.saleCount} sale(s) \u2014 ${GH(r.totalSales)}</td>
           <td>${r.recruits}</td>
           <td><span class="tag ${r.is_active?'active':'inactive'}">${r.is_active?'Active':'Inactive'}</span></td>
-        </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--text-faint);">No one yet \u2014 share your recruiting link above.</td></tr>'}</tbody>
+        </tr>`).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--text-faint);">No one yet \u2014 share your recruiting link above.</td></tr>'}</tbody>
     </table>
 
     <div class="section-title">Your commission history</div>

@@ -38,7 +38,7 @@ async function marketerData(jobsDb, agent) {
   for (let level = 1; level <= 5 && parentIds.length; level++) {
     const { data: members } = await jobsDb
       .from("sales_agents")
-      .select("id, full_name, code, region, is_active, created_at, manager_id")
+      .select(level === 1 ? "id, full_name, code, region, is_active, created_at, manager_id, phone, email" : "id, full_name, code, region, is_active, created_at, manager_id")
       .in("manager_id", parentIds)
       .order("full_name");
     const fresh = (members || []).filter((m) => !seen.has(m.id));
@@ -65,6 +65,9 @@ async function marketerData(jobsDb, agent) {
         code: d.code,
         region: d.region,
         is_active: d.is_active,
+        joined: d.created_at,
+        phone: d.phone || null, // their own recruits only: so they can support them
+        email: d.email || null,
         saleCount: sales.length,
         totalSales: sales.reduce((s, x) => s + Number(x.amount_paid || 0), 0),
         recruits: (theirRecruits || []).filter((x) => x.manager_id === d.id).length,

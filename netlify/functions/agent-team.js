@@ -12,8 +12,9 @@
 
    Returns the member, the path from the viewer down to them (for the
    breadcrumbs), and each of their recruits with their own sales and
-   how many people they have recruited. Phone numbers and emails are
-   included only for the master and Accountant/HR, who run the network.
+   how many people they have recruited. Phone numbers and emails go to the
+   master and Accountant/HR for everyone, and to a marketer only for the
+   people they recruited themselves (their level 1), so they can support them.
    ============================================================ */
 
 const { getAgentsClient } = require("./_supabase");
@@ -33,8 +34,8 @@ exports.handler = async (event) => {
   const db = getAgentsClient();
   try {
     const seesContacts = viewer.role === "master" || viewer.role === "accountant_hr";
-    const FIELDS = seesContacts ? CONTACT_FIELDS : PUBLIC_FIELDS;
-    const { data: member } = await db.from("sales_agents").select(FIELDS).eq("code", code).maybeSingle();
+    // contacts are read here but sent only where allowed (see canSee below)
+    const { data: member } = await db.from("sales_agents").select(CONTACT_FIELDS).eq("code", code).maybeSingle();
     if (!member) return { statusCode: 404, body: JSON.stringify({ error: "Member not found" }) };
 
     // Walk up from the member towards the top, collecting the path.
@@ -65,7 +66,7 @@ exports.handler = async (event) => {
     // The member's recruits, with their own sales and their own recruit counts.
     const { data: recruits } = await db
       .from("sales_agents")
-      .select(FIELDS)
+      .select(CONTACT_FIELDS)
       .eq("manager_id", member.id)
       .order("full_name");
     const ids = (recruits || []).map((r) => r.id);
@@ -88,6 +89,8 @@ exports.handler = async (event) => {
       .eq("level", 0);
 
     const depth = viewerAt === -1 ? null : viewerAt; // how many levels below the viewer
+    const canSee = (a) => seesContacts || a.manager_id === viewer.id; // own recruits only
+    const contact = (a) => (canSee(a) ? { phone: a.phone || null, email: a.email || null } : {});
     return {
       statusCode: 200,
       body: JSON.stringify({
@@ -98,7 +101,7 @@ exports.handler = async (event) => {
           region: member.region,
           is_active: member.is_active,
           joined: member.created_at,
-          ...(seesContacts ? { phone: member.phone || null, email: member.email || null } : {}),
+          ...contact(member),
           depth,
           saleCount: (memberSales || []).length,
           totalSales: (memberSales || []).reduce((t, x) => t + Number(x.amount_paid || 0), 0),
@@ -114,7 +117,7 @@ exports.handler = async (event) => {
             region: r.region,
             is_active: r.is_active,
             joined: r.created_at,
-            ...(seesContacts ? { phone: r.phone || null, email: r.email || null } : {}),
+            ...contact(r),
             saleCount: mine.length,
             totalSales: mine.reduce((t, x) => t + Number(x.amount_paid || 0), 0),
             recruits: grand.filter((x) => x.manager_id === r.id).length,
