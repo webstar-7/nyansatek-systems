@@ -79,42 +79,42 @@ const CATALOG = {
   // ---- business apps on the shared nyansatek-misc backend (see _provisioners/biz.js) ----
   accounts: {
     name: "NYANSATEK Accounts",
-    loginUrl: "https://webstar-7.github.io/accounts/",
+    loginUrl: "https://accounts.nyansatek.systems/",
     plans: BIZ_500,
   },
   hotel: {
     name: "NYANSATEK Hotel & Lodge",
-    loginUrl: "https://webstar-7.github.io/hotel/",
+    loginUrl: "https://hotel.nyansatek.systems/",
     plans: BIZ_500,
   },
   pharmacy: {
     name: "NYANSATEK Pharmacy",
-    loginUrl: "https://webstar-7.github.io/pharmacy/",
+    loginUrl: "https://pharmacy.nyansatek.systems/",
     plans: BIZ_500,
   },
   clinic: {
     name: "NYANSATEK Clinic",
-    loginUrl: "https://webstar-7.github.io/clinic/",
+    loginUrl: "https://clinic.nyansatek.systems/",
     plans: BIZ_500,
   },
   diagnostics: {
     name: "NYANSATEK Diagnostics",
-    loginUrl: "https://webstar-7.github.io/diagnostics/",
+    loginUrl: "https://diagnostics.nyansatek.systems/",
     plans: BIZ_500,
   },
   gym: {
     name: "NYANSATEK Gym",
-    loginUrl: "https://webstar-7.github.io/gym/",
+    loginUrl: "https://gym.nyansatek.systems/",
     plans: BIZ_200,
   },
   church: {
     name: "NYANSATEK Church & Association",
-    loginUrl: "https://webstar-7.github.io/church/",
+    loginUrl: "https://church.nyansatek.systems/",
     plans: BIZ_200,
   },
   transport: {
     name: "NYANSATEK Transport",
-    loginUrl: "https://webstar-7.github.io/transport/",
+    loginUrl: "https://transport.nyansatek.systems/",
     plans: BIZ_200,
   },
   rest: {

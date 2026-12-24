@@ -53,7 +53,7 @@ const NYANSATEK_CATALOG = {
   // NYANSATEK Accounts: one of the business apps on the shared backend. The owner signs in with their email.
   accounts: {
     name: "NYANSATEK Accounts",
-    liveUrl: "https://webstar-7.github.io/accounts/",
+    liveUrl: "https://accounts.nyansatek.systems/",
     loginBy: "email",
     plans: {
       // GH₵500 per month, GH₵5,000 per year. Keep in sync with _catalog.js.
@@ -64,7 +64,7 @@ const NYANSATEK_CATALOG = {
   // NYANSATEK Hotel & Lodge: one of the business apps on the shared backend. The owner signs in with their email.
   hotel: {
     name: "NYANSATEK Hotel & Lodge",
-    liveUrl: "https://webstar-7.github.io/hotel/",
+    liveUrl: "https://hotel.nyansatek.systems/",
     loginBy: "email",
     plans: {
       // GH₵500 per month, GH₵5,000 per year. Keep in sync with _catalog.js.
@@ -75,7 +75,7 @@ const NYANSATEK_CATALOG = {
   // NYANSATEK Pharmacy: one of the business apps on the shared backend. The owner signs in with their email.
   pharmacy: {
     name: "NYANSATEK Pharmacy",
-    liveUrl: "https://webstar-7.github.io/pharmacy/",
+    liveUrl: "https://pharmacy.nyansatek.systems/",
     loginBy: "email",
     plans: {
       // GH₵500 per month, GH₵5,000 per year. Keep in sync with _catalog.js.
@@ -86,7 +86,7 @@ const NYANSATEK_CATALOG = {
   // NYANSATEK Clinic: one of the business apps on the shared backend. The owner signs in with their email.
   clinic: {
     name: "NYANSATEK Clinic",
-    liveUrl: "https://webstar-7.github.io/clinic/",
+    liveUrl: "https://clinic.nyansatek.systems/",
     loginBy: "email",
     plans: {
       // GH₵500 per month, GH₵5,000 per year. Keep in sync with _catalog.js.
@@ -97,7 +97,7 @@ const NYANSATEK_CATALOG = {
   // NYANSATEK Diagnostics: one of the business apps on the shared backend. The owner signs in with their email.
   diagnostics: {
     name: "NYANSATEK Diagnostics",
-    liveUrl: "https://webstar-7.github.io/diagnostics/",
+    liveUrl: "https://diagnostics.nyansatek.systems/",
     loginBy: "email",
     plans: {
       // GH₵500 per month, GH₵5,000 per year. Keep in sync with _catalog.js.
@@ -108,7 +108,7 @@ const NYANSATEK_CATALOG = {
   // NYANSATEK Gym: one of the business apps on the shared backend. The owner signs in with their email.
   gym: {
     name: "NYANSATEK Gym",
-    liveUrl: "https://webstar-7.github.io/gym/",
+    liveUrl: "https://gym.nyansatek.systems/",
     loginBy: "email",
     plans: {
       // GH₵200 per month, GH₵2,000 per year. Keep in sync with _catalog.js.
@@ -119,7 +119,7 @@ const NYANSATEK_CATALOG = {
   // NYANSATEK Church & Association: one of the business apps on the shared backend. The owner signs in with their email.
   church: {
     name: "NYANSATEK Church & Association",
-    liveUrl: "https://webstar-7.github.io/church/",
+    liveUrl: "https://church.nyansatek.systems/",
     loginBy: "email",
     plans: {
       // GH₵200 per month, GH₵2,000 per year. Keep in sync with _catalog.js.
@@ -130,7 +130,7 @@ const NYANSATEK_CATALOG = {
   // NYANSATEK Transport: one of the business apps on the shared backend. The owner signs in with their email.
   transport: {
     name: "NYANSATEK Transport",
-    liveUrl: "https://webstar-7.github.io/transport/",
+    liveUrl: "https://transport.nyansatek.systems/",
     loginBy: "email",
     plans: {
       // GH₵200 per month, GH₵2,000 per year. Keep in sync with _catalog.js.

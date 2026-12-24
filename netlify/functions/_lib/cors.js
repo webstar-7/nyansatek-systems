@@ -12,6 +12,14 @@ const ALLOWED_ORIGINS = [
   "https://nyansatek.space",  // NYANSATEK HRMS: renewals from Settings > Your plan
   "https://nyansatek.systems",
   "https://webstar-7.github.io",  // the business apps (Accounts, Hotel & Lodge, ...): renewals from Settings > Your plan
+  "https://accounts.nyansatek.systems",
+  "https://hotel.nyansatek.systems",
+  "https://pharmacy.nyansatek.systems",
+  "https://clinic.nyansatek.systems",
+  "https://diagnostics.nyansatek.systems",
+  "https://gym.nyansatek.systems",
+  "https://church.nyansatek.systems",
+  "https://transport.nyansatek.systems",
 ];
 
 function corsHeaders(origin) {
