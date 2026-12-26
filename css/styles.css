@@ -819,3 +819,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, .plan-option:focus-w
 .quote blockquote p { color: var(--text); font-size: 16px; line-height: 1.65; }
 .quote figcaption { margin-top: auto; color: var(--text-dim); font-size: 14px; }
 .quote figcaption strong { color: var(--text); font-weight: 600; }
+
+/* "Ghana only for now" notes for visitors outside Ghana (js/country.js shows them) */
+.gh-soon { color: var(--gold); font-size: 0.85em; font-weight: 500; white-space: nowrap; }
+.gh-soon[hidden], .gh-soon-note[hidden] { display: none; }
+.gh-soon-note, .section-head p.gh-soon-note { color: var(--gold); margin-top: 10px; }
+.price .gh-soon { display: block; color: var(--gold); margin-top: 4px; }
