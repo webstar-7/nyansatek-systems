@@ -11,7 +11,7 @@
    up. This matches the "early renewal" rule agreed for this project.
    ============================================================ */
 
-const { CATALOG } = require("./_catalog");
+const { CATALOG, isAcceptedPrice } = require("./_catalog");
 const { getSupabaseFor, getJobsClient } = require("./_supabase");
 const { addCycle, generateCommissions } = require("./_lib/billing");
 const { corsHeaders, handlePreflight } = require("./_lib/cors");
@@ -72,7 +72,9 @@ exports.handler = async (event) => {
     const verifyJson = await verifyRes.json();
     const txn = verifyJson.data;
 
-    const isValid = verifyJson.status === true && txn && txn.status === "success" && txn.currency === "GHS" && txn.amount === catalogPlan.price;
+    // the current price, or the pre-2027 price during the grace period (an app still cached on an old version)
+    const isValid = verifyJson.status === true && txn && txn.status === "success" && txn.currency === "GHS" && isAcceptedPrice(tenantProduct, tenant.plan_key, txn.amount);
+    const paidGHS = isValid ? txn.amount / 100 : catalogPlan.price / 100;
 
     await jobsDb.from("subscription_renewals").insert({
       tenant_product: tenantProduct,
@@ -80,7 +82,7 @@ exports.handler = async (event) => {
       reference,
       event_type: "renewal",
       channel: txn && txn.channel === "card" ? "card" : "momo",
-      amount: catalogPlan.price / 100,
+      amount: paidGHS,
       status: isValid ? "success" : "failed",
       error: isValid ? null : `verification failed: paystack_amount=${txn && txn.amount} expected=${catalogPlan.price}`,
     });
@@ -110,7 +112,7 @@ exports.handler = async (event) => {
           agentId: tenant.sales_agent_id,
           reference,
           plan: tenant.plan_key,
-          amountPaidGHS: catalogPlan.price / 100,
+          amountPaidGHS: paidGHS, // commission on what was actually paid
           eventType: "renewal",
         });
       } catch (commissionErr) {

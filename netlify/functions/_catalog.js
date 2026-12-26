@@ -27,20 +27,10 @@
    with no incentive to move to a tier that actually reflects their
    size, undercutting the entire tiered structure below it.
 
-   paystackPlanCode: all 14 plans now created in the Paystack Dashboard
-   (Payments -> Plans) and confirmed live -- codes below were read off
-   a dashboard screenshot; worth a quick copy-paste verification
-   against the real dashboard rather than trusting this transcription
-   blindly, though nothing in the current one-time-payment renewal
-   flow actually reads this field yet (only `price` is verified) -- it
-   only matters once/if real Paystack Card Subscriptions get built on
-   top of these.
+   paystackPlanCode: see "2027 PRICE CHANGE" below. It IS read: a card
+   payment at checkout subscribes the card to that Paystack Plan.
 
-   Gold: GH₵199/mo, GH₵1,990/yr. The paystackPlanCode values below
-   are still placeholders -- create matching Plans in the Paystack
-   dashboard and paste the real codes in here (same as the 14 School
-   codes above were done). Nothing in the current one-time-payment
-   flow reads that field; only `price` is verified.
+   Gold: GH₵199/mo, GH₵1,990/yr. No Paystack Plans yet.
 
    HRMS ("hrms", nyansatek.space): the NYANSATEK Employee Management
    System, in its own Supabase project (nyansatek-hrms). GH₵199/mo,
@@ -58,9 +48,34 @@
    "pos"), so "rest" only exists as a checkout product.
    ================================================================ */
 
+/* ---- 2027 PRICE CHANGE: two safety rules (added with Phase 1) ----
+   1. paystackPlanCode is null everywhere. When set, a CARD payment at
+      checkout (or a card monthly->yearly upgrade) subscribes the card to
+      that Paystack Plan, and Paystack then charges the PLAN's stored
+      amount on every renewal. The POS and School Plans in the Paystack
+      dashboard still carry the pre-2027 amounts, so a card customer
+      would pay the new price today and be auto-charged the old one next
+      cycle. With null, card customers renew from inside the app. To turn
+      card subscriptions back on, create new Plans at the new amounts
+      and paste their codes here. Old codes, for reference:
+        POS PLN_ez02qfzpibedqdc (monthly) / PLN_dkear4a4gtcs5lo (yearly)
+        School monthly PLN_bcjf15xnpn0gi1k, yearly_300 PLN_rxdsv75rd07wbtf,
+        500 PLN_oozs5ekdidbpwtq, 800 PLN_eitxxlbe4rnfnn8, 1000 PLN_y4axcsjww832hnb,
+        1500 PLN_uo91nehe3ntpbk8, 2000 PLN_f2dglqfekpe1zi8, 2500 PLN_t7dnk8ju82p9hv0,
+        3000 PLN_yjsyequiszhtxj2, 3500 PLN_jaocxu7w3isr0mo, 4000 PLN_3to649nkq1zjrfz,
+        4500 PLN_k6gnd0l7yi8e25z
+   2. The pre-2027 prices (LEGACY at the bottom) are still ACCEPTED until
+      LEGACY_UNTIL, through acceptedPrices()/isAcceptedPrice(): a customer
+      whose phone still runs a cached older app, or whose checkout page
+      loaded before the change, pays the old amount and must still be
+      served -- otherwise Paystack takes the money and verification
+      rejects it. Nothing ever CHARGES a legacy price: automatic MoMo
+      renewals always use the current price.
+   ============================================================ */
+
 const POS_PLANS = {
-  standard: { label: "Monthly", price: 9900, cycle: "monthly", paystackPlanCode: "PLN_ez02qfzpibedqdc" },
-  yearly:   { label: "Yearly", price: 99000, cycle: "yearly", paystackPlanCode: "PLN_dkear4a4gtcs5lo" },
+  standard: { label: "Monthly", price: 9900, cycle: "monthly", paystackPlanCode: null },
+  yearly:   { label: "Yearly", price: 99000, cycle: "yearly", paystackPlanCode: null },
 };
 
 // GH₵199/mo, GH₵1,990/yr, the same as HRMS. Renewed from inside the app (Settings > Your plan).
@@ -131,18 +146,18 @@ const CATALOG = {
     name: "NYANSATEK School",
     loginUrl: "https://nyansatek.school",
     plans: {
-      monthly:     { label: "Monthly — up to 300 students",   price: 19900,   cycle: "monthly", studentCap: 300,  includesSms: 3000,   paystackPlanCode: "PLN_bcjf15xnpn0gi1k" },
-      yearly_300:  { label: "Yearly — up to 300 students",    price: 199000,  cycle: "yearly",  studentCap: 300,  includesSms: 3000,   paystackPlanCode: "PLN_rxdsv75rd07wbtf" },
-      yearly_500:  { label: "Yearly — up to 500 students",    price: 319000,  cycle: "yearly",  studentCap: 500,  includesSms: 5000,  paystackPlanCode: "PLN_oozs5ekdidbpwtq" },
-      yearly_800:  { label: "Yearly — up to 800 students",    price: 479000, cycle: "yearly",  studentCap: 800,  includesSms: 8000,  paystackPlanCode: "PLN_eitxxlbe4rnfnn8" },
-      yearly_1000: { label: "Yearly — up to 1,000 students",  price: 599000, cycle: "yearly",  studentCap: 1000, includesSms: 10000,  paystackPlanCode: "PLN_y4axcsjww832hnb" },
-      yearly_1500: { label: "Yearly — up to 1,500 students",  price: 799000, cycle: "yearly",  studentCap: 1500, includesSms: 15000,  paystackPlanCode: "PLN_uo91nehe3ntpbk8" },
-      yearly_2000: { label: "Yearly — up to 2,000 students",  price: 999000, cycle: "yearly",  studentCap: 2000, includesSms: 20000,  paystackPlanCode: "PLN_f2dglqfekpe1zi8" },
-      yearly_2500: { label: "Yearly — up to 2,500 students",  price: 1199000, cycle: "yearly",  studentCap: 2500, includesSms: 25000,  paystackPlanCode: "PLN_t7dnk8ju82p9hv0" },
-      yearly_3000: { label: "Yearly — up to 3,000 students",  price: 1399000, cycle: "yearly",  studentCap: 3000, includesSms: 30000,  paystackPlanCode: "PLN_yjsyequiszhtxj2" },
-      yearly_3500: { label: "Yearly — up to 3,500 students",  price: 1599000, cycle: "yearly",  studentCap: 3500, includesSms: 35000,  paystackPlanCode: "PLN_jaocxu7w3isr0mo" },
-      yearly_4000: { label: "Yearly — up to 4,000 students",  price: 1799000, cycle: "yearly",  studentCap: 4000, includesSms: 40000, paystackPlanCode: "PLN_3to649nkq1zjrfz" },
-      yearly_4500: { label: "Yearly — up to 4,500 students",  price: 1999000, cycle: "yearly",  studentCap: 4500, includesSms: 45000, paystackPlanCode: "PLN_k6gnd0l7yi8e25z" },
+      monthly:     { label: "Monthly — up to 300 students",   price: 19900,   cycle: "monthly", studentCap: 300,  includesSms: 3000,   paystackPlanCode: null },
+      yearly_300:  { label: "Yearly — up to 300 students",    price: 199000,  cycle: "yearly",  studentCap: 300,  includesSms: 3000,   paystackPlanCode: null },
+      yearly_500:  { label: "Yearly — up to 500 students",    price: 319000,  cycle: "yearly",  studentCap: 500,  includesSms: 5000,  paystackPlanCode: null },
+      yearly_800:  { label: "Yearly — up to 800 students",    price: 479000, cycle: "yearly",  studentCap: 800,  includesSms: 8000,  paystackPlanCode: null },
+      yearly_1000: { label: "Yearly — up to 1,000 students",  price: 599000, cycle: "yearly",  studentCap: 1000, includesSms: 10000,  paystackPlanCode: null },
+      yearly_1500: { label: "Yearly — up to 1,500 students",  price: 799000, cycle: "yearly",  studentCap: 1500, includesSms: 15000,  paystackPlanCode: null },
+      yearly_2000: { label: "Yearly — up to 2,000 students",  price: 999000, cycle: "yearly",  studentCap: 2000, includesSms: 20000,  paystackPlanCode: null },
+      yearly_2500: { label: "Yearly — up to 2,500 students",  price: 1199000, cycle: "yearly",  studentCap: 2500, includesSms: 25000,  paystackPlanCode: null },
+      yearly_3000: { label: "Yearly — up to 3,000 students",  price: 1399000, cycle: "yearly",  studentCap: 3000, includesSms: 30000,  paystackPlanCode: null },
+      yearly_3500: { label: "Yearly — up to 3,500 students",  price: 1599000, cycle: "yearly",  studentCap: 3500, includesSms: 35000,  paystackPlanCode: null },
+      yearly_4000: { label: "Yearly — up to 4,000 students",  price: 1799000, cycle: "yearly",  studentCap: 4000, includesSms: 40000, paystackPlanCode: null },
+      yearly_4500: { label: "Yearly — up to 4,500 students",  price: 1999000, cycle: "yearly",  studentCap: 4500, includesSms: 45000, paystackPlanCode: null },
     },
   },
   gold: {
@@ -151,8 +166,8 @@ const CATALOG = {
     plans: {
       // TODO: plan codes are placeholders -- create matching Plans in the
       // Paystack dashboard and paste the real paystackPlanCode values here.
-      standard: { label: "Monthly", price: 19900, cycle: "monthly", paystackPlanCode: "PLN_REPLACE_GOLD_MONTHLY" },
-      yearly:   { label: "Yearly", price: 199000, cycle: "yearly", paystackPlanCode: "PLN_REPLACE_GOLD_YEARLY" },
+      standard: { label: "Monthly", price: 19900, cycle: "monthly", paystackPlanCode: null },
+      yearly:   { label: "Yearly", price: 199000, cycle: "yearly", paystackPlanCode: null },
     },
   },
   hrms: {
@@ -167,4 +182,25 @@ const CATALOG = {
   },
 };
 
-module.exports = { CATALOG };
+// ---- Pre-2027 prices, still accepted (never charged) until LEGACY_UNTIL. See the note above POS_PLANS. ----
+const LEGACY_UNTIL = "2027-03-31";
+const OLD_200 = { standard: 20000, yearly: 200000 }, OLD_500 = { standard: 50000, yearly: 500000 };
+const LEGACY = {
+  pos: OLD_200, rest: OLD_200, gym: OLD_200, church: OLD_200, transport: OLD_200,
+  accounts: OLD_500, hotel: OLD_500, pharmacy: OLD_500, clinic: OLD_500, diagnostics: OLD_500, gold: OLD_500, hrms: OLD_500,
+  school: { monthly: 50000, yearly_300: 500000, yearly_500: 800000, yearly_800: 1200000, yearly_1000: 1500000, yearly_1500: 2000000,
+    yearly_2000: 2500000, yearly_2500: 3000000, yearly_3000: 3500000, yearly_3500: 4000000, yearly_4000: 4500000, yearly_4500: 5000000 },
+};
+
+// Amounts (pesewas) a payment for this product/plan may be: the current price, plus the old one during the grace period.
+function acceptedPrices(product, planKey, now = new Date()) {
+  const plan = CATALOG[product] && CATALOG[product].plans[planKey];
+  if (!plan) return [];
+  const out = [plan.price];
+  const old = LEGACY[product] && LEGACY[product][planKey];
+  if (old && old !== plan.price && now.toISOString().slice(0, 10) <= LEGACY_UNTIL) out.push(old);
+  return out;
+}
+const isAcceptedPrice = (product, planKey, amount) => acceptedPrices(product, planKey).includes(amount);
+
+module.exports = { CATALOG, acceptedPrices, isAcceptedPrice, LEGACY_UNTIL };

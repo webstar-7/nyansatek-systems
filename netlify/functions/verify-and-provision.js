@@ -20,7 +20,7 @@
    tenant data — see getJobsClient() in _supabase.js).
    ============================================================ */
 
-const { CATALOG } = require("./_catalog");
+const { CATALOG, isAcceptedPrice, acceptedPrices } = require("./_catalog");
 const { getSupabaseFor, getJobsClient, getAgentsClient } = require("./_supabase");
 const { generateBusinessSlug, generateTempPassword } = require("./_lib/credentials");
 const { sendSMS, sendEmail, welcomeEmailHTML } = require("./_lib/notify");
@@ -107,7 +107,7 @@ exports.handler = async (event) => {
       txn &&
       txn.status === "success" &&
       txn.currency === "GHS" &&
-      txn.amount === catalogPlan.price;
+      isAcceptedPrice(order.product, order.plan, txn.amount); // current price, or the pre-2027 one during the grace period
 
     if (!isValid) {
       // Build a specific, diagnosable reason instead of a generic
@@ -119,8 +119,8 @@ exports.handler = async (event) => {
       if (!txn) reasons.push("no_transaction_data_returned");
       if (txn && txn.status !== "success") reasons.push(`txn_status=${txn.status}`);
       if (txn && txn.currency !== "GHS") reasons.push(`currency=${txn.currency}`);
-      if (txn && txn.amount !== catalogPlan.price) {
-        reasons.push(`amount_mismatch: paystack=${txn.amount} expected=${catalogPlan.price}`);
+      if (txn && !isAcceptedPrice(order.product, order.plan, txn.amount)) {
+        reasons.push(`amount_mismatch: paystack=${txn.amount} expected=${acceptedPrices(order.product, order.plan).join(" or ")}`);
       }
 
       await jobsDb
@@ -226,7 +226,7 @@ exports.handler = async (event) => {
           agentId: matchedAgentId,
           reference,
           plan: order.plan,
-          amountPaidGHS: catalogPlan.price / 100,
+          amountPaidGHS: txn.amount / 100, // what was actually paid
           eventType: "initial_sale",
         });
       } catch (commissionErr) {

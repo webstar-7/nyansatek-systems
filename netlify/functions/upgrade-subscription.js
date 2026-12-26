@@ -11,7 +11,7 @@
    subscriptions are tied to a fixed plan.
    ============================================================ */
 
-const { CATALOG } = require("./_catalog");
+const { CATALOG, isAcceptedPrice } = require("./_catalog");
 const { getSupabaseFor, getJobsClient } = require("./_supabase");
 const { addCycle, createCardSubscription, cancelCardSubscription, generateCommissions } = require("./_lib/billing");
 const { corsHeaders, handlePreflight } = require("./_lib/cors");
@@ -78,7 +78,8 @@ exports.handler = async (event) => {
     const verifyJson = await verifyRes.json();
     const txn = verifyJson.data;
 
-    const isValid = verifyJson.status === true && txn && txn.status === "success" && txn.currency === "GHS" && txn.amount === yearlyPlan.price;
+    const isValid = verifyJson.status === true && txn && txn.status === "success" && txn.currency === "GHS" && isAcceptedPrice(tenantProduct, "yearly", txn.amount);
+    const paidGHS = isValid ? txn.amount / 100 : yearlyPlan.price / 100;
 
     await jobsDb.from("subscription_renewals").insert({
       tenant_product: tenantProduct,
@@ -86,7 +87,7 @@ exports.handler = async (event) => {
       reference,
       event_type: "upgrade",
       channel: txn && txn.channel === "card" ? "card" : "momo",
-      amount: yearlyPlan.price / 100,
+      amount: paidGHS,
       status: isValid ? "success" : "failed",
       error: isValid ? null : `verification failed: paystack_amount=${txn && txn.amount} expected=${yearlyPlan.price}`,
     });
@@ -142,7 +143,7 @@ exports.handler = async (event) => {
           agentId: tenant.sales_agent_id,
           reference,
           plan: "yearly",
-          amountPaidGHS: yearlyPlan.price / 100,
+          amountPaidGHS: paidGHS,
           eventType: "upgrade",
         });
       } catch (commissionErr) {

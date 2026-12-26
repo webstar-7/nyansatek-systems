@@ -51,7 +51,7 @@ async function findTenantBySubscriptionCode(subscriptionCode) {
   return null;
 }
 
-async function handleRenewalSuccess({ product, tenant, channel, reference }) {
+async function handleRenewalSuccess({ product, tenant, channel, reference, amountPesewas }) {
   const db = getSupabaseFor(product);
   const table = TENANT_TABLES[product];
   const jobsDb = getJobsClient();
@@ -77,7 +77,8 @@ async function handleRenewalSuccess({ product, tenant, channel, reference }) {
         agentId: tenant.sales_agent_id,
         reference,
         plan: tenant.plan_key,
-        amountPaidGHS: catalogPlan.price / 100,
+        // what Paystack actually charged (a charge started just before a price change keeps its amount)
+        amountPaidGHS: (amountPesewas || catalogPlan.price) / 100,
         eventType: "renewal",
       });
     } catch (commissionErr) {
@@ -141,14 +142,14 @@ exports.handler = async (event) => {
         const table = TENANT_TABLES[ownRef.product];
         const { data: tenant } = await db.from(table).select("*").eq("id", ownRef.tenantId).maybeSingle();
         if (tenant) {
-          await handleRenewalSuccess({ product: ownRef.product, tenant, channel: "momo", reference });
+          await handleRenewalSuccess({ product: ownRef.product, tenant, channel: "momo", reference, amountPesewas: payload.data.amount });
         }
       } else if (plan) {
         // ---- Case 3: Paystack-subscription-driven card renewal ----
         const subscriptionCode = plan.subscription_code || (payload.data.subscription && payload.data.subscription.subscription_code);
         const found = subscriptionCode ? await findTenantBySubscriptionCode(subscriptionCode) : null;
         if (found) {
-          await handleRenewalSuccess({ product: found.product, tenant: found.tenant, channel: "card", reference });
+          await handleRenewalSuccess({ product: found.product, tenant: found.tenant, channel: "card", reference, amountPesewas: payload.data.amount });
         } else {
           console.error("charge.success had a plan object but no matching tenant found for subscription:", subscriptionCode);
         }
