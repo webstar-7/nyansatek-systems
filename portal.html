@@ -1041,11 +1041,18 @@ function srCopy(text, btn) {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { prompt('Copy this:', text); });
   else { prompt('Copy this:', text); }
 }
+var srAgent = null;
+// redraw the reels when the language changes (French can switch on after the page has drawn)
+if (window.NTI18N && NTI18N.onChange) NTI18N.onChange(function () { if (srAgent) drawReels(srAgent); });
 function drawReels(agent) {
   var g = document.getElementById('sr-grid'); if (!g) return;
   // the reels show and say Ghana prices, so other countries get a note instead for now
-  var cc = mkCountry(agent), cfa = !!SR_CFA[cc];
-  if (cc !== 'GH' && !cfa) { g.style.display = 'none'; var later = g.parentNode.querySelector('.sr-later'); if (later) later.style.display = 'block'; return; }
+  // French reels (CFA prices) for Togo, Côte d'Ivoire and Cameroon, and for anyone reading the portal in French
+  var cc = mkCountry(agent), cfa = !!SR_CFA[cc] || portalFr();
+  var later = g.parentNode.querySelector('.sr-later');
+  if (cc !== 'GH' && !cfa) { g.style.display = 'none'; if (later) later.style.display = 'block'; return; }
+  g.style.display = ''; if (later) later.style.display = 'none';
+  srAgent = agent;
   var REELS = cfa ? SR_REELS_FR : SR_REELS, srFile = function (id) { return cfa ? 'assets/social/fr/nyansatek-' + id + '-fr' : 'assets/social/nyansatek-' + id; };
   var link = window.location.origin + '/go?ref=' + encodeURIComponent(agent.code);
   g.innerHTML = REELS.map(function (r) {
