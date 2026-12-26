@@ -118,7 +118,7 @@ Done: `sales_agents.country` (GH/NG, misc project). Careers sign-up asks for the
 
 Done 26 Dec:
 - **Prices** for Togo, Côte d'Ivoire and Cameroon (CFA 5,000/10,000 a month; 50,000/100,000 a year; School 10,000 a month or 100,000 a year for up to 300 students) and Liberia (US$8/15 a month; US$80/150 a year; School US$15/150). They're in `_catalog.js` and `js/products.js`, and `tools/check-prices.js` checks them.
-- **Payment**: buyers pay by card through the Ghana Paystack account, charged in GH₵ at the day's rate, using the Phase 2 quote mechanism. Local mobile money (Moov, MTN, Orange) in those countries still needs a second provider (Flutterwave or CinetPay). Robert must make sure **international card payments are enabled** in Paystack.
+- **Payment**: buyers pay by card through the Ghana Paystack account, charged in GH₵ at the day's rate, using the Phase 2 quote mechanism. Local mobile money (Moov, MTN, Orange) in those countries still needs a second provider (Flutterwave or CinetPay). International card payments are **enabled** in Paystack (Settings → Preferences, checked 26 Dec). Foreign card payments later found fraudulent are reversed from the balance, so watch Disputes.
 - **Marketers** can join from the four countries (regions, districts and counties) with codes like NTG0059, and are paid by transfer.
 - **Website in French**: `js/i18n.js` plus the dictionary `js/i18n-fr.js`. French is automatic for TG/CI/CM visitors, and there's an English · Français switch in the footer. To translate a new English sentence, add it to `js/i18n-fr.js`. Headlines split across elements carry their French in `data-fr`.
 
