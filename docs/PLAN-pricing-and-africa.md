@@ -1,0 +1,110 @@
+# NYANSATEK: new prices and expansion to Africa
+
+Plan agreed with Robert on 25–26 Dec 2026. Work through the phases in order, and finish and push each phase to `main` before starting the next. Check with Robert on anything marked **Ask Robert**.
+
+## Why
+
+Marketers report that most lost sales are because the product is "too expensive". Robert's contacts in Nigeria, Togo, Cameroon, Côte d'Ivoire and Liberia advised making the apps usable in any country, in the local language and currency, and dropping wording that makes NYANSATEK sound small.
+
+---
+
+## Phase 1: new Ghana prices and wording
+
+### 1a. Prices (GH₵)
+
+| Products | Old | New monthly | New yearly |
+|---|---|---|---|
+| POS, Restaurant, Gym, Church & Association, Transport | 200 / 2,000 | **99** | **990** |
+| Accounts, Hotel, Pharmacy, Clinic, Diagnostics, Gold, HRMS | 500 / 5,000 | **199** | **1,990** |
+| School monthly (up to 300 students) | 500 | **199** | n/a |
+
+**School yearly tiers.** Scale every tier by 1,990 / 5,000 and round to end in 90:
+
+| Students up to | Old | New |
+|---|---|---|
+| 300 | 5,000 | 1,990 |
+| 500 | 8,000 | 3,190 |
+| 800 | 12,000 | 4,790 |
+| 1,000 | 15,000 | 5,990 |
+| 1,500 | 20,000 | 7,990 |
+| 2,000 | 25,000 | 9,990 |
+| 2,500 | 30,000 | 11,990 |
+| 3,000 | 35,000 | 13,990 |
+| 3,500 | 40,000 | 15,990 |
+| 4,000 | 45,000 | 17,990 |
+| 4,500 | 50,000 | 19,990 |
+
+**School SMS allowance must come down too.** `includesSms` is a *monthly* allowance (about 25 SMS per student per month). At the new prices a school that uses all of it would cost more in SMS than it pays. Cut every `includesSms` value to 40% of what it is now (for example 7,500 → 3,000, which is about 10 SMS per student per month). Gate/Bus notifications stay unlimited, as now. Check the real Hubtel price per SMS and confirm each tier still makes a profit.
+
+**Where prices live.** Update all of these:
+- `netlify/functions/_catalog.js`: the server-side truth, in pesewas. `POS_PLANS`, `BIZ_500` (rename it, e.g. `BIZ_199`), `BIZ_200`, School, Gold, HRMS.
+- `js/products.js`: must match the catalog.
+- Every `product-*.html` page, `index.html`, `checkout`, `platform`, `links.html`, and the price list in `portal.html`.
+- The Resources site, the M1–M6 training deck (Slides artifact 8610e432-9865-4d74-9e89-b2c3f5f157c9) and its portal PDF, and the WhatsApp price list and app flyers.
+- Any caption, reel or narration that states a price. Social reels and the commission video should be re-rendered only if they show the old prices on screen. List any that do and ask Robert before re-rendering.
+
+**Paystack plan codes.** The POS and School `paystackPlanCode`s point at Paystack Plans with the old amounts. Nothing in the current flow reads them, but tell Robert they're out of date, and that he can create new Plans in the Paystack dashboard when he wants real card subscriptions.
+
+**Existing customers** get the new price at their next renewal. Check that `renew-subscription.js` charges the current catalog price, not a stored old price.
+
+### 1b. Marketer qualification rule
+
+`netlify/functions/_lib/payout.js` has `MONTHLY_MINIMUM = 500` (GH₵ of new personal sales per month). At the new prices that's about twice as hard to reach. The proposal is to lower it to **250**. **Ask Robert** to confirm the number, then update it along with every place it's explained (Team Portal, Resources, the deck, the commission video if it's stated there).
+
+### 1c. Wording: confident, not small
+
+Remove phrasing that makes NYANSATEK sound small or local-only, e.g. "small business in Obuasi led by…" and "a single outsourced IT partner in Obuasi". Replace it with something confident **and true**, such as *"Built in Ghana for businesses across Africa."* Don't invent offices, countries, client numbers or awards.
+
+Keep:
+- The legal company details and postal address on `legal.html` and in footers, because they're legally required.
+- Real customer names in testimonials (e.g. "RITPACK Supermarket, Obuasi"). They're real and they build trust.
+
+---
+
+## Phase 2: country-aware website (Nigeria first)
+
+- Detect the visitor's country with Netlify's geo data (`context.geo.country.code` in an Edge Function, or the `x-country` header). Add a manual country picker in the footer and remember the choice.
+- Add per-country price lists to the catalog. The server must check the amount for the buyer's country; the client price must never be trusted.
+
+**Nigeria prices.** The aim is to be the cheapest. The lowest competitor found was Shopkite at ₦2,500 a month / ₦20,000 a year (POS). For schools, Edunile charges ₦29,000 a month or ₦255,000 a year for up to 150 students.
+
+| Products | Monthly | Yearly |
+|---|---|---|
+| POS, Restaurant, Gym, Church, Transport | ₦2,000 | ₦19,000 |
+| Accounts, Hotel, Pharmacy, Clinic, Diagnostics, Gold, HRMS | ₦4,000 | ₦39,000 |
+| School, up to 300 students | ₦15,000 | ₦150,000 |
+
+Scale the bigger School tiers the same way as in Ghana.
+
+**Payment.** Robert's Paystack account is Ghanaian, so it can only charge in GHS. Show the naira price, then at checkout state clearly: *"Charged in GH₵ at today's rate (about GH₵X)."* Use a daily exchange rate stored server-side. A Nigerian Paystack account (which needs a CAC-registered Nigerian business) would fix this later.
+
+**SMS outside Ghana.** Hubtel is Ghana-only. Outside Ghana, show SMS as "coming soon / pay as you go", and don't bundle it.
+
+---
+
+## Phase 3: country and currency inside the apps
+
+- Add country, currency and a number/date format to each organisation's settings: `biz_orgs` in nyansatek-misc, plus POS, School, Gold and HRMS in their own projects. A new sign-up defaults to the country it bought in.
+- Every money display uses the organisation's currency, via one shared formatter: `cloud.js` for the 8 biz apps (diagnostics is the master copy, so keep all 8 identical), and the equivalent in the older apps.
+- Make Ghana-specific things configurable or hidden outside Ghana: VAT/NHIL/GETFund tax lines, Ghana phone formats, the Ghana school terms and grading, and Hubtel SMS.
+- Keep the demo logins (`role@app.demo` / `Nyansatek`) working.
+
+## Phase 4: Nigerian marketers
+
+- Add a `country` to `sales_agents` and record commissions in the sale's currency. Keep the same 10% and 5/4/3/2/1% levels.
+- Ghana mobile money can't pay into Nigeria. Add a monthly "payouts due" report per country for the master/Accountant, so Robert can pay Nigerian agents through a transfer service (Grey, Eversend).
+
+## Phase 5: French and the CFA countries, then Liberia
+
+- French for Togo, Côte d'Ivoire and Cameroon: website, all apps, How to use guides and printables. Add a language switcher, with French as the default for those countries.
+- Prices in XOF (Togo, Côte d'Ivoire) and XAF (Cameroon). Both are worth the same. Liberia is priced in USD.
+- **Ask Robert / research:** local mobile money collection. Paystack only covers Côte d'Ivoire. Check whether a Ghana-registered business can collect through Flutterwave (licensed in Cameroon, 34 countries) or Moneroo (Moov Togo, MTN Liberia, Orange CI/Cameroon).
+- Pan-African SMS provider to replace Hubtel outside Ghana.
+
+---
+
+## Conventions (as before)
+
+- Push straight to `main`: `git -c push.negotiate=true push -q origin HEAD:main`.
+- Don't commit `node_modules` or `package-lock.json`.
+- Never paste secrets in chat. Robert adds them himself in Netlify or Supabase.
