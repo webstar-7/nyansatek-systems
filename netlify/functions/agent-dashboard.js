@@ -19,7 +19,7 @@ async function marketerData(jobsDb, agent) {
     .select("*")
     .eq("agent_id", agent.id)
     .order("created_at", { ascending: false });
-  // payout_state: paid | ready | held | expired (the monthly GH₵500 sales rule, _lib/payout.js)
+  // payout_state: paid | ready | held | expired (the monthly GH₵100 sales rule, _lib/payout.js)
   const rows = classifyAll(commissions || [], () => agent.role);
   const byState = totalsByState(rows);
   const month = thisMonth(rows);

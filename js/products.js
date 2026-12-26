@@ -10,8 +10,8 @@ const NYANSATEK_CATALOG = {
     name: "NYANSATEK POS",
     liveUrl: "https://nyansatek.shop",
     plans: {
-      standard: { label: "Monthly", price: 20000, cycle: "monthly", cycleLabel: "per month" }, // amount in pesewas (GHS * 100)
-      yearly:   { label: "Yearly", price: 200000, cycle: "yearly", cycleLabel: "per year" }
+      standard: { label: "Monthly", price: 9900, cycle: "monthly", cycleLabel: "per month" }, // amount in pesewas (GHS * 100)
+      yearly:   { label: "Yearly", price: 99000, cycle: "yearly", cycleLabel: "per year" }
     }
   },
   // The restaurant edition of POS: same plans and prices (keep in sync with _catalog.js).
@@ -19,35 +19,35 @@ const NYANSATEK_CATALOG = {
     name: "NYANSATEK Restaurant",
     liveUrl: "https://nyansatek.rest",
     plans: {
-      standard: { label: "Monthly", price: 20000, cycle: "monthly", cycleLabel: "per month" },
-      yearly:   { label: "Yearly", price: 200000, cycle: "yearly", cycleLabel: "per year" }
+      standard: { label: "Monthly", price: 9900, cycle: "monthly", cycleLabel: "per month" },
+      yearly:   { label: "Yearly", price: 99000, cycle: "yearly", cycleLabel: "per year" }
     }
   },
   school: {
     name: "NYANSATEK School",
     liveUrl: "https://nyansatek.school",
     plans: {
-      monthly:     { label: "Monthly — up to 300 students",   price: 50000,   cycle: "monthly", cycleLabel: "per month", includesSms: 7500 },
-      yearly_300:  { label: "Yearly — up to 300 students",    price: 500000,  cycle: "yearly",  cycleLabel: "per year",  includesSms: 7500 },
-      yearly_500:  { label: "Yearly — up to 500 students",    price: 800000,  cycle: "yearly",  cycleLabel: "per year",  includesSms: 12500 },
-      yearly_800:  { label: "Yearly — up to 800 students",    price: 1200000, cycle: "yearly",  cycleLabel: "per year",  includesSms: 20000 },
-      yearly_1000: { label: "Yearly — up to 1,000 students",  price: 1500000, cycle: "yearly",  cycleLabel: "per year",  includesSms: 25000 },
-      yearly_1500: { label: "Yearly — up to 1,500 students",  price: 2000000, cycle: "yearly",  cycleLabel: "per year",  includesSms: 37500 },
-      yearly_2000: { label: "Yearly — up to 2,000 students",  price: 2500000, cycle: "yearly",  cycleLabel: "per year",  includesSms: 50000 },
-      yearly_2500: { label: "Yearly — up to 2,500 students",  price: 3000000, cycle: "yearly",  cycleLabel: "per year",  includesSms: 62500 },
-      yearly_3000: { label: "Yearly — up to 3,000 students",  price: 3500000, cycle: "yearly",  cycleLabel: "per year",  includesSms: 75000 },
-      yearly_3500: { label: "Yearly — up to 3,500 students",  price: 4000000, cycle: "yearly",  cycleLabel: "per year",  includesSms: 87500 },
-      yearly_4000: { label: "Yearly — up to 4,000 students",  price: 4500000, cycle: "yearly",  cycleLabel: "per year",  includesSms: 100000 },
-      yearly_4500: { label: "Yearly — up to 4,500 students",  price: 5000000, cycle: "yearly",  cycleLabel: "per year",  includesSms: 112500 }
+      monthly:     { label: "Monthly — up to 300 students",   price: 19900,   cycle: "monthly", cycleLabel: "per month", includesSms: 3000 },
+      yearly_300:  { label: "Yearly — up to 300 students",    price: 199000,  cycle: "yearly",  cycleLabel: "per year",  includesSms: 3000 },
+      yearly_500:  { label: "Yearly — up to 500 students",    price: 319000,  cycle: "yearly",  cycleLabel: "per year",  includesSms: 5000 },
+      yearly_800:  { label: "Yearly — up to 800 students",    price: 479000, cycle: "yearly",  cycleLabel: "per year",  includesSms: 8000 },
+      yearly_1000: { label: "Yearly — up to 1,000 students",  price: 599000, cycle: "yearly",  cycleLabel: "per year",  includesSms: 10000 },
+      yearly_1500: { label: "Yearly — up to 1,500 students",  price: 799000, cycle: "yearly",  cycleLabel: "per year",  includesSms: 15000 },
+      yearly_2000: { label: "Yearly — up to 2,000 students",  price: 999000, cycle: "yearly",  cycleLabel: "per year",  includesSms: 20000 },
+      yearly_2500: { label: "Yearly — up to 2,500 students",  price: 1199000, cycle: "yearly",  cycleLabel: "per year",  includesSms: 25000 },
+      yearly_3000: { label: "Yearly — up to 3,000 students",  price: 1399000, cycle: "yearly",  cycleLabel: "per year",  includesSms: 30000 },
+      yearly_3500: { label: "Yearly — up to 3,500 students",  price: 1599000, cycle: "yearly",  cycleLabel: "per year",  includesSms: 35000 },
+      yearly_4000: { label: "Yearly — up to 4,000 students",  price: 1799000, cycle: "yearly",  cycleLabel: "per year",  includesSms: 40000 },
+      yearly_4500: { label: "Yearly — up to 4,500 students",  price: 1999000, cycle: "yearly",  cycleLabel: "per year",  includesSms: 45000 }
     }
   },
   gold: {
     name: "NYANSATEK Gold Dealership",
     liveUrl: "https://nyansatek.gold",
     plans: {
-      // GH₵500 per month, GH₵5,000 per year. Keep in sync with _catalog.js.
-      standard: { label: "Monthly", price: 50000, cycle: "monthly", cycleLabel: "per month" },
-      yearly:   { label: "Yearly", price: 500000, cycle: "yearly", cycleLabel: "per year" }
+      // GH₵199 per month, GH₵1,990 per year. Keep in sync with _catalog.js.
+      standard: { label: "Monthly", price: 19900, cycle: "monthly", cycleLabel: "per month" },
+      yearly:   { label: "Yearly", price: 199000, cycle: "yearly", cycleLabel: "per year" }
     }
   },
   // NYANSATEK Accounts: one of the business apps on the shared backend. The owner signs in with their email.
@@ -56,9 +56,9 @@ const NYANSATEK_CATALOG = {
     liveUrl: "https://accounts.nyansatek.systems/",
     loginBy: "email",
     plans: {
-      // GH₵500 per month, GH₵5,000 per year. Keep in sync with _catalog.js.
-      standard: { label: "Monthly", price: 50000, cycle: "monthly", cycleLabel: "per month" },
-      yearly:   { label: "Yearly", price: 500000, cycle: "yearly", cycleLabel: "per year" }
+      // GH₵199 per month, GH₵1,990 per year. Keep in sync with _catalog.js.
+      standard: { label: "Monthly", price: 19900, cycle: "monthly", cycleLabel: "per month" },
+      yearly:   { label: "Yearly", price: 199000, cycle: "yearly", cycleLabel: "per year" }
     }
   },
   // NYANSATEK Hotel & Lodge: one of the business apps on the shared backend. The owner signs in with their email.
@@ -67,9 +67,9 @@ const NYANSATEK_CATALOG = {
     liveUrl: "https://hotel.nyansatek.systems/",
     loginBy: "email",
     plans: {
-      // GH₵500 per month, GH₵5,000 per year. Keep in sync with _catalog.js.
-      standard: { label: "Monthly", price: 50000, cycle: "monthly", cycleLabel: "per month" },
-      yearly:   { label: "Yearly", price: 500000, cycle: "yearly", cycleLabel: "per year" }
+      // GH₵199 per month, GH₵1,990 per year. Keep in sync with _catalog.js.
+      standard: { label: "Monthly", price: 19900, cycle: "monthly", cycleLabel: "per month" },
+      yearly:   { label: "Yearly", price: 199000, cycle: "yearly", cycleLabel: "per year" }
     }
   },
   // NYANSATEK Pharmacy: one of the business apps on the shared backend. The owner signs in with their email.
@@ -78,9 +78,9 @@ const NYANSATEK_CATALOG = {
     liveUrl: "https://pharmacy.nyansatek.systems/",
     loginBy: "email",
     plans: {
-      // GH₵500 per month, GH₵5,000 per year. Keep in sync with _catalog.js.
-      standard: { label: "Monthly", price: 50000, cycle: "monthly", cycleLabel: "per month" },
-      yearly:   { label: "Yearly", price: 500000, cycle: "yearly", cycleLabel: "per year" }
+      // GH₵199 per month, GH₵1,990 per year. Keep in sync with _catalog.js.
+      standard: { label: "Monthly", price: 19900, cycle: "monthly", cycleLabel: "per month" },
+      yearly:   { label: "Yearly", price: 199000, cycle: "yearly", cycleLabel: "per year" }
     }
   },
   // NYANSATEK Clinic: one of the business apps on the shared backend. The owner signs in with their email.
@@ -89,9 +89,9 @@ const NYANSATEK_CATALOG = {
     liveUrl: "https://clinic.nyansatek.systems/",
     loginBy: "email",
     plans: {
-      // GH₵500 per month, GH₵5,000 per year. Keep in sync with _catalog.js.
-      standard: { label: "Monthly", price: 50000, cycle: "monthly", cycleLabel: "per month" },
-      yearly:   { label: "Yearly", price: 500000, cycle: "yearly", cycleLabel: "per year" }
+      // GH₵199 per month, GH₵1,990 per year. Keep in sync with _catalog.js.
+      standard: { label: "Monthly", price: 19900, cycle: "monthly", cycleLabel: "per month" },
+      yearly:   { label: "Yearly", price: 199000, cycle: "yearly", cycleLabel: "per year" }
     }
   },
   // NYANSATEK Diagnostics: one of the business apps on the shared backend. The owner signs in with their email.
@@ -100,9 +100,9 @@ const NYANSATEK_CATALOG = {
     liveUrl: "https://diagnostics.nyansatek.systems/",
     loginBy: "email",
     plans: {
-      // GH₵500 per month, GH₵5,000 per year. Keep in sync with _catalog.js.
-      standard: { label: "Monthly", price: 50000, cycle: "monthly", cycleLabel: "per month" },
-      yearly:   { label: "Yearly", price: 500000, cycle: "yearly", cycleLabel: "per year" }
+      // GH₵199 per month, GH₵1,990 per year. Keep in sync with _catalog.js.
+      standard: { label: "Monthly", price: 19900, cycle: "monthly", cycleLabel: "per month" },
+      yearly:   { label: "Yearly", price: 199000, cycle: "yearly", cycleLabel: "per year" }
     }
   },
   // NYANSATEK Gym: one of the business apps on the shared backend. The owner signs in with their email.
@@ -111,9 +111,9 @@ const NYANSATEK_CATALOG = {
     liveUrl: "https://gym.nyansatek.systems/",
     loginBy: "email",
     plans: {
-      // GH₵200 per month, GH₵2,000 per year. Keep in sync with _catalog.js.
-      standard: { label: "Monthly", price: 20000, cycle: "monthly", cycleLabel: "per month" },
-      yearly:   { label: "Yearly", price: 200000, cycle: "yearly", cycleLabel: "per year" }
+      // GH₵99 per month, GH₵990 per year. Keep in sync with _catalog.js.
+      standard: { label: "Monthly", price: 9900, cycle: "monthly", cycleLabel: "per month" },
+      yearly:   { label: "Yearly", price: 99000, cycle: "yearly", cycleLabel: "per year" }
     }
   },
   // NYANSATEK Church & Association: one of the business apps on the shared backend. The owner signs in with their email.
@@ -122,9 +122,9 @@ const NYANSATEK_CATALOG = {
     liveUrl: "https://church.nyansatek.systems/",
     loginBy: "email",
     plans: {
-      // GH₵200 per month, GH₵2,000 per year. Keep in sync with _catalog.js.
-      standard: { label: "Monthly", price: 20000, cycle: "monthly", cycleLabel: "per month" },
-      yearly:   { label: "Yearly", price: 200000, cycle: "yearly", cycleLabel: "per year" }
+      // GH₵99 per month, GH₵990 per year. Keep in sync with _catalog.js.
+      standard: { label: "Monthly", price: 9900, cycle: "monthly", cycleLabel: "per month" },
+      yearly:   { label: "Yearly", price: 99000, cycle: "yearly", cycleLabel: "per year" }
     }
   },
   // NYANSATEK Transport: one of the business apps on the shared backend. The owner signs in with their email.
@@ -133,9 +133,9 @@ const NYANSATEK_CATALOG = {
     liveUrl: "https://transport.nyansatek.systems/",
     loginBy: "email",
     plans: {
-      // GH₵200 per month, GH₵2,000 per year. Keep in sync with _catalog.js.
-      standard: { label: "Monthly", price: 20000, cycle: "monthly", cycleLabel: "per month" },
-      yearly:   { label: "Yearly", price: 200000, cycle: "yearly", cycleLabel: "per year" }
+      // GH₵99 per month, GH₵990 per year. Keep in sync with _catalog.js.
+      standard: { label: "Monthly", price: 9900, cycle: "monthly", cycleLabel: "per month" },
+      yearly:   { label: "Yearly", price: 99000, cycle: "yearly", cycleLabel: "per year" }
     }
   },
   // The NYANSATEK Employee Management System. The owner signs in with their email, not a business name.
@@ -144,9 +144,9 @@ const NYANSATEK_CATALOG = {
     liveUrl: "https://nyansatek.space",
     loginBy: "email",
     plans: {
-      // GH₵500 per month, GH₵5,000 per year. Keep in sync with _catalog.js.
-      standard: { label: "Monthly", price: 50000, cycle: "monthly", cycleLabel: "per month" },
-      yearly:   { label: "Yearly", price: 500000, cycle: "yearly", cycleLabel: "per year" }
+      // GH₵199 per month, GH₵1,990 per year. Keep in sync with _catalog.js.
+      standard: { label: "Monthly", price: 19900, cycle: "monthly", cycleLabel: "per month" },
+      yearly:   { label: "Yearly", price: 199000, cycle: "yearly", cycleLabel: "per year" }
     }
   }
 };

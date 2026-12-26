@@ -4,8 +4,8 @@
    Prices are in pesewas (GHS * 100), matching Paystack's amount unit.
 
    POS: two plans (monthly / yearly). Yearly is priced below 12x
-   monthly specifically to encourage the annual commitment (200/mo
-   would be 2400/yr at parity; yearly is 2000, a real discount).
+   monthly specifically to encourage the annual commitment (99/mo
+   would be 1,188/yr at parity; yearly is 990, two months free).
 
    School: pricing is tiered by "up to N students" for the YEARLY
    plans, plus a single flat-rate MONTHLY plan for schools not ready
@@ -19,7 +19,7 @@
    enforced by sms_billing.monthly_allowance (see
    sms-metering-migration.sql) -- Gate/Bus notifications always send
    regardless of this limit; only Bulk SMS and Fee Defaulter reminders
-   are gated by it. Sized at ~25 SMS/student/month (~300/year).
+   are gated by it. Sized at ~10 SMS/student/month since the Dec 2026 price cut (was ~25).
 
    The flat monthly plan is capped at "up to 300 students" with the
    same allowance as the smallest yearly tier -- pricing it uncapped
@@ -36,15 +36,15 @@
    only matters once/if real Paystack Card Subscriptions get built on
    top of these.
 
-   Gold: GH₵500/mo, GH₵5,000/yr. The paystackPlanCode values below
+   Gold: GH₵199/mo, GH₵1,990/yr. The paystackPlanCode values below
    are still placeholders -- create matching Plans in the Paystack
    dashboard and paste the real codes in here (same as the 14 School
    codes above were done). Nothing in the current one-time-payment
    flow reads that field; only `price` is verified.
 
    HRMS ("hrms", nyansatek.space): the NYANSATEK Employee Management
-   System, in its own Supabase project (nyansatek-hrms). GH₵500/mo,
-   GH₵5,000/yr. No Paystack plan codes yet, so a card payment does not
+   System, in its own Supabase project (nyansatek-hrms). GH₵199/mo,
+   GH₵1,990/yr. No Paystack plan codes yet, so a card payment does not
    create an automatic subscription: the owner renews from inside the
    app (Settings > Your plan), which calls renew-subscription.js.
    Needs SUPABASE_HRMS_URL and SUPABASE_HRMS_SERVICE_ROLE_KEY in
@@ -59,20 +59,20 @@
    ================================================================ */
 
 const POS_PLANS = {
-  standard: { label: "Monthly", price: 20000, cycle: "monthly", paystackPlanCode: "PLN_ez02qfzpibedqdc" },
-  yearly:   { label: "Yearly", price: 200000, cycle: "yearly", paystackPlanCode: "PLN_dkear4a4gtcs5lo" },
+  standard: { label: "Monthly", price: 9900, cycle: "monthly", paystackPlanCode: "PLN_ez02qfzpibedqdc" },
+  yearly:   { label: "Yearly", price: 99000, cycle: "yearly", paystackPlanCode: "PLN_dkear4a4gtcs5lo" },
 };
 
-// GH₵500/mo, GH₵5,000/yr, the same as HRMS. Renewed from inside the app (Settings > Your plan).
-const BIZ_500 = {
-  standard: { label: "Monthly", price: 50000, cycle: "monthly", paystackPlanCode: null },
-  yearly:   { label: "Yearly", price: 500000, cycle: "yearly", paystackPlanCode: null },
+// GH₵199/mo, GH₵1,990/yr, the same as HRMS. Renewed from inside the app (Settings > Your plan).
+const BIZ_199 = {
+  standard: { label: "Monthly", price: 19900, cycle: "monthly", paystackPlanCode: null },
+  yearly:   { label: "Yearly", price: 199000, cycle: "yearly", paystackPlanCode: null },
 };
 
-// GH₵200/mo, GH₵2,000/yr: Gym, Church & Association and Transport.
-const BIZ_200 = {
-  standard: { label: "Monthly", price: 20000, cycle: "monthly", paystackPlanCode: null },
-  yearly:   { label: "Yearly", price: 200000, cycle: "yearly", paystackPlanCode: null },
+// GH₵99/mo, GH₵990/yr: Gym, Church & Association and Transport.
+const BIZ_99 = {
+  standard: { label: "Monthly", price: 9900, cycle: "monthly", paystackPlanCode: null },
+  yearly:   { label: "Yearly", price: 99000, cycle: "yearly", paystackPlanCode: null },
 };
 
 const CATALOG = {
@@ -80,42 +80,42 @@ const CATALOG = {
   accounts: {
     name: "NYANSATEK Accounts",
     loginUrl: "https://accounts.nyansatek.systems/",
-    plans: BIZ_500,
+    plans: BIZ_199,
   },
   hotel: {
     name: "NYANSATEK Hotel & Lodge",
     loginUrl: "https://hotel.nyansatek.systems/",
-    plans: BIZ_500,
+    plans: BIZ_199,
   },
   pharmacy: {
     name: "NYANSATEK Pharmacy",
     loginUrl: "https://pharmacy.nyansatek.systems/",
-    plans: BIZ_500,
+    plans: BIZ_199,
   },
   clinic: {
     name: "NYANSATEK Clinic",
     loginUrl: "https://clinic.nyansatek.systems/",
-    plans: BIZ_500,
+    plans: BIZ_199,
   },
   diagnostics: {
     name: "NYANSATEK Diagnostics",
     loginUrl: "https://diagnostics.nyansatek.systems/",
-    plans: BIZ_500,
+    plans: BIZ_199,
   },
   gym: {
     name: "NYANSATEK Gym",
     loginUrl: "https://gym.nyansatek.systems/",
-    plans: BIZ_200,
+    plans: BIZ_99,
   },
   church: {
     name: "NYANSATEK Church & Association",
     loginUrl: "https://church.nyansatek.systems/",
-    plans: BIZ_200,
+    plans: BIZ_99,
   },
   transport: {
     name: "NYANSATEK Transport",
     loginUrl: "https://transport.nyansatek.systems/",
-    plans: BIZ_200,
+    plans: BIZ_99,
   },
   rest: {
     name: "NYANSATEK Restaurant",
@@ -131,18 +131,18 @@ const CATALOG = {
     name: "NYANSATEK School",
     loginUrl: "https://nyansatek.school",
     plans: {
-      monthly:     { label: "Monthly — up to 300 students",   price: 50000,   cycle: "monthly", studentCap: 300,  includesSms: 7500,   paystackPlanCode: "PLN_bcjf15xnpn0gi1k" },
-      yearly_300:  { label: "Yearly — up to 300 students",    price: 500000,  cycle: "yearly",  studentCap: 300,  includesSms: 7500,   paystackPlanCode: "PLN_rxdsv75rd07wbtf" },
-      yearly_500:  { label: "Yearly — up to 500 students",    price: 800000,  cycle: "yearly",  studentCap: 500,  includesSms: 12500,  paystackPlanCode: "PLN_oozs5ekdidbpwtq" },
-      yearly_800:  { label: "Yearly — up to 800 students",    price: 1200000, cycle: "yearly",  studentCap: 800,  includesSms: 20000,  paystackPlanCode: "PLN_eitxxlbe4rnfnn8" },
-      yearly_1000: { label: "Yearly — up to 1,000 students",  price: 1500000, cycle: "yearly",  studentCap: 1000, includesSms: 25000,  paystackPlanCode: "PLN_y4axcsjww832hnb" },
-      yearly_1500: { label: "Yearly — up to 1,500 students",  price: 2000000, cycle: "yearly",  studentCap: 1500, includesSms: 37500,  paystackPlanCode: "PLN_uo91nehe3ntpbk8" },
-      yearly_2000: { label: "Yearly — up to 2,000 students",  price: 2500000, cycle: "yearly",  studentCap: 2000, includesSms: 50000,  paystackPlanCode: "PLN_f2dglqfekpe1zi8" },
-      yearly_2500: { label: "Yearly — up to 2,500 students",  price: 3000000, cycle: "yearly",  studentCap: 2500, includesSms: 62500,  paystackPlanCode: "PLN_t7dnk8ju82p9hv0" },
-      yearly_3000: { label: "Yearly — up to 3,000 students",  price: 3500000, cycle: "yearly",  studentCap: 3000, includesSms: 75000,  paystackPlanCode: "PLN_yjsyequiszhtxj2" },
-      yearly_3500: { label: "Yearly — up to 3,500 students",  price: 4000000, cycle: "yearly",  studentCap: 3500, includesSms: 87500,  paystackPlanCode: "PLN_jaocxu7w3isr0mo" },
-      yearly_4000: { label: "Yearly — up to 4,000 students",  price: 4500000, cycle: "yearly",  studentCap: 4000, includesSms: 100000, paystackPlanCode: "PLN_3to649nkq1zjrfz" },
-      yearly_4500: { label: "Yearly — up to 4,500 students",  price: 5000000, cycle: "yearly",  studentCap: 4500, includesSms: 112500, paystackPlanCode: "PLN_k6gnd0l7yi8e25z" },
+      monthly:     { label: "Monthly — up to 300 students",   price: 19900,   cycle: "monthly", studentCap: 300,  includesSms: 3000,   paystackPlanCode: "PLN_bcjf15xnpn0gi1k" },
+      yearly_300:  { label: "Yearly — up to 300 students",    price: 199000,  cycle: "yearly",  studentCap: 300,  includesSms: 3000,   paystackPlanCode: "PLN_rxdsv75rd07wbtf" },
+      yearly_500:  { label: "Yearly — up to 500 students",    price: 319000,  cycle: "yearly",  studentCap: 500,  includesSms: 5000,  paystackPlanCode: "PLN_oozs5ekdidbpwtq" },
+      yearly_800:  { label: "Yearly — up to 800 students",    price: 479000, cycle: "yearly",  studentCap: 800,  includesSms: 8000,  paystackPlanCode: "PLN_eitxxlbe4rnfnn8" },
+      yearly_1000: { label: "Yearly — up to 1,000 students",  price: 599000, cycle: "yearly",  studentCap: 1000, includesSms: 10000,  paystackPlanCode: "PLN_y4axcsjww832hnb" },
+      yearly_1500: { label: "Yearly — up to 1,500 students",  price: 799000, cycle: "yearly",  studentCap: 1500, includesSms: 15000,  paystackPlanCode: "PLN_uo91nehe3ntpbk8" },
+      yearly_2000: { label: "Yearly — up to 2,000 students",  price: 999000, cycle: "yearly",  studentCap: 2000, includesSms: 20000,  paystackPlanCode: "PLN_f2dglqfekpe1zi8" },
+      yearly_2500: { label: "Yearly — up to 2,500 students",  price: 1199000, cycle: "yearly",  studentCap: 2500, includesSms: 25000,  paystackPlanCode: "PLN_t7dnk8ju82p9hv0" },
+      yearly_3000: { label: "Yearly — up to 3,000 students",  price: 1399000, cycle: "yearly",  studentCap: 3000, includesSms: 30000,  paystackPlanCode: "PLN_yjsyequiszhtxj2" },
+      yearly_3500: { label: "Yearly — up to 3,500 students",  price: 1599000, cycle: "yearly",  studentCap: 3500, includesSms: 35000,  paystackPlanCode: "PLN_jaocxu7w3isr0mo" },
+      yearly_4000: { label: "Yearly — up to 4,000 students",  price: 1799000, cycle: "yearly",  studentCap: 4000, includesSms: 40000, paystackPlanCode: "PLN_3to649nkq1zjrfz" },
+      yearly_4500: { label: "Yearly — up to 4,500 students",  price: 1999000, cycle: "yearly",  studentCap: 4500, includesSms: 45000, paystackPlanCode: "PLN_k6gnd0l7yi8e25z" },
     },
   },
   gold: {
@@ -151,8 +151,8 @@ const CATALOG = {
     plans: {
       // TODO: plan codes are placeholders -- create matching Plans in the
       // Paystack dashboard and paste the real paystackPlanCode values here.
-      standard: { label: "Monthly", price: 50000, cycle: "monthly", paystackPlanCode: "PLN_REPLACE_GOLD_MONTHLY" },
-      yearly:   { label: "Yearly", price: 500000, cycle: "yearly", paystackPlanCode: "PLN_REPLACE_GOLD_YEARLY" },
+      standard: { label: "Monthly", price: 19900, cycle: "monthly", paystackPlanCode: "PLN_REPLACE_GOLD_MONTHLY" },
+      yearly:   { label: "Yearly", price: 199000, cycle: "yearly", paystackPlanCode: "PLN_REPLACE_GOLD_YEARLY" },
     },
   },
   hrms: {
@@ -161,8 +161,8 @@ const CATALOG = {
     plans: {
       // paystackPlanCode is null on purpose: no Paystack Plans exist for HRMS yet, and null makes
       // createCardSubscription skip cleanly instead of calling Paystack with a made-up code.
-      standard: { label: "Monthly", price: 50000, cycle: "monthly", paystackPlanCode: null },
-      yearly:   { label: "Yearly", price: 500000, cycle: "yearly", paystackPlanCode: null },
+      standard: { label: "Monthly", price: 19900, cycle: "monthly", paystackPlanCode: null },
+      yearly:   { label: "Yearly", price: 199000, cycle: "yearly", paystackPlanCode: null },
     },
   },
 };

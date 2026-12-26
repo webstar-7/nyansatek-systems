@@ -38,7 +38,7 @@ exports.handler = async (event) => {
 
   const jobsDb = getAgentsClient();
 
-  // The monthly GH₵500 sales rule: a held or expired team commission cannot be marked paid.
+  // The monthly GH₵100 sales rule: a held or expired team commission cannot be marked paid.
   if (paid) {
     const { data: row } = await jobsDb
       .from("sales_attributions")
@@ -53,10 +53,10 @@ exports.handler = async (event) => {
     const role = row.sales_agents?.role;
     const mine = classifyAll(agentRows || [], () => role).find((r) => r.id === row.id);
     if (mine && mine.payout_state === "held") {
-      return { statusCode: 409, body: JSON.stringify({ error: `Held: this marketer hasn't reached GH₵500 in new sales yet. It expires on ${mine.expires_on} if they don't.` }) };
+      return { statusCode: 409, body: JSON.stringify({ error: `Held: this marketer hasn't reached GH₵100 in new sales yet. It expires on ${mine.expires_on} if they don't.` }) };
     }
     if (mine && mine.payout_state === "expired") {
-      return { statusCode: 409, body: JSON.stringify({ error: "Expired: the marketer didn't reach GH₵500 in new sales within 3 months, so this went back to NYANSATEK." }) };
+      return { statusCode: 409, body: JSON.stringify({ error: "Expired: the marketer didn't reach GH₵100 in new sales within 3 months, so this went back to NYANSATEK." }) };
     }
   }
 

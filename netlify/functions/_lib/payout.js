@@ -3,7 +3,7 @@
 
    - A marketer's own-sale commission (level 0) is always ready to pay.
    - Team commissions (levels 1-5) are held until the marketer makes at
-     least GH₵500 of NEW personal sales (first sales and upgrades, not
+     least GH₵100 of NEW personal sales (first sales and upgrades, not
      renewals) in a calendar month. Reaching it releases every held team
      commission from that month and the 2 months before it.
    - A team commission earned in month M expires if the marketer does not
@@ -17,7 +17,7 @@
    ============================================================ */
 
 const RULE_START = "2027-01-01T00:00:00Z";
-const MONTHLY_MINIMUM = 500; // GH₵ of new personal sales in a calendar month
+const MONTHLY_MINIMUM = 100; // GH₵ (was 500 before the Dec 2026 price cut) of new personal sales in a calendar month
 const HOLD_MONTHS = 3; // the month earned and the 2 after it
 const QUALIFYING_EVENTS = ["initial_sale", "upgrade"];
 
