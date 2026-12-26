@@ -1,0 +1,241 @@
+1	Afficher
+2	Masquer
+3	Masquer le mot de passe
+4	Afficher le mot de passe
+7	Gestion de comptoir d’or
+9	Achetez l’or raffiné ou brut (Box), calculez son prix exactement comme l’application Gold (table des carats comprise), payez le vendeur sur place et suivez la caisse du jour.
+10	janv.
+11	févr.
+12	mars
+13	avr.
+14	mai
+15	juin
+16	juil.
+17	août
+18	sept.
+19	oct.
+20	nov.
+21	déc.
+22	dim.
+23	lun.
+24	mar.
+25	mer.
+26	jeu.
+27	ven.
+28	sam.
+30	Cedi ghanéen
+31	Naira nigérian
+33	Franc CFA (UEMOA)
+35	Franc CFA (CEMAC)
+36	Dollar libérien
+37	Dollar américain
+40	Nigéria
+45	Cameroun
+47	Libéria
+52	Impossible d’enregistrer sur le serveur. Vérifiez votre connexion et réessayez.
+53	Impossible d’enregistrer cette modification. Vérifiez votre connexion.
+54	Impossible de supprimer. Vérifiez votre connexion.
+55	Impossible d’enregistrer ce réglage
+56	Rien pour l’instant
+58	Fermer
+60	Veuillez confirmer
+61	Annuler
+62	Oui
+63	choisir —
+64	Commencez à saisir un nom
+65	Enregistrer
+66	Choisissez « {0} » dans la liste
+67	À remplir : {0}
+68	Fourni par {0} — {1}
+69	Tél. : {0}
+70	Qté
+71	Article
+72	Unité
+73	Prix
+74	Merci
+75	Reçu
+76	Imprimer le reçu
+77	Aujourd’hui
+78	7 derniers jours
+79	30 derniers jours
+80	Tout
+81	Modifier
+82	Supprimer
+83	Utilisez le bouton Ajouter pour créer le premier.
+84	Rechercher
+85	Ajouter
+86	Ajouté {0}{1}
+87	Enregistré
+88	Supprimer {0}{1} ? Cette action est irréversible.
+89	Supprimé
+90	Rien à afficher pour l’instant
+91	Bonjour
+92	Bon après-midi
+93	Bonsoir
+94	Votre activité s’affiche ici au fur et à mesure (pour cette session uniquement).
+95	Activité récente
+96	Pays et devise
+97	Les taux, les achats et les rapports s’affichent dans cette devise, et le cours mondial de l’or y est converti. Changer de devise ne convertit pas les montants déjà saisis.
+98	Pays
+99	Devise
+100	Enregistrer le pays et la devise
+101	Impossible d’enregistrer : {0}
+102	Enregistré. Rechargement pour afficher {0}
+103	Entreprise
+104	Formule
+105	Abonnement
+106	Actif
+107	Inconnu
+108	Renouvellement / expiration
+109	Informations du comptoir
+110	Nom affiché sur les reçus et les écrans
+111	Téléphone de contact
+112	Adresse
+113	Enregistrer les modifications
+114	Votre compte
+115	Vos données
+116	Tout est stocké en ligne en toute sécurité sur le compte de votre entreprise, avec sauvegarde automatique. Vous pouvez quand même en télécharger une copie à tout moment.
+117	Télécharger une sauvegarde (.json)
+118	Installer sur cet appareil
+119	Ajoutez une icône pour {0} afin de l’ouvrir comme une application, sans passer par la barre d’adresse du navigateur.
+120	Ajouter au bureau / à l’écran d’accueil
+121	Sauvegarde téléchargée
+122	Ajouter {0} à votre bureau
+123	Votre navigateur ne propose pas l’installation en un clic ici, mais un raccourci ne demande que quelques clics
+124	Cliquez sur le
+125	Choisissez
+126	Enregistrer et partager → Créer un raccourci
+127	(Chrome) ou
+128	Applications → Installer ce site en tant qu’application
+129	(Edge).
+130	Cochez
+131	Ouvrir dans une fenêtre
+132	puis cliquez sur
+133	Créer
+134	Compris
+135	Nom
+136	(vous)
+137	Rôle
+138	Propriétaire
+139	Personnel
+140	Nom d’utilisateur
+141	Téléphone
+142	Statut
+143	Inactif
+144	Désactiver
+145	Activer
+146	Vous seul pour l’instant
+147	Ajouter un membre du personnel
+148	Nom complet
+149	Nom d’utilisateur (pour se connecter)
+150	Lettres et chiffres uniquement, sans espaces
+151	Mot de passe temporaire
+152	Au moins 8 caractères : communiquez-le directement à la personne
+153	Impossible d’ajouter le membre du personnel
+154	Compte du personnel créé
+155	Impossible de mettre à jour ce compte
+156	Mis à jour
+157	Vue d’ensemble
+158	Acheter de l’or
+159	Caisse et soldes
+160	Stock d’or
+161	Vendeurs
+162	Registre
+163	Paramètres
+164	Mode d’emploi
+165	Ouvrir
+166	environ 4 minutes
+167	environ une minute
+168	Guide vidéo : comment utiliser NYANSATEK Gold
+169	À voir : comment utiliser NYANSATEK Gold
+170	Une présentation commentée des étapes ci-dessous ({0}, en anglais). Activez le son.
+171	Acheter de l’or à un vendeur
+172	Choisissez le type d’or en haut
+173	Raffiné
+174	Box (brut)
+175	Raffiné — Nouvelle table des carats
+176	Choisissez le
+177	Vendeur
+178	ou laissez
+179	Vendeur de passage
+180	Saisissez le
+181	Poids (grammes)
+182	Pour l’or raffiné, saisissez aussi la
+183	Densité (test à l’eau)
+184	Vérifiez le calcul affiché en dessous : livres, carat d’après la table, taux appliqué et le
+185	Montant à payer au vendeur
+186	Appuyez sur
+187	Voir la table des carats
+188	si vous voulez voir la table elle-même.
+189	Enregistrer l’achat et payer le vendeur
+190	Le reçu s’ouvre, prêt à imprimer.
+191	Besoin du reçu à nouveau ? Retrouvez l’achat sous
+192	Achats récents
+193	et appuyez sur
+194	Réimprimer
+195	Appelez
+196	Demandez au propriétaire ou appelez
+197	Un problème ?
+198	{0} l’assistance NYANSATEK au
+199	Connexion
+200	Connectez-vous avec le
+201	et le mot de passe créés pour vous par le propriétaire, pas avec le nom de l’entreprise.
+202	Tout ce qu’il faut pour acheter de l’or et payer un vendeur. Appuyez sur un titre pour l’ouvrir.
+203	La journée en un coup d’œil : or acheté, argent versé aux vendeurs, caisse restante et les 7 derniers jours.
+204	Achetez de l’or raffiné ou brut, voyez le prix calculé, payez le vendeur et imprimez le reçu.
+205	Enregistrez l’argent reçu pour acheter et voyez le solde d’ouverture et de clôture de chaque jour.
+206	L’or en stock, les envois d’or, le marché mondial de l’or et vos taux d’achat et de revente.
+207	Vos vendeurs habituels, combien de fois ils vous vendent et ce que vous leur avez payé.
+208	Créez les identifiants du personnel et désactivez-les quand quelqu’un part.
+209	Le registre complet des achats et des envois, le rapport de bénéfices et vos dépenses.
+210	Nom, téléphone et adresse du comptoir pour les reçus, une sauvegarde de vos données et l’installation de l’application.
+211	Mise en place
+212	À quoi sert chaque écran
+213	Taux
+214	Acheter de l’or
+215	Caisse
+216	Stock et envois
+217	Registre et bénéfices
+218	Routine quotidienne
+219	Mettre en place votre comptoir (dans cet ordre)
+220	Saisissez le nom, le téléphone et l’adresse du comptoir pour qu’ils s’impriment sur chaque reçu.
+221	Fixez les taux d’achat du jour
+222	Taux par livre
+223	Taux par blade
+224	et votre taux de revente.
+225	Enregistrez l’argent qui vous a été remis pour acheter.
+226	Ajoutez vos vendeurs habituels. Vous pouvez acheter à toute autre personne comme vendeur de passage.
+227	Créez un identifiant pour chaque membre du personnel qui pèse l’or.
+228	Achetez votre premier or et imprimez le reçu.
+229	Fixer vos taux d’achat et de revente
+230	et trouvez
+231	Taux d’achat et de revente
+232	utilisé pour l’or raffiné et le
+233	utilisé pour l’or brut (Box).
+234	c’est-à-dire le prix auquel vous comptez vendre.
+235	Enregistrer les taux
+236	L’historique de vos taux
+237	conserve les anciens.
+238	La carte
+239	Marché mondial de l’or
+240	sur le même écran indique le cours mondial et le taux du dollar à titre indicatif. Elle ne modifie pas vos taux.
+241	Suivre la caisse
+242	Chaque fois que de l’argent vous est envoyé pour acheter, appuyez sur
+243	Enregistrer l’argent reçu
+244	et saisissez le montant, sa provenance et une note.
+245	L’argent payé aux vendeurs est déduit automatiquement de la caisse à chaque achat enregistré.
+246	Solde d’ouverture et de clôture quotidien
+247	affiche pour chaque jour le solde d’ouverture, l’argent reçu, l’argent versé et le solde de clôture.
+248	L’or en stock et les envois d’or
+249	pour voir ce que vous détenez, réparti entre Raffiné et Box.
+250	Quand vous vendez ou envoyez de l’or, remplissez
+251	Envoyer / vendre de l’or
+252	le stock d’où il provient, le poids et l’acheteur.
+253	Enregistrer l’envoi
+254	L’or sort de votre stock et la vente apparaît dans le registre.
+255	Gérer vos vendeurs
+256	Ajouter un vendeur
+257	Saisissez le nom et, si vous l’avez, un numéro de téléphone.
+258	Choisissez le vendeur sur l’écran Acheter de l’or à chaque fois qu’il vous vend.
+259	La liste des vendeurs indique alors combien de fois chacun vous a vendu, combien d’or il a fourni et ce que vous lui avez payé.
+260	Donner au personnel ses propres identifiants

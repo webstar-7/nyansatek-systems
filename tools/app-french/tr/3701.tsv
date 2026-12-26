@@ -1,0 +1,228 @@
+3701	Connexion impossible. Votre réseau bloque peut-être les appels directs.
+3702	Tentative de connexion en cours. Un serveur relais est peut-être nécessaire.
+3703	(organisateur)
+3704	Couper le micro
+3705	Activer le micro
+3706	Caméra activée
+3707	Caméra désactivée
+3708	Arrêter le partage
+3709	Partager l’écran
+3710	Couper le micro de tous
+3711	Ajouter des personnes
+3712	Ajouter des personnes à cet appel
+3713	Les appeler
+3714	Hors ligne
+3715	Il n’y a personne d’autre à ajouter.
+3716	Appel en cours.
+3717	Réunions
+3718	Appeler quelqu’un
+3719	Historique
+3720	Activez-les dans
+3721	Demandez à votre administrateur de les activer.
+3722	Les appels et réunions sont désactivés. {0}
+3723	Appels vidéo, conférences téléphoniques et réunions planifiées
+3724	Un service
+3725	Personnes invitées
+3726	En cours, {0} dans la salle
+3727	Rejoindre
+3728	Ouvre 10 minutes avant
+3729	{0} à {1} · {2} min · Organisateur : {3}
+3730	Planifier une réunion
+3731	Aucune réunion à venir
+3732	Les réunions planifiées par la direction apparaîtront ici.
+3733	Lancer une conférence avec la sélection
+3734	Les appels entre membres du personnel sont désactivés par votre administrateur.
+3735	Personne d’autre à appeler pour l’instant.
+3736	Les appels sonnent tant que l’autre personne a l’application ouverte dans son navigateur. Une étiquette verte « En ligne » signifie qu’elle est joignable maintenant.
+3737	Sortant
+3738	Manqué
+3739	Avec
+3740	Aucun appel pour l’instant.
+3741	Propriétaires, administrateurs et agents RH uniquement
+3742	Ainsi que les personnes qui encadrent une équipe
+3743	Nombre maximal de personnes par appel
+3744	La vidéo passe directement d’un navigateur à l’autre : 6 personnes ou moins, c’est l’idéal.
+3745	Durée de sonnerie (secondes)
+3746	Au-delà, l’appel compte comme manqué.
+3747	Activer les appels et réunions
+3748	Qui peut planifier des réunions
+3749	Ce que le personnel peut faire
+3750	Le personnel peut s’appeler
+3751	Le personnel peut lancer des conférences
+3752	Vérifier le serveur relais
+3753	Planifier
+3754	ex. Réunion mensuelle de tous
+3755	Début
+3756	15 minutes
+3757	30 minutes
+3758	45 minutes
+3759	1 heure
+3760	1 h 30
+3761	2 heures
+3762	Qui est invité
+3763	Personnes choisies
+3764	Service (si un service)
+3765	Personnes (si personnes choisies)
+3766	Réunion planifiée.
+3767	Avance sur salaire
+3768	Avance de loyer
+3769	Prêt au personnel
+3770	Autre avance
+3771	Carte nationale d’identité
+3772	Permis de conduire
+3773	Carte d’électeur
+3774	Titre de séjour
+3777	Salaire de base.
+3778	{0} sur {1} personnes ont un contrat mensuel actif avec un salaire de base. Ces personnes seront
+3779	dans la paie tant que ce n’est pas le cas
+3780	Ouvrez la personne, allez dans
+3781	ajoutez un contrat avec le statut
+3782	et son
+3783	Salaire de base
+3784	vient du contrat de chaque personne : ouvrez la personne, allez dans
+3785	et ajoutez un contrat
+3786	avec son
+3787	Retenues légales.
+3788	Les tranches de retraite et d’impôt sur le revenu sont configurées.
+3789	Pas encore d’élément de cotisation retraite (CNSS/CNPS).
+3790	Pas encore d’élément de cotisation retraite (CNSS/CNPS).
+3791	Pas encore de tranches d’impôt sur le revenu.
+3793	Ajoutez les règles de cotisation retraite (CNSS/CNPS) et d’impôt sur le revenu de votre pays dans Éléments de paie et Tranches d’impôt.
+3794	Les avances et avances de loyer
+3795	ont leur propre page
+3796	Elles sont déduites automatiquement.
+3797	nécessitent la mise à jour de la base de données
+3798	Exécutez-la dans l’éditeur SQL pour les activer.
+3799	Liste de contrôle de la paie
+3800	Remboursé
+3801	Enregistrer un remboursement
+3802	{0}, accordé le {1}
+3803	à partir de {0}
+3804	Avances sur salaire, avances de loyer et prêts au personnel
+3805	Avance
+3806	Montant accordé
+3807	Retenue mensuelle
+3808	Remboursé
+3809	Reste dû
+3810	Aucune avance pour l’instant
+3811	Enregistrez une avance sur salaire, une avance de loyer ou un prêt : il est retenu automatiquement sur la paie chaque mois jusqu’au remboursement complet.
+3812	Reste dû par le personnel
+3813	La retenue mensuelle est prélevée
+3814	après impôt
+3815	sur chaque bulletin et ne fait jamais passer le salaire sous zéro. Elle est enregistrée comme remboursée quand vous
+3816	la paie (et annulée si vous la rouvrez). Si quelqu’un rembourse en espèces, utilisez « Enregistrer un remboursement ». La personne voit ces retenues sur son bulletin.
+3817	Facultatif, ex. Avance de loyer (6 mois)
+3818	C’est le nom affiché sur le bulletin.
+3819	Retenu chaque mois
+3820	Le dernier mois ne prélève que le reste.
+3821	Première retenue en
+3822	Date d’octroi
+3823	Avance enregistrée. Elle sera retenue sur la prochaine paie calculée.
+3824	Enregistrer un remboursement
+3825	Montant remboursé
+3826	ex. Payé en espèces
+3827	{0} pour {1}. Reste dû
+3828	Remboursement enregistré.
+3829	{0} : historique
+3830	Comment
+3831	Retenu sur la paie
+3832	Remboursé directement
+3833	Rien n’a encore été remboursé.
+3834	Accordé {0} le {1}. Reste dû
+3835	Copié dans le presse-papiers.
+3836	Copie impossible. Sélectionnez le texte et copiez-le manuellement.
+3837	E-mail de confirmation renvoyé.
+3838	Supprimer ce contrat ? Cette action est irréversible.
+3839	Contrat supprimé.
+3840	Supprimer ce document ? Cette action est irréversible.
+3841	Document supprimé.
+3842	Supprimer ce service ? Ses employés n’auront plus de service.
+3843	Service supprimé.
+3844	Supprimer ce poste ? Ses employés n’auront plus de poste.
+3845	Poste supprimé.
+3846	Annuler cette invitation ?
+3847	Invitation annulée.
+3848	Retirer l’accès de cette personne à l’organisation ?
+3849	Accès retiré.
+3851	Accès mis à jour.
+3852	Statut mis à jour.
+3854	Ces informations sont incorrectes. Vérifiez le code de l’organisation, le matricule et le mot de passe, ou demandez aux RH de réinitialiser votre mot de passe.
+3855	Mot de passe enregistré.
+3856	Si cette adresse a un compte, un lien de réinitialisation est en route.
+3857	Mot de passe mis à jour.
+3858	Paramètres enregistrés.
+3859	Annuler cette demande de congé ?
+3860	Congé annulé.
+3861	Supprimer ce type de congé ?
+3862	Type de congé supprimé.
+3863	Supprimer ce jour férié ?
+3864	Jour férié supprimé.
+3865	Supprimer ces horaires ? Les employés qui les utilisent reviendront à l’horaire par défaut.
+3866	Horaires supprimés.
+3867	Arrivée pointée.
+3868	Départ pointé.
+3870	{0} jour{1} ouvré{1} (week-ends et jours fériés exclus).
+3871	Ces dates ne comportent aucun jour ouvré.
+3873	Jours de week-end enregistrés.
+3874	Supprimer cette paie en brouillon et ses bulletins ?
+3875	Paie supprimée.
+3876	Valider cette paie ? Elle sera verrouillée et les employés pourront voir leurs bulletins.
+3877	Paie validée.
+3878	Marquer cette paie comme payée ? Une paie payée est définitive.
+3879	Marquée comme payée.
+3880	Rouvrir cette paie ? Les employés ne verront plus ces bulletins jusqu’à une nouvelle validation.
+3881	Paie rouverte.
+3883	Net
+3884	Supprimer cet élément de paie ? Les bulletins passés ne sont pas affectés.
+3885	Élément de paie supprimé.
+3886	Supprimer cette tranche d’impôt ?
+3887	Tranche d’impôt supprimée.
+3888	Retirer cet élément de paie de l’employé ?
+3889	Élément de paie retiré.
+3890	Supprimer cette offre d’emploi ?
+3891	Offre d’emploi supprimée.
+3892	Candidat ramené à l’étape Candidature reçue.
+3893	Supprimer ce candidat et ses entretiens ? Cette action est irréversible.
+3894	Candidat supprimé.
+3895	Annuler cet entretien ?
+3896	Entretien annulé.
+3897	Déplacé vers {0}.
+3898	Annuler cette avance ? Plus rien ne sera retenu sur la paie, et le solde restant dû est annulé.
+3899	Avance annulée.
+3902	Cochez d’abord les personnes à appeler.
+3903	Retirer cette personne de l’appel ?
+3904	Annuler cette réunion ?
+3905	Réunion annulée.
+3906	Vérification
+3907	Les appels ne sont pas encore activés. Cochez « Activer les appels et réunions », enregistrez, puis vérifiez à nouveau.
+3908	Un serveur relais est configuré. Les appels devraient fonctionner sur la plupart des réseaux.
+3909	Vérification impossible.
+3910	Supprimer ce portail ? Ses scans passés sont conservés.
+3911	Portail supprimé.
+3912	Réinitialiser le mot de passe de ce portail ? Le portail aura besoin du nouveau pour se connecter.
+3913	Créer une nouvelle clé de terminal pour ce portail ? L’ancienne clé cessera de fonctionner.
+3915	Retirer cette carte ? Elle cesse de fonctionner immédiatement.
+3916	Carte retirée.
+3917	Déconnecter ce portail ?
+3918	Réinitialiser le mot de passe de {0} ? Son ancien mot de passe cessera de fonctionner.
+3919	Merci.
+3920	Marqué comme lu.
+3921	Supprimer cette annonce ?
+3922	Annonce supprimée.
+3923	Supprimer ce document ?
+3924	Supprimer cet objectif ?
+3925	Objectif supprimé.
+3926	Supprimer ce cycle d’évaluation et toutes ses évaluations ? Cette action est irréversible.
+3927	Cycle d’évaluation supprimé.
+3928	Le cycle est ouvert. {0} nouvelle{1} évaluation{1} créée{1}.
+3929	Clôturer ce cycle ? Il ne sera plus possible de soumettre des évaluations.
+3930	Cycle d’évaluation clôturé.
+3931	Supprimer cette formation ? Les historiques de formation existants sont conservés.
+3932	Formation supprimée.
+3933	Supprimer cet historique de formation ?
+3934	Historique de formation supprimé.
+3935	Choisissez une organisation
+3936	Chargement de votre espace
+3937	Vous avez rejoint {0}.
+3938	Installer NYANSATEK HRMS
+3939	dans Safari.

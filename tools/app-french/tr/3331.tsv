@@ -1,0 +1,361 @@
+3331	Personne
+3332	Formations obligatoires
+3333	Aucune formation enregistrée
+3334	Attribuez une formation pour commencer.
+3335	Obligatoire
+3336	{0} mois
+3337	N’expire pas
+3338	Modifier la formation
+3339	Supprimer la formation
+3340	Durée
+3341	Certificat valable
+3342	Aucune formation pour l’instant
+3343	Ajoutez les formations suivies par votre équipe, par exemple Premiers secours ou Sécurité incendie.
+3344	Formations, réussites et expiration des certificats
+3345	Organisme
+3346	Durée (heures)
+3347	Certificat valable (mois)
+3348	Laissez vide s’il n’expire jamais. Les dates d’expiration sont alors calculées automatiquement quand quelqu’un termine la formation.
+3349	Obligatoire pour tous
+3350	Formation enregistrée.
+3351	Attribuer
+3352	Formation ponctuelle (saisissez un titre)
+3353	Titre de la formation ponctuelle
+3354	Nécessaire seulement si aucune formation n’est choisie.
+3355	Date d’échéance
+3357	Attribuée à {0} {1}.
+3358	Marquer comme terminée : {0}
+3359	Terminée le
+3360	Le certificat expire le
+3361	Laissez vide pour utiliser la durée de validité de la formation, si elle en a une.
+3362	Fichier du certificat
+3363	Facultatif. Ajouté aussi aux documents de l’employé.
+3365	Certificat {0}
+3366	Formation marquée comme terminée.
+3367	Graphique
+3368	Moins d’un an
+3369	1 à 3 ans
+3370	3 à 5 ans
+3371	5 à 10 ans
+3372	10 ans ou plus
+3373	Rotation du personnel, 12 derniers mois
+3374	{0} ans
+3375	Ancienneté moyenne
+3376	{0} arrivées, {1} départs
+3377	12 derniers mois
+3378	Effectifs par mois
+3379	D’après les dates d’embauche et de départ. Les employés sans date d’embauche ne sont pas comptés dans cet historique.
+3380	Arrivées et départs
+3381	Partis
+3382	Arrivées et départs par mois
+3383	Par service
+3384	Par ancienneté
+3385	Par type d’emploi
+3386	Par sexe
+3387	Congés pris en {0}
+3388	{0} jours
+3389	Aucun congé validé cette année pour l’instant.
+3390	{0} jours ouvrés au total. {1} demande{2} en attente de décision.
+3391	Jours de congé par mois
+3392	Comptés dans le mois où le congé commence.
+3393	Choisissez les dates et sélectionnez Afficher le rapport.
+3394	Personne n’a été en retard.
+3395	Aucune absence injustifiée.
+3396	Taux de présence
+3397	Arrivées en retard
+3398	Jours d’absence sans congé
+3399	Jours en congé validé
+3400	Taux de présence par service
+3401	Le plus de minutes de retard
+3402	Le plus de jours d’absence
+3403	Présences sur une période
+3404	Les jours ouvrés excluent les week-ends et les jours fériés.
+3405	Coût par paie
+3407	Coût de la paie par période
+3408	Les paies validées apparaîtront ici.
+3409	Seules les paies validées et payées sont incluses.
+3410	Totaux à ce jour en {0}
+3411	Paies
+3412	Impôt sur le revenu retenu
+3413	Coût de la paie
+3414	Candidats par étape
+3415	Aucun candidat pour l’instant.
+3416	Offres ouvertes
+3417	Candidats en cours
+3418	Personnes embauchées
+3419	Délai moyen entre candidature et prise de poste (jours)
+3420	Notes finales, {0}
+3421	Aucune évaluation finalisée pour l’instant.
+3422	Avancement des évaluations
+3423	Évaluations de ce cycle
+3424	Auto-évaluations soumises
+3425	Finalisées
+3426	Note finale moyenne
+3427	Formations obligatoires à jour
+3428	Aucune formation obligatoire définie pour l’instant.
+3429	Formations terminées, 12 derniers mois
+3430	Certificats expirant dans les 60 jours
+3431	Certificats déjà expirés
+3432	Attribuées, pas encore terminées
+3433	{0}, au {1}
+3434	Actualités
+3435	Règlement
+3436	Urgent
+3437	Manuel
+3438	Formulaire
+3439	annonce non lue
+3440	annonces non lues
+3441	demande de congé à traiter
+3442	demandes de congé à traiter
+3443	entretien sur lequel donner un avis
+3444	entretiens sur lesquels donner un avis
+3445	formation à terminer
+3446	formations à terminer
+3447	certificat expirant bientôt
+3448	certificats expirant bientôt
+3449	Lu
+3450	J’ai lu et compris
+3451	Marquer comme lu
+3452	Épinglé
+3453	Modifier l’annonce
+3454	Supprimer l’annonce
+3455	RH
+3456	{0} sur {1} {2}
+3457	Aucune annonce pour le moment.
+3458	Tout voir
+3459	Votre présence est enregistrée au portail. Scannez votre carte en arrivant et en partant.
+3460	Vous n’avez pas encore pointé.
+3461	Présent depuis
+3462	Journée terminée : de {0} à {1}
+3463	Solde de congés
+3464	Dernier bulletin de paie
+3465	Voir le bulletin
+3466	Vous êtes à jour.
+3467	À faire
+3468	Jours fériés à venir
+3469	Demandez aux RH de le lier : vos congés, bulletins et informations apparaîtront alors ici.
+3470	Tout marquer comme lu
+3471	Nouvelle annonce
+3472	Actualités et avis de votre organisation
+3473	Aucune annonce pour l’instant
+3474	Les actualités et avis de l’entreprise apparaîtront ici.
+3475	Qui doit la voir
+3476	Publier le
+3477	Une date future la programme.
+3478	Masquer après
+3479	Épingler en haut
+3480	Demander aux personnes de confirmer qu’elles l’ont lue
+3481	Annonce enregistrée.
+3482	À propos de nous
+3483	Règlements et documents
+3484	Annuaire du personnel
+3485	Ajouter les informations de l’entreprise
+3486	À propos
+3487	Mission
+3488	Valeurs
+3489	Adresse
+3490	Jours fériés à venir
+3491	Ajoutez une présentation, votre mission et vos coordonnées pour votre équipe.
+3492	Votre équipe RH ne l’a pas encore ajouté.
+3493	Pas encore d’informations sur l’entreprise
+3494	Ajouter un document
+3495	Aucun document pour l’instant
+3496	Les manuels, règlements et formulaires seront listés ici.
+3497	Chargement de l’annuaire
+3498	Rechercher par nom, poste ou service
+3499	Rechercher dans l’annuaire
+3500	Personne ne correspond à votre recherche.
+3501	Informations de l’entreprise
+3502	Informations de l’entreprise enregistrées.
+3503	ex. Manuel de l’employé 2026
+3504	Facultatif. Tout le monde dans l’organisation peut le télécharger.
+3506	Document ajouté.
+3507	Vous pouvez mettre à jour vos coordonnées ici. Pour modifier autre chose, comme votre nom, votre poste ou votre salaire, adressez-vous aux RH.
+3508	Vos informations ont été mises à jour.
+3509	Salaire brut à ce jour en {0}
+3510	Impôt sur le revenu payé
+3511	Bulletins de cette année
+3512	Vos bulletins de paie apparaissent ici une fois la paie validée
+3513	Aucun bulletin pour l’instant
+3514	Ils apparaîtront ici après validation de la paie.
+3515	Toute personne ayant un e-mail professionnel a déjà un identifiant ou une invitation en attente.
+3516	Inviter tous les employés
+3517	Créer {0} invitation{1}
+3518	Ceci invite
+3519	{0} qui ont un e-mail professionnel mais pas encore d’identifiant. Chacun est lié à sa propre fiche d’employé et ne voit que ses propres informations.
+3520	l’adresse e-mail professionnelle enregistrée pour vous
+3521	Invitations prêtes
+3522	Envoyez ce message à chaque personne. Elle rejoint l’organisation automatiquement en se connectant avec son e-mail professionnel.
+3523	Destinataires
+3524	Copier la liste d’e-mails
+3525	Tout le monde a déjà un identifiant.
+3526	Créer un identifiant pour {0}
+3527	Créer {0} identifiant{1}
+3528	Chaque personne reçoit un compte avec un mot de passe temporaire. Elle choisit son propre mot de passe à la première connexion et ne voit que ses propres informations.
+3529	Utiliser l’e-mail professionnel comme identifiant quand il existe
+3530	Sinon, la personne se connecte avec le code de l’organisation et un matricule, ce qui fonctionne même sans e-mail.
+3531	Code de l’organisation : {0} Matricule : {1}
+3532	{0} Site : {1} {2} Mot de passe temporaire : {3}
+3533	Identifiants de connexion
+3534	Matricule ou e-mail
+3535	Impossible de terminer
+3536	Ces mots de passe ne sont affichés qu’une fois. Imprimez-les ou copiez-les maintenant et remettez-les en main propre. Chacun doit choisir un nouveau mot de passe à sa première connexion.
+3537	Connectez-vous avec ces informations. Il vous sera demandé de choisir votre propre mot de passe. Gardez-le pour vous.
+3538	QR / code-barres
+3539	Carte RFID
+3540	Terminal d’empreinte ou de reconnaissance faciale
+3541	QR
+3542	RFID
+3543	Terminal
+3544	Carte d’identité
+3545	Photo : {0}
+3546	Ou choisissez une photo sur cet appareil
+3547	Une photo nette, de face. Le gardien la voit quand la carte est scannée.
+3548	Prendre une photo
+3549	Capturer
+3550	Reprendre
+3551	Photo enregistrée.
+3552	Ce navigateur ne peut pas ouvrir la caméra ici. Utilisez « choisir une photo » ci-dessous (sur un téléphone, cela ouvre l’appareil photo).
+3553	La caméra n’a pas pu s’ouvrir. Autorisez l’accès à la caméra dans votre navigateur, ou choisissez plutôt une photo.
+3554	La caméra démarre encore. Réessayez dans une seconde.
+3556	Sélectionnez au moins une personne.
+3557	N° {0}
+3558	Personnes et cartes
+3559	Portails et appareils
+3560	Journal des scans
+3561	Le scan au portail est désactivé. Activez-le dans
+3562	quand votre portail est prêt. D’ici là, le personnel peut continuer à pointer depuis son propre portail.
+3563	Scan au portail, cartes d’identité et qui est sur place
+3564	Carte inconnue
+3565	Accepté
+3566	Doublon
+3567	Refusé
+3568	Résultat
+3569	Personne sur place.
+3570	Sur place maintenant
+3571	Arrivées du jour
+3572	Départs du jour
+3573	Scans refusés aujourd’hui
+3574	Scans du jour
+3575	Mise à jour toutes les 20 secondes
+3576	Retirer cette carte
+3577	Pas encore de carte
+3578	Imprimer la carte
+3579	Émettre et imprimer la carte
+3580	Ajouter un identifiant
+3581	Cartes et identifiants
+3582	Personne ne correspond.
+3583	Rechercher des personnes
+3584	Imprimer les cartes de la sélection
+3585	Imprimer les cartes de tous ceux qui n’en ont pas
+3586	Une carte QR ou code-barres est créée pour chaque personne. Les badges RFID et les identifiants des terminaux d’empreinte ou faciaux s’ajoutent avec « Ajouter un identifiant ». Retirer une carte la désactive immédiatement.
+3587	Identifiant créé
+3588	Créer l’identifiant du portail
+3589	Modifier le portail
+3590	Supprimer le portail
+3591	Clé du terminal
+3592	Identifiant de l’appareil
+3593	Dernier scan
+3594	Aucun portail pour l’instant
+3595	Ajoutez chaque entrée où vous scannez, par exemple « Portail principal ».
+3596	Portails
+3597	Importer un journal de terminal
+3598	Ajouter un portail
+3599	Configurer un portail
+3600	Ajoutez le portail, puis sélectionnez
+3601	et imprimez ou notez les informations.
+3602	Sur l’ordinateur ou la tablette du portail, ouvrez ce site et connectez-vous avec l’option
+3603	en utilisant ces informations. L’écran devient l’écran de scan.
+3604	Branchez un lecteur USB de codes-barres ou RFID (il fonctionne comme un clavier), ou utilisez la caméra d’une tablette.
+3605	Pour un terminal d’empreinte ou facial : utilisez
+3606	s’il peut envoyer les scans à une adresse web, ou exportez son journal et utilisez
+3607	Tous les scans
+3608	Doublons
+3609	Aucun scan à afficher.
+3610	Filtrer les scans
+3611	Ajouter une correction
+3612	Chaque scan est conservé exactement tel qu’il a eu lieu. Les corrections sont ajoutées comme nouvelles entrées avec un motif, jamais en modifiant une ancienne. Les 300 derniers scans sont affichés.
+3613	Le personnel pointe depuis son propre portail
+3614	Le portail est désactivé.
+3615	Au portail uniquement
+3616	Les boutons de pointage disparaissent du portail du personnel.
+3617	Les deux
+3618	Le personnel peut scanner au portail ou pointer sur le portail.
+3619	Ignorer un doublon dans un délai de (secondes)
+3620	La même carte deux fois de suite ne compte qu’une fois.
+3621	Service le plus long (heures)
+3622	Un scan aussi longtemps après l’arrivée compte encore comme un départ : les services de nuit fonctionnent.
+3623	Comment la présence est enregistrée
+3624	Moyens d’identification du personnel
+3625	Codes QR et codes-barres (cartes imprimées)
+3626	Badges RFID sans contact
+3627	Terminaux d’empreinte et de reconnaissance faciale
+3628	Au portail
+3629	Afficher la photo de la personne pour que le gardien vérifie que c’est bien elle
+3630	Enregistrer les réglages
+3631	ex. Portail principal
+3632	Portail enregistré.
+3633	Ajouter un identifiant pour {0}
+3634	Numéro de carte ou identifiant
+3635	Passez la carte sur un lecteur USB ou scannez le code-barres pendant que cette case est sélectionnée. Pour un terminal, saisissez l’identifiant de la personne tel qu’enregistré sur le terminal.
+3636	Libellé
+3637	Facultatif, ex. Badge bleu
+3638	Identifiant ajouté.
+3639	Enregistrer la correction
+3640	Sens
+3641	Arrivé
+3642	ex. Carte perdue, le gardien l’a laissé entrer
+3643	À utiliser quand quelqu’un a oublié de scanner. La correction est ajoutée au journal avec votre motif.
+3644	Correction ajoutée.
+3645	Importer
+3646	Aucun portail en particulier
+3647	Fichier journal (CSV ou texte)
+3648	Téléversez le journal exporté de votre terminal d’empreinte ou facial. Chaque ligne doit contenir l’identifiant terminal de la personne et l’heure, par exemple
+3649	Une troisième colonne « in » ou « out » est facultative. Les heures sont lues dans le fuseau horaire de cet ordinateur. Les terminaux d’empreinte et faciaux doivent être activés dans les Paramètres.
+3650	Importé
+3651	lignes : {0} enregistrées, {1} doublons, {2} non reconnues ou refusées.
+3654	Cette clé n’est affichée qu’une fois. Quiconque la possède peut envoyer des scans pour ce portail. Créer une nouvelle clé désactive l’ancienne.
+3655	Clé
+3656	Envoyez chaque scan à cette adresse en requête POST avec un corps JSON
+3657	Copier la clé
+3659	Démarrage du portail
+3660	{0} en attente d’envoi
+3661	Aucun scan pour l’instant.
+3662	Le scan au portail est désactivé
+3663	Demandez aux RH de l’activer dans Portail et cartes, Paramètres.
+3664	Arrêter la caméra
+3665	Utiliser la caméra
+3666	Son activé
+3667	Son désactivé
+3668	Scannez ou saisissez un code, puis appuyez sur Entrée
+3669	Prêt
+3670	Scannez une carte, passez un badge ou saisissez un code.
+3671	Automatique
+3672	Scanner
+3673	ENTRÉE
+3674	SORTIE
+3676	DÉJÀ SCANNÉ
+3677	à l’heure
+3678	ENREGISTRÉ
+3679	REFUSÉ
+3680	Non reconnu
+3681	Pas de connexion. Enregistré sur cet appareil, l’envoi se fera automatiquement.
+3682	Ce navigateur ne peut pas lire les codes avec la caméra. Utilisez un lecteur USB ou saisissez le code.
+3683	La caméra n’a pas pu démarrer.
+3684	Mes scans au portail
+3685	Entrant
+3686	Conférence téléphonique
+3687	Appel entrant de {0}
+3688	{0} autres appellent
+3689	{0} vous appelle
+3690	Accepter
+3691	L’appel est terminé.
+3692	Vous êtes en communication.
+3693	Rejoindre
+3694	Ce navigateur ne peut pas passer d’appels. Utilisez une version récente de Chrome, Edge, Firefox ou Safari.
+3695	Impossible d’utiliser votre micro. Autorisez l’accès dans le navigateur et réessayez.
+3696	Aucune caméra trouvée. Vous rejoignez en audio seulement.
+3697	L’organisateur a coupé votre micro.
+3698	Le partage d’écran n’est pas disponible dans ce navigateur.
+3699	Sonnerie
+3700	Connexion

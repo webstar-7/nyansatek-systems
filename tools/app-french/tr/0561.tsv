@@ -1,0 +1,255 @@
+561	Parrain
+562	Région
+563	En attente (règle des ventes)
+564	Total versé
+565	Expiré au profit de NYANSATEK
+566	Paiements à effectuer
+567	Tout ce qui est prêt à être versé, par pays, dans la devise de paiement de chaque commercial. Payez une fois par mois, puis appuyez sur
+568	Marquer comme payé
+569	pour chaque commercial payé.
+570	Toutes les commissions
+571	Aucune commission pour l’instant.
+572	Agent
+573	Équipe niveau {0}
+574	Vente personnelle
+575	Marquer comme non payé
+576	Produit
+577	Montant de la vente
+578	Commission
+579	Impossible de charger les paiements.
+580	Rien à payer pour le moment.
+581	État
+582	comprend des ventes dans une autre devise, converties
+583	{0} commercial(aux) · {1}
+584	Télécharger le CSV
+585	Commercial
+586	Commissions
+587	À verser
+588	Mise à jour impossible.
+589	E-mail
+590	Comprend des montants convertis
+593	Envoi
+594	Trop de demandes de réinitialisation à l’instant. Patientez quelques minutes et réessayez.
+595	Si cette adresse a un compte NYANSATEK, un lien de réinitialisation est en route. Vérifiez votre boîte de réception et vos spams. Le lien ne fonctionne qu’une fois et expire au bout d’une heure.
+596	Envoyer le lien
+597	Les deux mots de passe ne correspondent pas.
+598	Enregistrement
+599	Choisissez un mot de passe différent de l’ancien.
+600	Ce lien de réinitialisation a expiré ou a déjà été utilisé. Revenez en arrière et demandez-en un nouveau.
+601	Enregistrer et se connecter
+602	Ce lien de réinitialisation a expiré ou a déjà été utilisé. Saisissez votre e-mail pour en recevoir un nouveau.
+603	Tous les systèmes
+604	Liste de prix
+606	Gérez votre école avec une seule application
+607	Présences au portail, avec SMS aux parents
+608	Frais de scolarité, reçus et relances des impayés
+609	Notes, résultats et bulletins
+610	Identifiants enseignant, parent et administrateur
+611	Fonctionne sur téléphone, tablette ou PC
+613	Vendez plus vite, ne perdez jamais le fil du stock
+614	Encaissement rapide avec reçus imprimés ou par SMS
+615	Stock dans les magasins et l’entrepôt
+616	Crédit clients et fournisseurs
+617	Identifiants caissiers et rapports quotidiens
+618	Fonctionne sans Internet
+620	Commandes, cuisine et menu au même endroit
+621	Commandes sur place, à emporter et en livraison
+622	Écran cuisine pour vos cuisiniers
+623	Menu avec plats épuisés désactivables
+624	Commandes en ligne via NYANSATEK Food
+625	Rapports de ventes et de bénéfices
+626	Achetez l’or comme le veut le marché
+627	Prix de l’or raffiné et brut (Box) calculés pour vous
+628	Table de densité des carats intégrée
+629	Cours mondial de l’or en USD et en monnaie locale
+630	Caisse et solde quotidiens
+631	Stock disponible par type
+633	Votre personnel, les congés et la paie, maîtrisés
+634	Dossiers et contrats des employés
+635	Demandes et validations de congés
+636	Pointage et scan au portail
+637	Paie avec bulletins de salaire
+638	Un identifiant pour chaque employé
+640	Une vraie comptabilité, sans le casse-tête
+641	Des écritures toujours équilibrées
+642	Plan comptable et grand livre
+643	Balance en temps réel
+644	Compte de résultat et bilan
+645	NYANSATEK Hôtel & Auberge
+646	La réception sur un seul écran
+647	Tableau des chambres : qui est là, qui arrive
+648	Réservations et acomptes, sans double réservation
+649	Repas et blanchisserie ajoutés à la note
+650	Facture imprimée au départ
+651	Totaux espèces, Mobile Money et carte chaque jour
+652	NYANSATEK Pharmacie
+653	Ne vendez jamais un médicament périmé
+654	Délivrance rapide avec reçus
+655	Stock par lot et date de péremption
+656	Le lot le plus ancien vendu en premier
+657	Alertes avant la péremption des médicaments
+658	Liste de réapprovisionnement avant la rupture
+659	NYANSATEK Clinique
+660	De l’accueil au paiement
+661	File de patients et rendez-vous
+662	Dossiers avec constantes et allergies
+663	Ordonnances imprimées
+664	Frais, paiements et soldes
+665	Notes réservées au personnel soignant
+666	NYANSATEK Diagnostic
+667	De la demande au compte rendu validé
+668	Étiquettes code-barres pour chaque échantillon
+669	Résultats comparés aux valeurs normales
+670	Validation avant diffusion
+671	Comptes rendus imprimés sur votre en-tête
+672	Médecins prescripteurs et commissions
+673	NYANSATEK Salle de sport
+674	Des membres qui entrent, des paiements à l’heure
+675	Pointage des membres par numéro
+676	Les abonnements expirés refusés à l’entrée
+677	Formules, renouvellements et reçus
+678	Pass journée sans abonnement
+679	Qui expire cette semaine
+680	NYANSATEK Église & Association
+681	Chaque membre, chaque franc, en ordre
+682	Membres et groupes
+683	Dîmes, offrandes et cotisations avec reçus
+684	Promesses de dons et suivi
+685	Présences à chaque culte
+686	Relevés annuels des dons
+687	NYANSATEK Transport
+688	Vendez les places, jamais deux fois
+689	Réservation sur un plan des sièges
+690	Billets imprimés et remboursements
+691	Voyages et listes de passagers
+692	Recettes par guichetier, espèces et Mobile Money
+693	Votre commercial NYANSATEK
+694	Achetez sur nyansatek.systems et saisissez le code {0} au paiement
+695	SYSTÈME NYANSATEK
+697	ou {0} par an · sans frais d’installation · opérationnel le jour même
+698	Systèmes de gestion
+699	Opérationnel le jour même du paiement.
+700	{0} par mois
+701	ou {0} par an
+702	Tous les identifiants du personnel inclus · téléphone, tablette ou PC · paiement par carte
+703	liste de prix
+704	Partager
+705	POS pour les boutiques
+707	Restaurant
+709	École
+711	Or
+713	RH
+715	Comptabilité
+717	Hôtel & Auberge
+719	Pharmacie
+721	Clinique
+723	Diagnostic
+725	Salle de sport
+727	Église & Association
+730	Les 13 systèmes
+732	Devenir commercial
+734	Copié
+735	Copier
+737	Préparation
+739	Diapositive {0} sur {1}
+740	Espace équipe — NYANSATEK Systems
+741	Espace équipe
+742	Connectez-vous avec l’e-mail et le mot de passe de votre candidature.
+743	Mot de passe oublié ?
+744	Réinitialiser votre mot de passe
+745	Saisissez l’e-mail avec lequel vous vous connectez : nous vous enverrons un lien pour définir un nouveau mot de passe.
+746	Retour à la connexion
+747	Définir un nouveau mot de passe
+748	Choisissez un nouveau mot de passe d’au moins 8 caractères.
+749	Nouveau mot de passe
+750	Confirmer le nouveau mot de passe
+751	Se déconnecter
+752	Tableau de bord
+754	Photo d’identité
+756	Prenez, détourez, cadrez et imprimez des photos d’identité et des planches.
+757	Photo en pied
+759	Prenez des photos de scène entière, changez l’arrière-plan et imprimez-les.
+761	Coupez et assemblez des clips, ajoutez texte et musique, exportez, et gardez chaque vidéo et projet dans une bibliothèque.
+762	Studio graphique
+764	Créez des mugs, t-shirts, affiches et certificats. Ouvrez des PDF et des scans pour en modifier le texte.
+767	Créez des beats et exportez en WAV, pistes séparées ou MIDI pour l’enregistrement. Générez n’importe quelle fréquence pour la méditation, le bien-être et la concentration, et découvrez comment fonctionne le son.
+769	Caisse pour les boutiques : vendez et imprimez des reçus, gérez le stock entre magasins, les fournisseurs et les rapports de ventes et de bénéfices.
+770	Caisse pour les restaurants et maquis : commandes, tables, écran cuisine, menu et rapports de ventes et de bénéfices.
+771	Gestion scolaire : inscription des élèves, présences, frais de scolarité, résultats, sorties au portail et messages aux parents.
+772	Dossiers du personnel, présences et scan au portail, congés, paie et bulletins, avances et prêts, évaluations, recrutement et appels d’équipe.
+774	Comptoir d’or : tables des carats et taux du jour, envois, argent reçu et dépenses.
+775	Comptabilité en partie double : écritures, grand livre, balance et états financiers.
+776	Tableau des chambres, réservations, arrivées et départs, notes des clients, factures et paiements en espèces, Mobile Money et carte.
+777	Délivrance, stock par lot et péremption, premier périmé premier sorti, alertes de péremption et mises au rebut.
+778	File de patients, rendez-vous, dossiers avec constantes, ordonnances imprimées, frais et soldes.
+779	Laboratoires et centres de diagnostic : demandes et facturation, étiquettes code-barres, résultats avec valeurs normales, validation, comptes rendus et commission des prescripteurs.
+780	Pointage des membres, formules, renouvellements, pass journée et paiements.
+781	Membres et groupes, dîmes, offrandes et cotisations avec reçus, promesses de dons, cultes et présences.
+782	Réservation sur un plan des sièges, billets, voyages, listes de passagers et recettes par guichetier.
+783	Boutique
+784	En ligne
+785	La boutique en ligne : achetez dans les commerces locaux, payez par Mobile Money et un livreur apporte la commande. Utilisez-la pour montrer aux clients comment commander. Les commandes passées ici sont réelles.
+786	Food
+787	Commandez à manger dans les restaurants proches, par l’application, un appel ou un message vocal. Utilisez-la pour montrer aux clients comment commander. Les commandes passées ici sont réelles.
+788	Console de l’équipe
+789	Équipe
+790	Gérez les commandes Store et Food : confirmez les paiements Mobile Money, les commandes par téléphone et message vocal, les livreurs, les paiements, les menus, les restaurants et les campagnes. Nécessite un identifiant d’équipe.
+791	Livreur
+792	Livreurs
+793	L’application des livreurs : inscription, prise de courses et confirmation des livraisons. Partagez-la avec ceux qui veulent livrer pour NYANSATEK.
+795	Ouverture de {0}
+798	École internationale de démonstration
+799	Administrateur
+801	Enseignant
+803	Parent
+805	Portail
+809	Caissier
+811	RESTAURANT DÉMO
+814	Cuisine
+816	Comptoir d’or de démonstration
+819	DÉMO (utilisez l’onglet E-mail)
+821	Agent RH
+823	Paie
+825	Employé
+830	Comptable
+833	Gérant
+835	Réception
+838	Pharmacien responsable
+840	Délivreur
+843	Administrateur
+845	Médecin
+851	Biologiste
+853	Validateur
+860	Trésorier
+862	Secrétaire
+865	Chef de gare
+867	Guichetier
+869	Mot de passe de tous les comptes de démonstration
+870	Mot de passe de tous les comptes de démonstration : demandez à votre chef d’équipe.
+871	{0} · NYANSATEK Resources
+872	Comptes de démonstration · NYANSATEK Resources
+873	Journal d’activité · NYANSATEK Resources
+874	Accès du personnel · NYANSATEK Resources
+875	Noms d’expéditeur · NYANSATEK Resources
+877	Vous avez été déconnecté.
+878	Veuillez vous reconnecter.
+879	Votre accès à NYANSATEK Resources a été désactivé. Demandez à votre administrateur s’il s’agit d’une erreur.
+881	Impossible de joindre le service de connexion. Vérifiez votre connexion Internet et rechargez la page.
+882	Impossible de joindre le service de connexion. Vérifiez votre connexion Internet et réessayez.
+883	E-mail ou mot de passe incorrect.
+885	Désactiver
+886	Activer
+887	Passer en personnel
+888	Passer en administrateur
+889	Responsable et équipe
+890	Réinitialiser le mot de passe
+891	Retirer
+892	Équipe : {0}
+893	Aucune équipe
+894	Responsable : {0}
+895	Aucun responsable
+896	Activé
+897	Désactivé
+898	Vu le {0}
+899	Désactivé depuis le {0}
+900	Par exemple Marketing

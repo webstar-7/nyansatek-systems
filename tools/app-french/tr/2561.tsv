@@ -1,0 +1,387 @@
+2561	Changer d’organisation
+2562	{0} est verrouillé
+2563	{0} Vos données sont en sécurité et seront de nouveau disponibles dès que la formule sera active.
+2564	Vous ne faites encore partie d’aucune organisation
+2565	Vous êtes connecté en tant que
+2566	mais aucune organisation n’a ajouté cet e-mail.
+2567	Vous avez été invité ?
+2568	Demandez aux RH de vérifier l’adresse e-mail de votre invitation, puis appuyez sur Vérifier à nouveau.
+2569	Vous créez une nouvelle organisation ?
+2570	Les organisations sont créées à l’achat de {0}.
+2571	Vérifier à nouveau
+2572	Entreprise
+2573	Personnel
+2574	Paie
+2575	Développement
+2576	Mon espace
+2577	Aide
+2578	Accueil
+2579	Appels et réunions
+2580	Annonces
+2581	Employés
+2582	Mon équipe
+2583	Recrutement
+2584	Services et postes
+2585	Congés
+2586	Congés et horaires
+2587	Avances et prêts
+2588	Portail et cartes
+2589	Paramètres de paie
+2590	Mon profil
+2591	Mes bulletins de paie
+2592	Mes entretiens
+2593	Équipe et accès
+2594	environ 3 minutes
+2595	Guide vidéo : comment utiliser NYANSATEK HRMS
+2596	À voir : comment utiliser NYANSATEK HRMS
+2597	Demandez à votre service RH, ou appelez
+2598	Sur l’écran de connexion, choisissez
+2599	et saisissez le code de l’organisation, le matricule et le mot de passe remis par les RH. Si vous avez été invité par e-mail, choisissez
+2600	et utilisez cette adresse e-mail.
+2601	Mot de passe oublié ? Avec un matricule, demandez aux RH de le réinitialiser. Avec un e-mail, appuyez sur
+2602	sur l’écran de connexion.
+2603	Demander un congé
+2604	Congés : demandes et validations
+2605	Demander un congé
+2606	choisissez le type de congé et les dates, puis envoyez.
+2607	Votre demande va à la personne qui valide vos congés. Vous la verrez passer à validée ou refusée sur le même écran.
+2608	Les demandes en attente de décision affichent un nombre à côté de
+2609	dans le menu. Ouvrez-en une pour la valider ou la refuser.
+2610	Votre solde de congés en haut de l’écran diminue à mesure que les congés sont validés.
+2611	Les types de congés, les droits annuels et les horaires se règlent dans
+2612	Pointer à l’arrivée et au départ
+2613	Pointer l’arrivée
+2614	quand vous commencez et
+2615	Pointer le départ
+2616	quand vous terminez.
+2617	Votre propre historique de présence s’affiche sur le même écran.
+2618	Le même écran montre qui est présent aujourd’hui.
+2619	Consulter vos bulletins de paie
+2620	Un bulletin apparaît ici une fois la paie de la période validée.
+2621	Annonces, documents et appels
+2622	contient les actualités et avis de votre organisation. Un nombre à côté signale quelque chose que vous n’avez pas lu.
+2623	contient les informations de l’entreprise et les documents partagés.
+2624	sert aux appels vidéo et aux réunions planifiées. Un appel sonne tant que l’autre personne a l’application ouverte.
+2625	Votre écran d’accueil et votre profil
+2626	affiche vos congés, vos bulletins et les dernières annonces au même endroit.
+2627	affiche les informations que les RH détiennent sur vous. Si quelque chose est faux, demandez aux RH de le corriger.
+2628	Si vous ne voyez pas encore vos informations, demandez aux RH de lier votre identifiant à votre fiche d’employé.
+2629	Vos congés, vos bulletins et les dernières annonces.
+2630	Effectifs et points d’attention dans toute l’organisation.
+2631	Rapports sur les effectifs, les congés et le coût de la paie.
+2632	Appels vidéo, conférences téléphoniques et réunions planifiées.
+2633	Actualités et avis pour tous.
+2634	Informations de l’entreprise et documents partagés.
+2635	Chaque dossier d’employé : informations personnelles, poste, documents et paie.
+2636	Les personnes qui vous rendent compte.
+2637	Offres d’emploi, candidats et entretiens, jusqu’à l’embauche.
+2638	Services et postes.
+2639	Demandes, validations et soldes de congés.
+2640	Pointage à l’arrivée et au départ, et qui est présent aujourd’hui.
+2641	Types de congés, droits et horaires de travail.
+2642	Avances sur salaire, avances de loyer et prêts au personnel.
+2643	Scan au portail, cartes d’identité et qui est sur place.
+2644	Préparez, validez et payez votre équipe.
+2645	Les règles suivies par la paie.
+2646	Objectifs et évaluations.
+2647	Formations, réussites et expiration des certificats.
+2648	Votre propre fiche d’employé.
+2649	Vos propres bulletins de paie.
+2650	Les entretiens auxquels on vous a demandé de participer.
+2651	Qui peut se connecter, et ce que chacun peut faire.
+2652	Les 100 dernières modifications, et qui les a faites.
+2653	Les informations de votre organisation.
+2654	Mettre en place votre organisation (dans cet ordre)
+2655	Vérifiez les informations de votre organisation.
+2656	Ajoutez vos services et vos postes.
+2657	Ajoutez vos employés avec
+2658	Ajouter un employé
+2659	Définissez les types de congés, les droits et les horaires.
+2660	Définissez les règles suivies par la paie.
+2661	Donnez à chacun ses identifiants avec
+2662	Créer les identifiants
+2663	Ajouter des employés et tenir leurs dossiers
+2664	Saisissez ses informations personnelles, son service, son poste et sa date d’embauche, puis enregistrez.
+2665	Ouvrez un employé pour voir tout son dossier. Les contrats et documents y sont conservés, avec des alertes avant expiration.
+2666	Les données personnelles et les salaires restent réservés aux RH et à la paie. Les responsables ne voient que leur propre équipe.
+2667	Donner à chacun ses identifiants
+2668	pour créer un identifiant à chaque personne qui n’en a pas.
+2669	Ouvrez le dossier d’un employé et appuyez sur
+2670	Créer un identifiant
+2671	Imprimer les fiches de connexion
+2672	et remettez à chacun sa fiche. Elle porte le code de l’organisation, son matricule et un premier mot de passe.
+2673	Le personnel se connecte via
+2674	sur l’écran de connexion et choisit son propre mot de passe la première fois.
+2675	Pour réinitialiser un mot de passe oublié, ouvrez le dossier de l’employé et appuyez sur
+2676	Pour donner à quelqu’un des droits RH, paie ou administrateur, invitez-le avec son adresse e-mail dans
+2677	et choisissez son niveau d’accès.
+2678	Scan au portail et cartes d’identité
+2679	Émettez et imprimez une carte d’identité pour chaque employé depuis cet écran.
+2680	Au portail, scannez la carte pour enregistrer l’entrée ou la sortie. L’écran montre qui est sur place.
+2681	Faire la paie
+2682	La première fois seulement : définissez les règles de paie dans
+2683	Nouvelle paie
+2684	Calculer la paie
+2685	et vérifiez les montants de chacun. Appuyez sur
+2686	Recalculer
+2687	si vous modifiez quelque chose.
+2688	Valider la paie
+2689	Les bulletins apparaissent ensuite pour chaque employé dans
+2690	Quand l’argent a été versé, appuyez sur
+2691	Marquer comme payé
+2692	Les avances sur salaire et les prêts au personnel s’enregistrent dans
+2693	Accorder une avance ou un prêt
+2694	Recrutement
+2695	Nouvelle offre d’emploi
+2696	Ajoutez chaque candidat avec
+2697	Ajouter un candidat
+2698	Quand vous choisissez quelqu’un, appuyez sur
+2699	Embaucher
+2700	et il devient employé.
+2701	Performance et formation
+2702	contient les objectifs et les évaluations.
+2703	contient les formations, qui les a suivies et quand les certificats expirent. Ajoutez-en une avec
+2704	Ajouter une formation
+2705	et attribuez-la avec
+2706	Attribuer une formation
+2707	Voir qui a modifié quoi
+2708	liste les 100 dernières modifications et leurs auteurs.
+2709	Identifiants
+2710	Bulletins de paie
+2711	Tout ce qu’il faut pour vos congés, votre présence et votre paie
+2712	Mettre en place votre organisation et la gérer au quotidien
+2713	Appuyez sur un titre pour l’ouvrir. Les boutons vous mènent directement au bon écran.
+2716	Ouvrir le menu
+2717	Aucun employé pour l’instant
+2718	Ajoutez votre premier employé pour commencer vos dossiers du personnel.
+2719	Sans service
+2720	En retard
+2721	Bientôt
+2722	Examiner
+2723	{0} demande{1} de congé en attente
+2724	Examiner et décider
+2725	La paie de {0} attend validation
+2726	Examiner et valider
+2727	évaluation prête à finaliser
+2728	évaluations prêtes à finaliser
+2729	Ouvrir Performance
+2730	évaluation à rédiger
+2731	évaluations à rédiger
+2732	auto-évaluation à rédiger
+2733	auto-évaluations à rédiger
+2734	{0} nouveau{1} candidat{1} à examiner
+2735	Ouvrir le suivi du recrutement
+2736	Rien ne demande votre attention pour le moment.
+2737	{0} sont dans l’application mais pas encore activés.
+2738	Exécutez
+2739	dans l’éditeur SQL de Supabase pour les ajouter.
+2740	Congés et présences
+2741	Paie et bulletins
+2742	Outils de recrutement
+2743	Outils de performance et de formation
+2744	Annonces et espace entreprise
+2745	Présences au portail
+2746	{0} sur {1} employés
+2747	Votre formule
+2748	{0} sur {1} employés utilisés
+2749	Pas encore de données.
+2750	Personnes employées
+2751	En congé actuellement
+2752	Arrivés depuis 30 jours
+2753	Partis depuis 90 jours
+2754	Personnel par service
+2755	Points d’attention
+2756	Essayez une autre recherche ou un autre filtre.
+2757	Les employés que vous ajoutez apparaîtront ici.
+2758	Aucun employé trouvé
+2759	Embauché le
+2760	Exporter en CSV
+2761	Personnel actuel
+2762	Partis de l’organisation
+2763	Les personnes qui vous rendent compte
+2764	{0} actuels
+2765	Tous les services
+2766	Rechercher par nom, numéro, e-mail ou téléphone
+2767	Rechercher des employés
+2768	Votre identifiant n’est pas encore lié à une fiche d’employé
+2769	Demandez à votre service RH de lier votre compte, ou revenez une fois que c’est fait.
+2770	Employé introuvable
+2771	Retour à la liste
+2772	Personnel
+2773	Contrats
+2774	Documents
+2775	Inviter à se connecter
+2776	Aucun poste défini
+2777	Matricule
+2778	Rend compte à
+2779	Type d’emploi
+2780	Embauché le
+2781	Parti le
+2782	Motif du départ
+2783	Accès à l’application
+2784	A un identifiant
+2785	Pas encore d’identifiant
+2786	Collaborateurs directs
+2787	Ajouter des informations
+2788	Mettre à jour mes informations
+2789	Aucune information personnelle enregistrée pour l’instant.
+2790	Date de naissance
+2791	Situation familiale
+2792	Type de pièce d’identité
+2793	Numéro de pièce d’identité
+2794	Numéro d’identification fiscale
+2795	Numéro de sécurité sociale
+2796	Adresse personnelle
+2797	Contact d’urgence
+2798	Ajouter un contrat
+2799	Aucun contrat enregistré pour l’instant.
+2800	Modifier le contrat
+2801	Supprimer le contrat
+2802	Téléverser un document
+2803	Aucun document téléversé pour l’instant.
+2804	RH uniquement
+2805	Supprimer le document
+2806	Télécharger
+2807	Titre
+2808	Expire le
+2809	Modifier l’employé
+2810	Aucun poste
+2811	Non précisé
+2812	Date d’embauche
+2813	Date de départ
+2814	Horaires de travail
+2815	Par défaut de l’organisation
+2816	Numéro de sécurité sociale (CNSS/CNPS)
+2817	Numéro d’identification fiscale (NIF)
+2818	Informations personnelles et légales
+2819	(facultatif, peut être ajouté plus tard dans Personnel)
+2820	Modifications enregistrées.
+2821	Employé ajouté.
+2822	Nom du contact d’urgence
+2823	Téléphone du contact d’urgence
+2824	Informations personnelles enregistrées.
+2825	Type de contrat
+2826	Date de début
+2827	Date de fin
+2828	Laissez vide si sans date de fin.
+2829	Contrat enregistré.
+2830	Téléverser
+2831	ex. Contrat de travail signé
+2832	Expire le
+2833	Fichier
+2834	Jusqu’à 10 Mo.
+2835	L’employé peut voir ce document
+2836	Document téléversé.
+2837	Modifier le service
+2838	Supprimer le service
+2839	Modifier le poste
+2840	Supprimer le poste
+2841	L’organisation de votre structure
+2842	Ajouter un service
+2843	Responsable
+2844	Aucun service pour l’instant. Ajoutez-en un pour regrouper vos employés.
+2845	Ajouter un poste
+2846	Aucun poste pour l’instant. Ajoutez des intitulés de poste à attribuer aux employés.
+2847	Services
+2848	Postes
+2849	Code court facultatif, par exemple FIN.
+2850	Chef de service
+2851	Non attribué
+2852	Service enregistré.
+2853	Intitulé du poste
+2854	Tout service
+2855	Description
+2856	Poste enregistré.
+2857	Vous êtes invité à rejoindre {0} sur {1}. 1. Ouvrez {2} 2. Choisissez « Créer un compte » (ou connectez-vous si vous en avez déjà un) avec exactement cette adresse e-mail : {3} 3. Confirmez votre e-mail si on vous le demande. Vous serez ajouté à {4} automatiquement. Cette invitation expire le {5}.
+2858	Impossible de charger l’équipe
+2859	Retirer le membre
+2860	Niveau d’accès
+2861	Copier le message d’invitation
+2862	Annuler l’invitation
+2863	Qui peut se connecter à cette organisation, et ce que chacun peut faire
+2864	Inviter tout le monde par e-mail
+2865	Inviter quelqu’un
+2866	Accès
+2867	Fiche d’employé
+2868	Aucune invitation pour l’instant.
+2869	Personnes ayant accès
+2870	Invitations
+2871	Les invitations ne sont pas encore envoyées automatiquement par e-mail. Après avoir invité quelqu’un, copiez le message et envoyez-le-lui. Il rejoint l’organisation dès qu’il se connecte avec l’e-mail invité.
+2872	Créer l’invitation
+2873	Adresse e-mail
+2874	Lier à une fiche d’employé
+2875	Non lié
+2876	Relie son identifiant à une fiche d’employé existante pour qu’il voie son propre dossier.
+2877	Invitation prête
+2878	Envoyez ce message à
+2879	Il rejoindra {0} dès qu’il se connectera avec cet e-mail.
+2880	Copier le message
+2881	MODIFICATION
+2882	Aucun changement visible
+2883	{0} modifié
+2884	{0} : {1} → {2}
+2885	Impossible de charger le journal d’activité
+2886	Les 100 dernières modifications
+2887	Aucune activité pour l’instant
+2888	Les modifications des employés, contrats et accès apparaîtront ici.
+2889	Système
+2890	Quoi
+2891	Détails
+2892	Votre organisation
+2893	Seul le propriétaire peut modifier ces paramètres
+2894	Nom de l’organisation
+2895	Secteur
+2896	Fuseau horaire
+2897	{0} · {1} par {2}
+2898	Gratuit
+2899	Payé jusqu’au
+2900	Nombre maximal d’employés
+2901	Illimité
+2902	Créé avec le premier identifiant du personnel
+2903	Pour changer de devise ou de formule, appelez NYANSATEK au {0}.
+2905	En attente
+2906	Refusé
+2907	Annulé
+2908	lundi
+2909	mardi
+2910	mercredi
+2911	jeudi
+2912	vendredi
+2913	samedi
+2914	dimanche
+2915	Sans limite
+2916	{0} pris cette année
+2917	jours restants sur {0}
+2918	Rien à afficher.
+2919	Valider
+2920	Refuser
+2921	au {0}
+2922	Dates
+2923	Jours
+2924	Chargement de vos soldes
+2925	En attente de votre décision
+2926	Vous n’avez encore demandé aucun congé.
+2927	Mes demandes
+2928	En cours et à venir
+2929	Tout
+2930	Les congés de tous
+2931	Les congés de mon équipe
+2932	Aucun congé pour ce filtre.
+2933	Filtrer les congés
+2934	Demandez des congés et gérez les validations
+2935	Aucun type de congé n’est encore défini. Demandez aux RH de les ajouter.
+2936	Envoyer la demande
+2937	Type de congé
+2938	Choisissez vos dates pour voir combien de jours ouvrés cela représente.
+2939	Demande de congé envoyée.
+2940	Valider le congé
+2941	Refuser le congé
+2942	Motif indiqué : {0}
+2943	Note à l’employé
+2944	Expliquez pourquoi la demande est refusée.
+2945	a demandé {0} du {1} au {2} ({3} jours ouvrés).
+2946	Congé validé.
+2947	Congé refusé.
+2948	Ajuster le solde de congés
+2949	Jours à ajouter
+2950	Utilisez un nombre négatif pour retirer des jours.

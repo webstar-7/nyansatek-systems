@@ -1,0 +1,270 @@
+1201	Création
+1202	Impossible de créer le compte parent.
+1203	Il lui sera demandé de choisir un nouveau mot de passe à la première connexion. Enregistrez-le ou communiquez-le maintenant : il ne sera plus affiché.
+1204	peut se connecter avec
+1205	(Toutes les classes)
+1206	Choisir le trimestre de frais --
+1207	Toutes les classes (tarif par défaut)
+1208	Aucun trimestre de frais pour l’instant.
+1209	Toutes les classes
+1210	{0} au {1}
+1211	Trimestre
+1212	Tous les champs sont obligatoires.
+1213	Trimestre de frais enregistré !
+1214	Recherchez et sélectionnez d’abord un membre.
+1215	Choisissez un trimestre de frais et saisissez un montant.
+1217	Vous êtes hors ligne : le paiement est enregistré sur cet appareil (Réf. : {0}) et sera synchronisé au retour de la connexion. L’impression du reçu sera possible après la synchronisation.
+1219	SMS de confirmation envoyé à {0} tuteur{1}.
+1220	Paiement enregistré !{0} Imprimer le reçu maintenant ? (Deux exemplaires sur une feuille A4 : un pour le tuteur, un pour l’école.)
+1221	Aucun paiement enregistré pour l’instant.
+1222	Reçu
+1223	Membre
+1224	Moyen
+1225	introuvable
+1226	Impossible de charger le paiement : {0}
+1228	Élève
+1229	Identifiant de l’élève
+1230	Trimestre de frais
+1231	Moyen de paiement
+1232	Total des frais (ce trimestre)
+1233	Total payé (ce trimestre)
+1234	Frais entièrement payés pour ce trimestre
+1235	Reçu de paiement des frais de scolarité
+1236	Reste à payer
+1237	Reçu par (nom et signature)
+1238	Cachet de l’école
+1239	Parent / Tuteur
+1240	Imprimé le {0} | Fourni par NYANSATEK
+1241	Exemplaire parent / tuteur
+1242	Exemplaire de l’école
+1243	Reçu {0}
+1244	Choisissez les deux dates.
+1245	Aucun enregistrement pour cette période.
+1246	TOTAL DES SCANS
+1247	Date et heure
+1248	Événement
+1249	Aucune notification envoyée pour l’instant.
+1250	Envoyé à
+1251	Message
+1253	Impossible d’enregistrer le logo : {0}
+1254	Logo enregistré. Il apparaît maintenant sur les reçus de frais, les cartes d’identité, les bulletins, les rapports PDF, la barre latérale et l’écran du portail.
+1255	Supprimer le logo ? Les impressions afficheront de nouveau vos initiales.
+1256	Impossible de supprimer le logo : {0}
+1257	Pas encore de logo
+1258	Changer le logo
+1259	Téléverser le logo
+1260	Supprimer le logo
+1261	Logo de l’école
+1262	Votre logo apparaît sur les reçus de frais, les cartes d’identité, les bulletins, les rapports PDF, la barre latérale et l’écran du portail. Un logo carré sur fond blanc ou transparent donne le meilleur résultat ; PNG ou JPG.
+1267	Notre école
+1268	en {0}
+1270	Solde : {0}.
+1271	Frais entièrement payés.
+1273	Le téléphone du premier tuteur est obligatoire : il sert aux alertes du portail.
+1274	Impossible d’enregistrer les contacts des tuteurs : {0}
+1275	Contacts des tuteurs enregistrés.
+1276	et le second tuteur
+1277	ex. l’autre parent
+1278	Contacts des tuteurs pour les SMS
+1279	Les SMS d’admission et de paiement des frais vont aux deux tuteurs. Les alertes du portail vont au premier tuteur{0} (modifiable dans les Paramètres).
+1280	Nom du premier tuteur
+1281	Téléphone du premier tuteur
+1282	Nom du second tuteur
+1283	Téléphone du second tuteur
+1284	Enregistrer les contacts des tuteurs
+1319	Les frais, paiements et soldes s’affichent dans cette devise. Changer de devise ne convertit pas les montants déjà saisis.
+1320	Enregistré. L’application va se recharger pour afficher {0}.
+1321	Chargement des paramètres
+1322	SMS aux parents
+1323	Les SMS aux parents sont pour l’instant disponibles pour les écoles du Ghana. Nous les activerons pour {0} dès qu’ils seront prêts.
+1324	Arrivée (scan d’entrée)
+1325	Envoyer un SMS au parent quand son enfant est scanné à l’entrée du portail ou monte dans le bus.
+1326	Départ (scan de sortie)
+1327	Envoyer un SMS au parent quand son enfant est scanné à la sortie ou déposé par le bus.
+1328	Entrée refusée
+1329	Envoyer un SMS au parent quand son enfant est refusé à l’entrée pour frais impayés.
+1330	Alertes bus
+1331	Désactivez pour arrêter tous les SMS du bus tout en gardant ceux du portail.
+1332	Envoyer les SMS du portail et du bus aux deux tuteurs
+1333	Désactivé : seul le premier tuteur reçoit le SMS, ce qui divise par deux le coût des alertes du portail.
+1334	Confirmation d’admission
+1335	Envoyer un SMS aux deux tuteurs quand un nouvel élève est inscrit.
+1336	Confirmation de paiement des frais
+1337	Envoyer un SMS aux deux tuteurs quand un paiement est enregistré, avec le solde restant.
+1338	Le nom d’expéditeur de votre école
+1339	est approuvé et utilisé.
+1340	Pour le changer, demandez un nouveau nom ci-dessous.
+1341	Pour envoyer les SMS au nom de votre école, faites-en la demande ci-dessous.
+1342	Demandé
+1343	en attente d’enregistrement par NYANSATEK auprès des opérateurs.
+1345	Choisissez les SMS automatiques envoyés par votre école. Chaque SMS est décompté de votre quota mensuel : désactiver ceux dont vous n’avez pas besoin réduit les coûts.
+1346	sur {0} SMS utilisés ce mois-ci
+1347	Portail et bus
+1348	Bureau
+1349	Les cases « Prévenir à l’entrée / à la sortie » de chaque élève s’appliquent en plus de ces réglages. Les SMS groupés et les relances de frais ne partent que lorsque vous les envoyez.
+1350	Enregistrer les réglages des messages
+1351	Nom d’expéditeur
+1352	Le nom que les parents voient comme expéditeur de vos SMS. Aujourd’hui, vos SMS viennent de
+1356	Nom d’expéditeur demandé
+1357	Demander ce nom d’expéditeur
+1358	Impossible d’enregistrer les paramètres : {0}
+1359	Réglages des messages enregistrés. Ils s’appliquent sur tous les appareils dès le prochain scan.
+1361	Utilisez de 3 à 11 lettres ou chiffres, par exemple ACCRAROYAL.
+1362	Impossible d’enregistrer votre demande : {0}
+1363	Une école
+1364	Demande enregistrée. NYANSATEK va enregistrer « {0} » auprès des opérateurs. Vos SMS continuent de partir avec l’expéditeur actuel jusqu’à l’approbation.
+1365	Chargement de la vue d’ensemble
+1366	Ajouter le trimestre en cours
+1367	Les trimestres organisent les notes, les bulletins et les listes de classe.
+1368	Créer vos classes et matières
+1369	ex. 6e A, CM1 : puis ajoutez les matières de chaque classe.
+1370	Définir les frais par trimestre et la règle d’accès au portail
+1371	Le montant des frais par classe, et si les soldes impayés bloquent l’entrée.
+1372	Inscrire vos élèves
+1373	Nom, classe, photo et téléphone d’un tuteur pour les alertes.
+1374	Affecter les élèves à leurs classes
+1375	Nécessaire pour le carnet de notes, les bulletins et les listes.
+1376	Créer les comptes des enseignants
+1377	Puis attribuez à chaque enseignant les matières de ses classes.
+1378	Créer les comptes du personnel du portail et des bus
+1379	Le personnel peut scanner au portail et dans n’importe quel bus.
+1380	Ajouter vos bus (si vous en avez)
+1381	Le personnel choisit le bus avant de scanner la montée et la descente des élèves.
+1382	Créer les comptes du portail parents
+1383	Depuis la fiche d’un élève : créez et liez le parent.
+1384	Ajouter les personnes autorisées à récupérer les enfants
+1385	Les photos sont vérifiées au portail quand un enfant est récupéré.
+1386	Imprimer les cartes d’identité
+1387	Depuis Fiche élève, Enseignants et Récupérations. Lancez d’abord une fois la renumérotation des identifiants dans Rapports.
+1388	Élèves entrés par le portail, 7 derniers jours
+1389	Élèves
+1390	À l’école aujourd’hui
+1391	{0} % des élèves
+1392	Pas encore arrivés
+1393	{0} sortis
+1394	Refusés au portail aujourd’hui
+1395	Frais encaissés
+1396	Enseignants
+1397	Autorisés
+1398	Refusés
+1399	Heure
+1400	Voir le rapport de présences complet
+1401	Aucun scan aujourd’hui. Ouvrez le scanner du portail pour commencer à enregistrer les élèves.
+1402	Mise en place terminée
+1403	Premiers pas
+1404	Facultatif
+1405	Voir
+1406	Commencer
+1407	{0}{1}
+1408	Ouvrir le scanner du portail
+1409	Inscrire un élève
+1410	Enregistrer un paiement de frais
+1411	Élèves à l’école — 7 derniers jours
+1412	Chaque élève compte une fois par jour, d’après les scans d’entrée autorisés au portail et dans le bus.
+1413	Scans du jour
+1414	{0} sur {1} faits
+1415	Ouvrir le guide complet
+1416	Scanner au portail
+1417	dans le menu. Choisissez le mode en haut :
+1418	le matin,
+1419	à la sortie,
+1420	Récupération
+1421	quand un parent ou un tuteur vient chercher un enfant.
+1422	Scannez la carte d’identité de l’élève. Un lecteur de codes-barres USB/Bluetooth écrit directement dans la case ; sur téléphone ou tablette, appuyez sur
+1423	Utiliser plutôt la caméra
+1424	et visez le code QR.
+1425	Lisez le résultat :
+1426	(vert) ou
+1427	(rouge) avec le motif, par exemple un solde de frais impayé. L’écran s’efface après quelques secondes, prêt pour l’élève suivant.
+1428	Mode récupération
+1429	scannez la carte de l’élève, comparez la personne qui vient le chercher aux photos affichées, puis appuyez sur
+1430	Confirmer
+1431	Refuser / Pas la bonne personne
+1432	Pas d’Internet ? Continuez à scanner. Les scans sont enregistrés sur l’appareil et se synchronisent automatiquement au retour de la connexion (le badge jaune « en attente de synchronisation » indique combien attendent).
+1433	Le scanner du portail enregistre les arrivées et les départs et prévient les parents automatiquement.
+1434	Scanner dans le bus
+1435	dans le menu et choisissez le bus ou le trajet dans la liste.
+1436	Montée
+1437	quand les élèves montent et
+1438	Descente
+1439	quand ils descendent.
+1440	Visez le code QR de la carte de chaque élève. Les parents reçoivent un SMS si les alertes sont activées pour cet élève.
+1441	Les bus sont ajoutés par l’administrateur de l’école dans Admin → Bus. Tout membre du personnel peut scanner dans n’importe quel bus.
+1442	Présences, notes et bulletins (enseignants)
+1443	Mes notes
+1444	Vous ne voyez que les classes et matières que l’administrateur vous a attribuées.
+1445	Choisissez le trimestre, votre classe et la matière, puis appuyez sur
+1446	Charger
+1447	Saisissez les notes de contrôle continu et d’examen de chaque élève et enregistrez.
+1448	et choisissez votre classe. La date du jour est déjà remplie.
+1449	Les élèves scannés à l’entrée du portail sont déjà marqués
+1450	Présent
+1451	avec leur heure d’arrivée.
+1452	Scannez la carte de chaque élève (avec un lecteur ou
+1453	Scanner avec la caméra
+1454	il est marqué et enregistré aussitôt. Les cartes d’autres classes sont refusées.
+1455	Marquez les autres Présent, En retard ou Absent à la main (ou avec les boutons rapides), puis appuyez sur
+1456	Enregistrer l’appel
+1457	choisissez le trimestre et votre classe, puis appuyez sur
+1458	Remplir le bulletin
+1459	à côté d’un élève.
+1460	Les présences sont calculées à partir du portail et de votre appel ; vérifiez-les, ajoutez les dates de vacances et de rentrée et votre appréciation.
+1461	Lettre + moyenne (GPA)
+1463	L’aperçu se met à jour pendant la saisie.
+1464	Publier pour les parents
+1465	Le parent peut alors télécharger le bulletin en PDF, et l’administrateur peut le voir.
+1466	Faire l’appel
+1467	Bulletins
+1468	Il manque une classe ou une matière ? Demandez à l’administrateur de l’école de vous l’attribuer dans Admin → Enseignants.
+1469	Utiliser le portail parents
+1470	Connectez-vous avec l’e-mail enregistré pour vous par l’école. À la première connexion, vous choisissez votre propre mot de passe.
+1471	et choisissez un enfant si vous en avez plusieurs dans l’école.
+1472	Utilisez les onglets pour voir
+1473	Résultats
+1474	Frais
+1475	(solde et paiements) et
+1476	(heures d’arrivée et de départ).
+1477	Vous ne voyez pas votre enfant ? Contactez le secrétariat de l’école pour qu’il lie votre compte.
+1478	environ 5 minutes
+1479	environ 2 minutes
+1480	Guide vidéo : comment utiliser NYANSATEK School
+1481	À voir : comment utiliser NYANSATEK School
+1482	De courts guides pour les écrans auxquels vous avez accès. Appuyez sur un titre pour l’ouvrir.
+1483	Membres
+1484	Inscrivez les élèves : nom, classe, photo et téléphone du tuteur, et choisissez si les parents reçoivent un SMS à l’entrée et/ou à la sortie.
+1485	Fiche élève
+1486	Consultez un élève : informations, frais, présences, impression de sa carte et création ou liaison des comptes du portail parents.
+1487	Frais par trimestre
+1488	Définissez les frais par trimestre (par classe ou un tarif par défaut) et la règle d’accès qui décide qui est refusé à l’entrée.
+1489	Paiements des frais
+1490	Enregistrez un paiement (espèces, Mobile Money, banque, chèque) et imprimez un reçu. Les soldes sont mis à jour au portail immédiatement.
+1491	Rapport de présences
+1492	Consultez chaque scan du portail et du bus sur une période, filtrez autorisés ou refusés, et imprimez.
+1493	Notifications
+1494	Historique des SMS envoyés aux parents.
+1495	Trimestres
+1496	Ajoutez les trimestres (ex. Trimestre 1, 2026/2027) et indiquez le trimestre en cours.
+1497	Classes
+1498	Créez les classes, ajoutez les matières de chaque classe et affectez les élèves.
+1499	Bus
+1500	Ajoutez les bus ou trajets que le personnel choisit pour scanner dans le bus.
+1501	Créez les identifiants du personnel du portail et des bus. Chaque scan porte le nom du membre du personnel.
+1502	Configuration des notes
+1503	Définissez la pondération contrôle continu/examen, les composantes d’évaluation et le barème (WAEC ou lettre + GPA).
+1504	Carnet de notes
+1505	Consultez et modifiez les notes de n’importe quelle classe et matière.
+1506	Générez et imprimez les bulletins d’une classe pour un trimestre.
+1507	Rapports
+1508	Classement, listes alphabétiques, impayés avec relances par SMS, et la renumérotation unique des identifiants.
+1509	SMS groupés
+1510	Envoyez un SMS à tous les parents, ou à ceux d’une classe, en une fois.
+1511	Récupérations
+1512	Ajoutez les personnes autorisées à récupérer chaque élève, avec photo, et imprimez leurs cartes.
+1513	Créez les identifiants des enseignants, attribuez-leur des matières, ajoutez leur photo et imprimez les cartes du personnel.
+1514	Parents
+1515	Notes et bulletins
+1516	Cartes d’identité
+1517	SMS et paramètres
+1518	Mettre en place votre école (dans cet ordre)
+1519	Ouvrir les paramètres
+1520	Téléversez le logo de votre école dans les Paramètres : il apparaît sur les reçus, les cartes et les bulletins. {0}

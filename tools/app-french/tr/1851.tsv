@@ -1,0 +1,278 @@
+1851	Signature : _______________
+1852	Date : _______________
+1853	Cachet de l’école
+1854	Parent/Tuteur : _______________
+1855	Généré par NYANSATEK School
+1856	Saisissez d’abord un message.
+1857	0 caractère
+1858	Aucun membre avec un téléphone de tuteur trouvé.
+1859	Envoyer un SMS à {0} tuteur(s) ?
+1860	Vous êtes hors ligne : ce message est enregistré sur cet appareil et partira automatiquement aux {0} tuteur(s) au retour de la connexion.
+1861	La prise de photo n’est pas prise en charge par ce navigateur. Utilisez plutôt Téléverser une photo.
+1862	Impossible d’accéder à la caméra : {0}. Vous pouvez utiliser Téléverser une photo.
+1863	La caméra démarre encore : réessayez dans un instant.
+1864	Mettre à jour la photo
+1865	Pas encore de photo
+1866	Prendre une photo
+1867	Téléverser une photo
+1868	Supprimer la photo
+1869	Enregistrer la photo
+1870	Impossible d’utiliser cette image : {0}
+1871	Membre du personnel
+1872	{0} — personnel du portail et des bus{1}
+1873	Personne introuvable. Actualisez la liste et réessayez.
+1874	Cet élève attend encore la synchronisation. Ajoutez la photo une fois de retour en ligne et l’élève synchronisé.
+1875	Vous êtes hors ligne. Les photos ne peuvent être enregistrées qu’avec une connexion Internet : réessayez une fois de retour en ligne.
+1876	Impossible d’enregistrer la photo : {0}
+1877	Photo enregistrée. Réimprimez la carte d’identité pour afficher la nouvelle photo.
+1878	Photo supprimée.
+1879	Aucune personne autorisée à récupérer cet élève.
+1880	Contactez l’administrateur pour ajouter des personnes autorisées.
+1881	Confirmer
+1882	Élève remis à {0} à {1}
+1883	Récupération confirmée (hors ligne, sera synchronisée) : remis à {0} à {1}
+1884	Récupération confirmée : remis à {0} à {1}
+1885	Erreur lors de l’enregistrement de la récupération : {0}
+1886	Récupération REFUSÉE : aucune personne autorisée ne correspond.
+1887	Pas de QR
+1888	Attention : la bibliothèque de codes QR ne s’est pas chargée, cette carte s’imprimera donc sans code QR lisible. Vérifiez votre connexion Internet et réessayez ; si cela se reproduit, le lien CDN doit peut-être être vérifié.
+1889	Identifiant du personnel
+1890	Identifiant du membre
+1891	Scanner pour pointer
+1893	Personne autorisée
+1894	Récupère
+1895	Présenter au portail pour la récupération
+1896	Membre du personnel introuvable. Actualisez la liste et réessayez.
+1898	Ce membre du personnel
+1899	{0} n’a pas encore de photo. Imprimer la carte sans photo ? (Appuyez d’abord sur Photo pour en ajouter une.)
+1900	Personnel du portail et des bus
+1901	Identification du personnel
+1903	Élève : {0}
+1904	Aucune personne autorisée pour cet élève pour l’instant.
+1905	Recherchez et sélectionnez d’abord un élève.
+1906	Le nom et le lien de parenté sont obligatoires.
+1907	Numéro d’identification : {0}
+1908	Personne autorisée enregistrée !{0}
+1909	Un compte existe déjà avec cet e-mail. Il est peut-être utilisé pour une autre application NYANSATEK, comme Resources ou PeopleDesk. Utilisez une autre adresse e-mail pour ce compte.
+1910	Impossible de créer l’enseignant.
+1911	peut maintenant se connecter avec
+1912	{0} E-mail
+1913	Créer l’enseignant
+1914	Impossible de créer le compte du personnel.
+1915	Créer le compte du personnel
+1916	Aucun compte du personnel pour l’instant.
+1917	Désactivé
+1918	ce membre du personnel
+1919	Mot de passe oublié ? Donnez-lui un nouveau mot de passe temporaire
+1920	Réinitialiser le mot de passe
+1921	Il sera déconnecté immédiatement et ne pourra plus se connecter.
+1922	Il pourra de nouveau se connecter.
+1924	Mensuel — jusqu’à 300 élèves
+1925	Annuel — jusqu’à 300 élèves
+1926	Annuel — jusqu’à 500 élèves
+1927	Annuel — jusqu’à 800 élèves
+1928	Annuel — jusqu’à 1 000 élèves
+1929	Annuel — jusqu’à 1 500 élèves
+1930	Annuel — jusqu’à 2 000 élèves
+1931	Annuel — jusqu’à 2 500 élèves
+1932	Annuel — jusqu’à 3 000 élèves
+1933	Annuel — jusqu’à 3 500 élèves
+1934	Annuel — jusqu’à 4 000 élèves
+1935	Annuel — jusqu’à 4 500 élèves
+1936	Impossible de charger la facturation.
+1937	Suspendu — paiement requis
+1939	Carte
+1940	Mobile Money
+1941	Comprend
+1942	{0} SMS/mois
+1943	Formule actuelle
+1944	Renouvellement le
+1945	Moyen de paiement
+1946	Renouveler maintenant
+1947	Renouveler en avance prolonge votre date de renouvellement actuelle : elle n’est pas ramenée à aujourd’hui.
+1948	Changer de formule
+1949	Changer de formule démarre une nouvelle période de facturation dès aujourd’hui au prix de la nouvelle formule : le temps restant sur la formule actuelle n’est pas reporté.
+1950	SMS utilisés ce mois-ci
+1951	Quota dépassé
+1956	{0} / {1} SMS utilisés
+1957	Les notifications de présence du portail et du bus partent toujours, quel que soit ce quota : il ne limite que les SMS groupés et les relances d’impayés.
+1958	Impossible de charger l’utilisation des SMS.
+1959	Le système de paiement ne s’est pas chargé. Actualisez la page et réessayez.
+1963	Un problème est survenu lors de la confirmation de votre paiement. Si vous avez été débité, contactez support@nyansatek.systems.
+1964	C’est fait ! Votre abonnement est mis à jour.
+1965	Erreur réseau lors de la confirmation du paiement. Si vous avez été débité, contactez support@nyansatek.systems.
+1966	cette personne
+1967	Réinitialiser le mot de passe de {0} ? La personne reçoit un nouveau mot de passe temporaire et devra choisir le sien à sa prochaine connexion.
+1968	Impossible de réinitialiser le mot de passe.
+1970	Envoyer par SMS au {0}
+1971	Nouveau mot de passe temporaire
+1972	Communiquez ceci à
+1973	La personne choisira son propre mot de passe en se connectant. Ceci n’est affiché qu’une fois.
+1974	Terminé
+1975	Envoyé par SMS.
+1976	Le SMS n’est pas passé. Lisez-lui plutôt le mot de passe.
+1977	Envoyé ✓
+1978	Réessayer le SMS
+1979	Aucun compte enseignant pour l’instant.
+1980	cet enseignant
+1981	Il sera déconnecté immédiatement et ne pourra plus se connecter. Les notes, présences et attributions passées ne changent pas.
+1982	Choisir l’enseignant --
+1983	Aucun / Attribuer plus tard --
+1984	Choisissez l’enseignant, la classe et la matière.
+1985	Erreur : {0} (peut-être déjà attribué)
+1986	Matière attribuée !
+1987	Aucune attribution pour l’instant.
+1988	Réattribuer à
+1989	Erreur : {0} (cet enseignant a peut-être déjà cette classe/matière)
+1990	Attribution modifiée !
+1991	Supprimer cette attribution enseignant-matière ?
+1992	Choisissez un enseignant pour voir sa fiche.
+1993	Enseignant introuvable.
+1994	{0} ans
+1995	Âge
+1996	Choisissez d’abord un enseignant.
+1997	Fiche enseignant enregistrée !
+1998	Cette matière ne vous est pas attribuée.
+1999	(professeur principal)
+2000	Aucune classe ne vous a encore été attribuée. Demandez à l’administrateur de l’école de vous nommer professeur principal ou de vous attribuer une matière.
+2001	Choisissez votre classe.
+2002	Impossible de charger la classe : {0}
+2003	Aucun élève n’est encore affecté à cette classe.
+2004	({0} en retard)
+2005	Non marqué
+2006	Enregistré pour la dernière fois par {0}.
+2007	Pas encore enregistré pour ce jour.
+2009	sorti {0}
+2010	Entrée portail {0}{1}
+2011	Non scanné au portail
+2012	Présences du {0}
+2013	Appel enregistré
+2014	Inscrits
+2015	Passés par le portail
+2016	Présents{0}
+2017	{0}. Les élèves scannés à l’entrée du portail sont marqués présents pour vous. {1}
+2018	Marquer présents les non-marqués
+2019	Marquer absents les non-marqués
+2020	Actualiser les scans du portail
+2022	Impossible d’enregistrer l’appel : {0}
+2023	AVANCÉ
+2024	MAÎTRISÉ
+2025	PROCHE DE LA MAÎTRISE
+2026	EN DÉVELOPPEMENT
+2027	DÉBUTANT
+2028	E-mail : {0}
+2029	PHOTO
+2030	GPA de la matière
+2031	Aucune note n’a encore été saisie pour ce trimestre.
+2032	SUR
+2033	GPA final
+2034	Note moyenne
+2035	Progression de l’enfant (total brut des points)
+2036	Conduite
+2037	Centres d’intérêt
+2038	Appréciation du directeur
+2039	Barème : lettre + GPA. 3,5–4,0 Avancé · 3,0 Maîtrisé · 2,0–2,9 Proche de la maîtrise · 1,0–1,9 En développement · moins de 1,0 Débutant.
+2040	Barème : WAEC. A1 80–100 Excellent · B2 70–79 Très bien · B3 60–69 Bien · C4 55–59 · C5 50–54 · C6 45–49 Assez bien · D7 40–44 · E8 35–39 Passable · F9 moins de 35 Insuffisant.
+2041	Rang : selon le total des points de toutes les matières dans la classe ce trimestre, du plus élevé au plus bas. Les élèves à égalité partagent le même rang.
+2042	BULLETIN DE L’ÉLÈVE
+2043	Date des vacances
+2044	Rentrée
+2045	Effectif de la classe
+2046	Matière / Cours
+2047	Note de classe {0} %
+2048	Note d’examen {0} %
+2049	Note totale 100 %
+2050	Total brut des points
+2051	Appréciation du professeur principal
+2052	{0} · Gestion scolaire par NYANSATEK
+2053	PRÉSENCES
+2054	{0} SUR {1}
+2055	TOTAL BRUT DES POINTS
+2056	GPA FINAL
+2057	NOTE MOYENNE
+2058	RANG
+2059	APPRÉCIATION DU PROFESSEUR PRINCIPAL
+2060	APPRÉCIATION DU DIRECTEUR
+2061	Professeur principal : {0}
+2062	Barème : lettre + GPA. 3,5-4,0 Avancé | 3,0 Maîtrisé | 2,0-2,9 Proche de la maîtrise | 1,0-1,9 En développement | moins de 1,0 Débutant.
+2063	Barème : WAEC. A1 80-100 Excellent | B2 70-79 Très bien | B3 60-69 Bien | C4 55-59, C5 50-54, C6 45-49 Assez bien | D7 40-44, E8 35-39 Passable | F9 moins de 35 Insuffisant.
+2064	Rang : selon le total des points de toutes les matières dans la classe ce trimestre, du plus élevé au plus bas ; les élèves à égalité partagent le même rang.
+2066	Impossible de créer le PDF : {0}
+2067	Choisissez un trimestre et une de vos classes.
+2068	{0} · {1} note(s) de matière
+2069	{0} élèves ·
+2070	publiés pour les parents · {0} brouillons · {1} pas commencés
+2071	Impossible d’ouvrir le bulletin : {0}
+2072	Publié : les parents peuvent le voir et le télécharger
+2073	Brouillon : les parents ne le voient pas encore
+2074	Pas encore enregistré
+2075	Préparé par {0}
+2076	Appréciation du directeur
+2077	(administrateur)
+2078	le carnet de notes
+2079	Dépublier
+2080	ex. Très bien
+2081	ex. Lecture, football
+2082	Comment l’enfant a travaillé ce trimestre et ce qu’il doit améliorer
+2083	Système de notation
+2084	WAEC (A1 – F9)
+2085	Jours de présence
+2086	Sur (jours d’école)
+2087	Rempli d’après les scans du portail et votre appel ({0} sur {1}). Modifiez si nécessaire.
+2088	Date des vacances
+2089	(facultatif)
+2090	Appréciation du professeur principal
+2091	Les notes des matières viennent de {0} ; {1} matière(s) enregistrée(s) pour ce trimestre.
+2092	Enregistrer le brouillon
+2093	Voici le bulletin préparé par le professeur principal{0}.
+2094	Les jours de présence ne peuvent pas dépasser le nombre de jours d’école.
+2095	Il n’y a pas encore d’appréciation du professeur principal. Publier quand même ?
+2096	Aucune note n’a été saisie pour cet élève ce trimestre. Publier quand même ?
+2098	Impossible d’enregistrer le bulletin : {0}
+2099	Publié. Les parents peuvent maintenant voir et télécharger ce bulletin.
+2100	Dépublié. Les parents ne le voient plus.
+2101	Brouillon enregistré.
+2103	Choisissez d’abord votre classe.
+2104	cette classe
+2105	n’est pas en {0}. Non marqué.
+2106	Identifiant inconnu
+2107	est déjà marqué {0}.
+2108	marqué {0}.
+2109	Enregistrement impossible : {0}
+2110	Ce navigateur ne peut pas utiliser la caméra. Saisissez ou scannez plutôt l’identifiant.
+2111	Arrêter la caméra
+2112	Impossible d’ouvrir la caméra : {0}
+2113	Scanner avec la caméra
+2114	La date « Au » est antérieure à la date « Du ».
+2115	Aucune classe créée pour l’instant.
+2116	Pas de professeur principal
+2117	{0} en retard
+2118	{0} non marqués ·
+2119	{0} jour(s) ·
+2120	{0} présents
+2121	{0} absents
+2122	{0}{1} % de présence · par {2}
+2123	sur cette période
+2124	Appel non fait{0} · {1} inscrits · {2} scan(s) au portail
+2125	{0} · appel fait dans
+2126	Aucun élève affecté.
+2127	PDF
+2128	Présences de la classe — {0}
+2129	{0} · Professeur principal : {1}
+2183	Cliquez pour synchroniser maintenant
+2184	En attente de scan
+2185	Ou saisissez le code manuellement
+2186	Généré automatiquement à l’enregistrement (ex. OIS_S_0001)
+2187	ex. 6e A ou Finances
+2188	Filtrer par nom
+2189	Saisissez le nom ou le code de l’élève
+2190	ex. Trimestre 1 — 2026
+2191	Saisissez le nom du membre
+2192	ex. Trimestre 1
+2193	ex. 6e A
+2194	ex. Mathématiques
+2195	Saisissez le nom de l’élève
+2196	ex. Bus 3 ou Trajet Bè
+2197	ex. Kossi Mensah
+2199	Rechercher un élève par nom ou code
+2200	ex. Chers parents, les résultats du trimestre 1 sont disponibles. Merci de passer à l’école récupérer les bulletins.

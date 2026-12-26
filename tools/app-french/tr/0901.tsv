@@ -1,0 +1,279 @@
+901	Aucun membre du personnel pour l’instant.
+902	Demandé : {0}
+903	Nom propre utilisé
+904	Envoie en tant que NYANSATEK
+905	Saisissez-le ici seulement une fois approuvé par Hubtel.
+906	{0}{1} · {2} sur {3} SMS ce mois-ci
+907	Nom d’expéditeur approuvé
+908	SMS / mois
+909	GH₵ par SMS supplémentaire
+910	Aucun nom d’expéditeur en attente.
+911	Aucune entreprise pour l’instant.
+912	Les noms d’expéditeur comptent de 3 à 11 lettres ou chiffres.
+913	N’enregistrez « {0} » qu’une fois APPROUVÉ sur le compte Hubtel de NYANSATEK. Les noms non enregistrés sont bloqués par les opérateurs (les SMS partent alors au nom de NYANSATEK). Enregistrer maintenant ?
+914	Enregistré pour {0}.
+915	Désactiver cette personne ? Elle sera déconnectée de NYANSATEK Resources dans les deux minutes.
+916	Accès désactivé.
+917	Accès activé.
+918	Rôle modifié.
+919	Retirer {0} de la liste du personnel ? Son identifiant reste valable pour les autres applications NYANSATEK qu’il utilise.
+920	Retiré de la liste du personnel.
+921	Nouveau mot de passe pour {0} (au moins 8 caractères). Cela change aussi son mot de passe HRMS ou School s’il utilise le même identifiant.
+922	Mot de passe modifié. Communiquez-le directement à la personne.
+923	Responsable et équipe enregistrés.
+924	{0} avait déjà un identifiant NYANSATEK : il se connecte avec son mot de passe actuel.
+925	{0} peut maintenant se connecter avec {1} et le mot de passe de départ que vous avez choisi. Communiquez-le-lui directement.
+926	Visite client
+927	Appel commercial
+928	Distribution d’affiches ou de supports
+929	Événement ou animation
+930	Réunion
+931	Livraison
+932	Travail de bureau
+933	Vente réalisée
+934	Intéressé
+935	À relancer
+936	Pas intéressé
+937	Information seulement
+938	À l’instant
+939	Quelqu’un
+940	Voir sur la carte{0}
+941	(autorisation désactivée)
+942	Pas de position{0}
+943	Vous pouvez supprimer une entrée pendant 10 minutes après l’avoir créée
+944	Rien d’enregistré pour l’instant. Vos entrées s’afficheront ici.
+945	Rien d’enregistré
+946	Personne à afficher.
+947	Personne
+948	Activités
+949	Jours actifs
+950	Visites clients
+951	Ventes
+952	Pas de position
+953	Dernière entrée
+954	Aucune activité sur cette période.
+955	La carte n’a pas pu se charger. Utilisez les liens « Voir sur la carte » ci-dessous.
+956	Contributeurs OpenStreetMap
+957	Toutes les équipes
+958	Tout le monde
+959	Recherche de votre position
+960	L’autorisation de localisation est désactivée pour ce site.
+961	Votre position est introuvable.
+962	{0} Enregistrer cette activité sans position ? Votre responsable verra qu’elle n’a pas de position.
+963	Enregistrer l’activité
+964	Enregistré, avec votre position.
+965	Enregistré sans position.
+966	Supprimer cette entrée ? C’est possible seulement dans les 10 minutes qui suivent sa création.
+967	Entrée supprimée.
+968	Date et heure
+969	Activité
+970	Client ou lieu
+971	Résultat
+972	Notes
+973	Latitude
+974	Longitude
+975	Précision (m)
+976	Non
+978	Installer
+979	Mode d’emploi
+980	Accueil NYANSATEK Resources
+981	Outils
+982	Un identifiant pour chaque rôle de chaque application NYANSATEK, pour la formation
+983	Enregistrez vos visites et activités
+984	Au moins 8 caractères
+985	Par exemple Grand Marché de Lomé
+986	Qui vous avez rencontré, ce qui a été convenu, prochaine étape
+987	Installer l’application
+988	Pas maintenant
+989	Ressources
+990	Connexion du personnel
+991	NYANSATEK Resources est réservé au personnel NYANSATEK.
+992	Besoin d’un accès ? Demandez à votre administrateur NYANSATEK.
+993	IDENTIFIANTS
+994	Journal d’activité
+995	Installer l’application sur cet appareil
+996	Gérer le personnel
+997	Noms d’expéditeur (SMS)
+998	Tous les outils
+999	Tous les outils NYANSATEK au même endroit. Choisissez un onglet pour utiliser un outil ici même.
+1000	COMPTES DE DÉMONSTRATION
+1001	Un identifiant prêt pour chaque rôle de chaque application NYANSATEK, avec des données d’exemple, pour la formation et les démonstrations aux clients.
+1002	Passport, Fullbody, Video Editor, Graphic Studio et Beat gardent votre travail sur votre propre appareil, chacun avec ses fichiers. Les applications marquées Formation (POS, Restaurant, School, HRMS, Gold, Accounts, Hôtel & Auberge, Pharmacie, Clinique, Diagnostic, Salle de sport, Église & Association et Transport) sont les vrais systèmes : entraînez-vous avec les
+1003	comptes de démonstration
+1004	jamais avec le compte d’un client. Store et Food sont les vrais sites clients : toute commande passée y est réelle.
+1005	Comptes de démonstration
+1006	Chaque application a une entreprise de démonstration avec des données d’exemple et un identifiant pour chaque rôle : vous voyez exactement ce que voit un administrateur, un caissier, un enseignant ou un parent. Tous les comptes de démonstration ont le même mot de passe.
+1007	Les entreprises de démonstration sont partagées par toute l’équipe : ce que vous saisissez, les autres le verront. Dans les nouvelles applications de gestion, l’identifiant administrateur dispose de
+1008	Paramètres Réinitialiser les données de démonstration
+1009	pour remettre l’entreprise d’exemple avant une formation. Merci de ne pas changer les mots de passe de démonstration.
+1010	Accès du personnel
+1011	Seules les personnes listées ici, et activées, peuvent se connecter à NYANSATEK Resources. Quand quelqu’un part, désactivez-le : il est déconnecté dans les deux minutes et ne peut plus se reconnecter.
+1012	Ajouter un membre du personnel
+1013	Mot de passe de départ
+1014	Administrateur (peut gérer le personnel)
+1015	Ajouter le membre du personnel
+1016	Si la personne a déjà un identifiant NYANSATEK (HRMS ou School), elle garde son mot de passe actuel et le mot de passe de départ est ignoré.
+1017	Entreprises sur Accounts, Hôtel & Auberge, Pharmacie, Clinique, Salle de sport, Église et Transport. Quand un propriétaire demande un nom d’expéditeur, enregistrez-le sur le compte Hubtel de NYANSATEK avec sa lettre signée, puis saisissez-le sous
+1018	Approuvé
+1019	et enregistrez. D’ici là, ses SMS partent au nom de NYANSATEK. Chaque formule comprend un quota mensuel ; les SMS au-delà sont facturés au tarif indiqué.
+1020	En attente d’approbation
+1021	Toutes les entreprises
+1022	Inclure les entreprises de démonstration
+1023	Enregistrez chaque visite, appel ou tâche au moment où vous le faites, pour que votre responsable voie votre travail.
+1024	Mon journal
+1025	Votre position est enregistrée avec chaque entrée.
+1026	Quand vous appuyez sur
+1027	votre téléphone partage l’endroit où vous êtes à ce moment-là. Rien n’est suivi entre deux entrées. Vous, votre responsable et le propriétaire pouvez voir vos entrées.
+1028	Enregistrer une activité
+1029	Qu’avez-vous fait ?
+1030	Pas encore de résultat
+1031	Montant de la vente
+1032	Période
+1033	90 derniers jours
+1034	Performance
+1035	Carte
+1036	Chargement de la carte
+1037	Toute l’activité
+1038	Obtenir l’application NYANSATEK
+1039	Ouvrez le portail directement depuis votre écran d’accueil.
+1040	Ajouter NYANSATEK à votre écran d’accueil
+1041	Appuyez sur le bouton
+1042	en bas (ou en haut) de Safari.
+1043	Faites défiler et appuyez sur
+1044	Sur l’écran d’accueil
+1045	Ouvrez désormais NYANSATEK depuis votre écran d’accueil.
+1046	Utilisez Safari pour cette étape : Chrome sur iPhone peut ne pas proposer « Sur l’écran d’accueil ».
+1051	élément en attente de synchronisation
+1052	éléments en attente de synchronisation
+1054	Vous êtes toujours hors ligne : les modifications se synchroniseront automatiquement au retour de la connexion.
+1055	Les mots de passe ne correspondent pas.
+1056	Vous êtes hors ligne. Si vous vous déconnectez maintenant, cet appareil ne pourra pas se reconnecter avant d’avoir retrouvé Internet. Rester connecté fonctionne hors ligne, mais se reconnecter, non. Se déconnecter quand même ?
+1057	Vous êtes hors ligne et cet appareil ne s’est encore jamais connecté ici. Connectez-vous une fois à Internet pour vous identifier ; ensuite, cet appareil pourra démarrer hors ligne jusqu’à {0} jours sans nouvelle connexion.
+1059	Formule inconnue
+1060	Votre formule actuelle (« {0} ») n’est pas reconnue : contactez l’assistance NYANSATEK avant de renouveler.
+1061	Confirmation du paiement
+1063	Une erreur s’est produite. Si vous avez été débité, contactez support@nyansatek.systems.
+1064	Paiement confirmé : rechargement
+1065	Erreur réseau. Si vous avez été débité, contactez support@nyansatek.systems.
+1066	SMS de l’établissement
+1067	Bus
+1068	Facturation
+1069	Inscription
+1070	Notes
+1071	Bulletins
+1072	Mes enfants
+1073	Établissement
+1074	Entrée
+1075	le bus scolaire
+1076	EN ATTENTE
+1077	Aucun
+1078	Identifiant introuvable
+1079	Frais impayés : {0}
+1080	Aucun trimestre actif
+1081	Délai de grâce — Solde : {0}
+1082	Entièrement payé
+1083	Erreur inconnue
+1084	Erreur lors de l’enregistrement de ce scan : {0}
+1085	AUTORISÉ
+1086	REFUSÉ
+1087	Dernier : {0} — {1} — {2}
+1093	ENTRÉE AUTORISÉE
+1094	SORTIE ENREGISTRÉE
+1095	ENTRÉE REFUSÉE
+1096	Identifiant inconnu : {0}
+1097	Entrée
+1098	Sortie
+1099	Solde impayé — parent prévenu par SMS
+1100	En file d’attente (hors ligne) : envoi au retour de la connexion
+1101	Envoyé à {0}
+1102	Non envoyé
+1103	Utiliser plutôt le lecteur clavier
+1104	Utiliser plutôt la caméra
+1105	L’accès à la caméra n’est pas pris en charge par ce navigateur. Utilisez plutôt la saisie au lecteur clavier.
+1106	Impossible d’accéder à la caméra : {0}. Vous pouvez toujours utiliser la saisie au lecteur clavier.
+1107	Choisissez un bus/trajet ci-dessus avant de scanner.
+1108	Dernier : {0} — {1}
+1112	de cet élève
+1113	Corriger le nom{0}
+1114	Impossible de modifier le nom : {0}
+1115	{0} classe{1}
+1116	{0} bulletin{1}
+1117	{0} marque{1} de présence
+1118	{0} scan{1} au portail
+1119	Corrigé aussi sur
+1120	Nom modifié : {0} → {1}
+1121	Erreur : {0}
+1122	{0} note(s) de matière
+1123	{0} bulletin(s)
+1124	{0} scan(s) au portail
+1125	{0} marque(s) de présence
+1126	{0} lien(s) parent
+1127	Cela supprime AUSSI
+1128	Si c’est la fiche que vous gardez, annulez et supprimez l’autre.
+1129	Cette fiche n’a ni notes, ni bulletins, ni présences.
+1130	Pour confirmer, tapez DELETE
+1132	Suppression impossible : {0}
+1133	Choisir le trimestre --
+1134	Aucun membre inscrit pour l’instant.
+1135	Changer la photo
+1136	Ajouter une photo
+1137	Inscrit deux fois ou par erreur ? Supprimer cette fiche
+1139	Corriger l’orthographe de ce nom
+1140	Modifier le nom
+1141	Photo
+1142	Carte
+1143	Photo
+1144	Classe/Service
+1145	Tuteur
+1146	Le nom complet est obligatoire.
+1149	Vous êtes hors ligne : « {0} » a été enregistré sur cet appareil (identifiant temporaire : {1}) et sera synchronisé au retour de la connexion, quand un numéro définitif sera attribué.
+1150	SMS d’admission envoyé à {0} tuteur{1}.
+1151	Membre inscrit ! Numéro d’identification : {0}{1}
+1152	Sélectionné : {0}
+1153	Élève introuvable.
+1154	Second tuteur
+1155	Aucun trimestre de frais actif
+1156	Saisissez le nom ou l’e-mail du parent
+1157	Classe
+1158	Sexe
+1159	Solde des frais
+1160	Présences
+1161	{0} entrées autorisées, {1} refusées
+1162	Imprimer la carte d’identité
+1163	Comptes du portail parents / tuteurs
+1164	Lier un parent existant
+1165	Rechercher un parent
+1166	Lien de parenté
+1167	Choisir --
+1168	Mère
+1169	Père
+1170	Contact principal
+1171	Lier le parent
+1172	Créer un compte parent
+1173	Nom complet
+1174	E-mail (pour se connecter)
+1175	Créer et lier
+1176	Impossible de charger les tuteurs.
+1177	Aucun compte parent/tuteur lié pour l’instant.
+1178	Principal
+1179	Lier à d’autres enfants
+1180	Rechercher le nom ou l’identifiant d’un élève
+1181	Lien de parenté (ex. Père)
+1182	Lier {0} à d’autres enfants
+1183	Cochez chacun de ses enfants. Les enfants déjà liés apparaissent cochés et grisés.
+1184	Lier la sélection
+1185	déjà lié
+1186	même nom de famille
+1187	Aucun élève ne correspond.
+1188	Saisissez un nom ci-dessus pour trouver ses enfants.
+1189	Cochez au moins un enfant.
+1191	Liaison impossible : {0}
+1192	Le parent
+1193	{0} est maintenant lié à {1} enfant{2} de plus. Il verra chaque enfant lié en se connectant.
+1194	Supprimer ce lien parent/tuteur ? Cela ne supprime pas son identifiant, seulement le lien avec cet élève.
+1195	Impossible de supprimer le lien : {0}
+1196	Aucun compte parent correspondant. Utilisez plutôt « Créer un compte parent ».
+1197	Recherchez et sélectionnez d’abord un compte parent.
+1198	{0} est déjà lié à cet élève. Pour le lier à ses autres enfants, appuyez sur « Lier à d’autres enfants » à côté de son nom ci-dessous.
+1199	Impossible de lier le parent : {0}
+1200	Le nom complet et l’e-mail sont obligatoires.

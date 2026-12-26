@@ -1,0 +1,315 @@
+1521	Ajoutez le trimestre en cours. {0}
+1522	Créez vos classes, puis ajoutez les matières de chacune. {0}
+1523	Créez les trimestres de frais et enregistrez la règle d’accès au portail. {0}
+1524	Configurez les notes : pondérations, composantes d’évaluation et barème. {0}
+1525	Inscrivez vos élèves. {0}
+1526	Affectez chaque élève à sa classe. {0}
+1527	Créez les comptes des enseignants et attribuez leurs matières. {0}
+1528	Créez les comptes du personnel du portail et des bus. {0}
+1529	Ajoutez vos bus, si vous en avez. {0}
+1530	Créez les comptes du portail parents depuis la fiche de chaque élève. {0}
+1531	Ajoutez les personnes autorisées à récupérer les enfants. {0}
+1532	Ouvrir les rapports
+1533	Lancez la renumérotation unique des identifiants, puis imprimez les cartes. {0}
+1534	La mise en place d’une nouvelle école prend environ une heure. L’écran
+1535	coche chaque étape au fur et à mesure.
+1536	Admin → {0}
+1537	La journée en un coup d’œil : qui est à l’école, qui a été refusé, les frais encaissés et l’avancement de votre mise en place.
+1538	Scannez les entrées et sorties des élèves et vérifiez les récupérations.
+1539	Scannez la montée et la descente des élèves du bus.
+1540	Votre abonnement NYANSATEK : formule, date de renouvellement et paiement.
+1541	Téléversez le logo de votre école (utilisé sur les reçus, cartes, bulletins et rapports), choisissez les SMS que reçoivent les parents et demandez le nom d’expéditeur de votre école.
+1542	Inscrire un élève
+1543	Allez dans
+1544	Admin → Membres
+1545	Prenez ou téléversez une photo : elle apparaît sur la carte d’identité et sur l’écran du portail.
+1546	Saisissez le nom complet et la classe. Laissez
+1547	Numéro d’identification
+1548	vide : il est créé automatiquement.
+1549	Saisissez le nom et le téléphone du premier tuteur, et du second (par exemple la mère et le père) si vous les avez. Cochez
+1550	Prévenir à l’entrée
+1551	Prévenir à la sortie
+1552	pour les alertes du portail. Appuyez sur
+1553	Inscrire le membre
+1554	les deux tuteurs reçoivent un SMS d’admission avec le numéro d’identification de l’élève.
+1555	Besoin d’ajouter ou de changer un tuteur plus tard ? Utilisez
+1556	Contacts des tuteurs
+1557	sur la fiche de l’élève. {0}
+1558	Affectez l’élève à sa classe dans
+1559	Classes → Affecter un élève à une classe
+1560	Imprimez sa carte depuis
+1561	Pas encore de photo, ou elle doit être remplacée ? Appuyez sur
+1562	à côté de l’élève dans la liste des membres, ou
+1563	sur sa fiche, puis réimprimez la carte.
+1564	Inscrire un enseignant
+1565	Admin → Enseignants
+1566	et remplissez
+1567	Créer un enseignant
+1568	(nom, e-mail, téléphone). {0}
+1569	Un mot de passe temporaire s’affiche :
+1570	notez-le et donnez-le à l’enseignant avec son e-mail. Il choisit son propre mot de passe à la première connexion.
+1571	Un enseignant a oublié son mot de passe ? Dans
+1572	Comptes des enseignants
+1573	à côté de son nom, et donnez-lui le nouveau mot de passe temporaire (ou envoyez-le par SMS). Ne créez jamais un second compte pour le même enseignant.
+1574	Dans
+1575	Attribuer une matière à un enseignant
+1576	choisissez l’enseignant, la classe et la matière. Répétez pour chaque matière qu’il enseigne.
+1577	Fiche enseignant
+1578	ajoutez sa photo, puis appuyez sur
+1579	Carte
+1580	pour imprimer sa carte du personnel.
+1581	Vous pouvez aussi le nommer professeur principal en créant ou en modifiant une classe. {0}
+1582	Donner l’accès au portail à un parent
+1583	Admin → Fiche élève
+1584	et recherchez l’enfant. {0}
+1585	Dans
+1586	recherchez un parent existant (pour les frères et sœurs) et appuyez sur
+1587	ou remplissez
+1588	Donnez au parent son e-mail et le mot de passe temporaire affiché. À la première connexion, il choisit son propre mot de passe.
+1589	Le parent voit alors les résultats, les frais et les présences de chaque enfant lié.
+1590	Les alertes SMS utilisent le téléphone du tuteur enregistré sur la fiche de l’élève : elles fonctionnent même sans compte sur le portail.
+1591	Ajouter les personnes autorisées à récupérer
+1592	Admin → Récupérations
+1593	et recherchez l’élève. {0}
+1594	Prenez ou téléversez une photo nette de la personne : le personnel du portail la compare.
+1595	Saisissez son nom, son lien de parenté et son téléphone, puis appuyez sur
+1596	Enregistrer la personne
+1597	Dans la liste à droite, appuyez sur
+1598	pour imprimer sa carte, ou
+1599	pour ajouter ou remplacer sa photo plus tard.
+1600	Au moment de la sortie, le personnel du portail utilise le mode
+1601	sur l’écran Portail.
+1602	Créer les comptes du personnel (portail et bus)
+1603	Admin → Personnel
+1604	Créer un compte du personnel
+1605	Notez le mot de passe temporaire affiché une seule fois et donnez-le au membre du personnel. Il choisit le sien à la première connexion.
+1606	Le personnel peut scanner au portail et dans n’importe quel bus : une personne peut en remplacer une autre.
+1607	à côté d’un membre du personnel pour ajouter sa photo, puis
+1608	Son accès s’arrête aussitôt, mais ses scans passés gardent son nom.
+1609	Mot de passe oublié ? Appuyez sur
+1610	à côté de son nom et donnez-lui le nouveau mot de passe temporaire (ou envoyez-le par SMS). Ne créez jamais un second compte pour la même personne.
+1611	Configurer les bus et y scanner
+1612	Ajoutez chaque bus ou trajet dans
+1613	Admin → Bus
+1614	Le nom du chauffeur n’est qu’une étiquette : créez un identifiant du personnel pour la personne qui scanne. {0}
+1615	Le membre du personnel ouvre
+1616	choisit le bus, puis
+1617	Il vise la carte de chaque élève avec la caméra. Les parents reçoivent un SMS si les alertes sont activées.
+1618	Les frais et la règle d’accès au portail
+1619	Admin → Frais par trimestre
+1620	ajoutez un trimestre de frais avec un montant. Laissez la classe sur « Toutes les classes » pour un tarif par défaut, ou ajoutez un trimestre par classe. Cochez « trimestre actif en cours ». {0}
+1621	Enregistrez la
+1622	Règle d’accès au portail
+1623	le solde qu’un élève peut devoir avant d’être refusé, et après combien de jours de trimestre les refus commencent.
+1624	Enregistrez les paiements dans
+1625	Les deux tuteurs reçoivent un SMS confirmant le montant et le solde restant, et l’élève peut passer le portail dès que son solde est réglé. {0}
+1626	Imprimez le reçu : une feuille A4 contient deux exemplaires. Coupez le long des pointillés : donnez la moitié du haut (exemplaire tuteur) au parent et classez la moitié du bas (exemplaire de l’école).
+1627	Pour les relances, utilisez
+1628	Rapports → Impayés et relance par SMS
+1629	Notes et bulletins
+1630	Définissez les pondérations contrôle continu et examen, les composantes d’évaluation et le barème dans
+1631	Les enseignants saisissent les notes dans leur écran
+1632	Les administrateurs peuvent les consulter ou les ajuster dans
+1633	Générez et imprimez les bulletins d’une classe pour un trimestre dans
+1634	Les classements et les listes se trouvent dans
+1635	Imprimer les cartes d’identité
+1636	Avant d’imprimer des cartes pour la première fois
+1637	Renumérotation unique des identifiants
+1638	dans Rapports pour que chacun ait un identifiant propre. Ne la lancez jamais après avoir distribué les cartes : les anciennes ne fonctionneraient plus. {0}
+1639	rechercher →
+1640	Imprimer la carte
+1641	Enseignants → Fiche enseignant
+1642	sélectionner →
+1643	Personnes autorisées
+1644	sélectionnez l’élève →
+1645	à côté de la personne.
+1646	Les cartes s’impriment en couleur avec le nom de votre école. Imprimez sur papier cartonné à l’échelle 100 % et découpez.
+1647	SMS et paramètres
+1648	pour choisir lesquels de ces SMS votre école envoie : par exemple, désactivez les SMS de sortie, ou envoyez les alertes du portail au premier tuteur seulement, pour réduire les coûts. Les SMS utilisés ce mois-ci s’affichent en haut. {0}
+1650	Pour écrire à tout le monde en une fois, utilisez
+1651	filtrez par classe pour toucher une seule classe. {0}
+1652	Consultez tout ce qui a été envoyé dans
+1653	Les parents reçoivent des SMS automatiques quand leur enfant est admis, quand un paiement est enregistré, quand leur enfant est scanné à l’entrée ou à la sortie, et quand l’entrée est refusée.
+1654	Une journée type à l’école
+1655	Le matin : le personnel du portail ouvre
+1656	en mode ; le personnel des bus scanne
+1657	Pendant la journée : enregistrez les paiements à mesure qu’ils arrivent ; consultez
+1658	pour savoir qui est là et qui a été refusé.
+1659	À la sortie : passez le portail en mode
+1660	pour les enfants qu’on vient chercher.
+1661	En fin de trimestre : les enseignants terminent les notes, puis imprimez les bulletins et les listes d’impayés.
+1662	Comment utiliser NYANSATEK School
+1663	Tout ce qu’il faut pour mettre en place votre école et la gérer au quotidien. Appuyez sur un titre pour l’ouvrir ; les boutons vous mènent directement au bon écran.
+1664	Besoin d’aide ?
+1665	Appelez l’assistance NYANSATEK au
+1666	Aucun --
+1667	En retard
+1668	Absent
+1669	Portail : entrée refusée
+1670	Pas encore marqué
+1671	par {0}
+1672	entré au portail à {0}
+1673	sorti à {0}
+1674	Jours de présence
+1675	(4 derniers mois)
+1676	Aucun trimestre n’a encore été créé.
+1677	Choisissez un trimestre.
+1678	le {0}
+1679	Le bulletin est prêt
+1680	Publié par le professeur principal{0}
+1681	Aucune note enregistrée pour ce trimestre.
+1682	Matière
+1683	Note de classe
+1684	Note d’examen
+1685	Finale
+1686	Mention
+1687	Moyenne
+1688	sur {0} matière(s).
+1689	Pour {0}
+1690	Aucun trimestre de frais actif.
+1691	Solde actuel
+1692	Historique des paiements
+1693	Aucune présence enregistrée pour l’instant.
+1694	Scan au portail
+1695	Présent {0} · En retard {1} · Absent {2} — d’après l’appel de la classe et le portail de l’école.
+1696	Marqué par
+1697	Entrée portail
+1698	Sortie portail
+1699	NYANSATEK — Console principale
+1700	Aucun établissement enregistré.
+1702	Depuis
+1703	Quota SMS / mois
+1709	Choisissez l’établissement et les deux dates.
+1710	{0} {1} au {2} {3} enregistrements ({4} autorisés, {5} refusés)
+1711	Service
+1712	Les valeurs ne peuvent pas être négatives.
+1713	Règle d’accès au portail enregistrée !
+1714	Impossible de vérifier votre quota SMS pour le moment (problème de connexion) : réessayez dans un instant. Les notifications du portail et du bus ne sont pas concernées.
+1715	Cela enverrait {0} SMS, mais il n’en reste que {1} dans le quota du mois ({2}/{3} utilisés). Réduisez la liste des destinataires ou contactez NYANSATEK pour augmenter votre quota mensuel. Les notifications du portail et du bus ne sont jamais concernées par cette limite.
+1716	Interrogation
+1717	Travail en classe
+1718	Devoir maison
+1719	Travail de groupe
+1720	Nom (ex. Interrogation)
+1721	Points max.
+1722	Aucune composante : ajoutez-en au moins une.
+1723	Min
+1724	Max
+1725	Lettre
+1726	GPA
+1727	Aucune tranche : ajoutez-en au moins une.
+1728	Pondération contrôle continu + pondération examen doivent faire 100.
+1729	Ajoutez au moins une composante de contrôle continu.
+1730	Ajoutez au moins une tranche de notes pour le barème GPA.
+1731	Réglages des notes enregistrés ! Ils s’appliquent à la prochaine ouverture d’un carnet de notes.
+1732	Excellent
+1733	Très bien
+1734	Bien
+1735	Assez bien
+1736	Passable
+1737	Juste passable
+1738	Insuffisant
+1739	GPA {0}
+1740	Aucun trimestre pour l’instant.
+1741	Année
+1742	Trimestre enregistré !
+1743	Choisir la classe --
+1744	Aucune classe pour l’instant.
+1745	Définir
+1746	Réattribuer
+1747	Professeur principal mis à jour !
+1748	Le nom et le niveau de la classe sont obligatoires.
+1749	Classe créée !
+1750	Aucun bus pour l’instant.
+1751	Bus / Trajet
+1752	Chauffeur
+1753	Le nom du bus / trajet est obligatoire.
+1754	Bus créé !
+1755	Choisir le bus --
+1756	Choisissez une classe ci-dessus.
+1757	Aucune matière pour cette classe.
+1758	Choisir la matière --
+1759	Choisissez une classe et saisissez le nom de la matière.
+1760	Matière ajoutée !
+1761	Choisissez une classe et recherchez un élève.
+1762	Erreur : {0} (l’élève est peut-être déjà affecté à cette classe/ce trimestre)
+1763	Élève affecté avec succès !
+1764	Choisissez le trimestre, la classe et la matière.
+1765	Aucun élève affecté à cette classe. Allez dans l’onglet Classes pour affecter des élèves.
+1766	(max. {0})
+1767	Total contrôle continu ({0} %)
+1768	Note d’examen ({0} %)
+1769	Appréciations
+1770	Enregistrer toutes les notes
+1771	Composante {0}
+1773	Vous êtes hors ligne : les notes sont enregistrées sur cet appareil et seront synchronisées au retour de la connexion.
+1774	Toutes les notes ont été enregistrées !
+1775	Erreur lors de l’enregistrement des notes : {0}
+1776	Choisissez un trimestre et une classe.
+1777	Aucun élève affecté à cette classe.
+1778	Les parents voient le rang de chaque enfant dans la classe (1er, 2e…) sur le bulletin et l’impression.
+1779	Les rangs sont masqués pour les parents et sur les impressions. Vous voyez toujours le classement ci-dessous.
+1780	Publié
+1781	Brouillon
+1782	Pas commencé
+1783	Remplir
+1784	PDF
+1785	Imprimer
+1786	Afficher les rangs sur les bulletins
+1787	Classement par total des points de toutes les matières. {0} élèves — {1} — {2}
+1788	Bulletins des enseignants
+1789	{0} publiés pour les parents, {1} brouillons, {2} pas commencés. Ouvrez-en un pour le lire, ajouter l’appréciation du directeur ou télécharger le PDF.
+1790	Matières
+1791	Bulletin de l’enseignant
+1792	Imprimer tous les bulletins
+1793	L’impression utilise le même bulletin que voient les parents : les présences saisies par l’enseignant, les appréciations et la photo de l’élève.
+1794	Afficher le rang de chaque élève dans la classe sur les bulletins et les impressions ?
+1795	Masquer les rangs sur les bulletins et les impressions ? Les parents ne les verront plus. Vous pouvez les réactiver à tout moment.
+1796	L’outil PDF est encore en cours de chargement. Réessayez dans un instant.
+1797	Préparation de {0} bulletin(s)
+1800	Impossible de préparer les bulletins : {0}
+1801	Cela va réattribuer définitivement les numéros d’identification de TOUS les élèves, enseignants et personnes autorisées de votre école, dans l’ordre d’inscription, selon le schéma {0}_S/T/P_0001. Ce n’est pas réversible automatiquement. Continuer ?
+1802	Dernière vérification : assurez-vous qu’aucune carte n’a encore été imprimée ni distribuée, car les anciens codes ne correspondront plus. Renuméroter tout le monde maintenant ?
+1803	La renumérotation s’est arrêtée à cause d’une erreur : {0}
+1804	{0} en échec
+1805	Renumérotation terminée. Élèves : {0} mis à jour{1} Enseignants : {2} mis à jour{3} Personnes autorisées : {4} mises à jour{5}
+1806	Remarque : ces colonnes manquent dans votre base de données, ces fiches n’ont donc pas pu être renumérotées
+1807	Exécutez le SQL ALTER TABLE communiqué plus tôt, puis cliquez de nouveau sur ce bouton.
+1808	Télécharger le PDF
+1809	Classement de la classe
+1810	{0} · {1} · Généré le {2}
+1812	Choisissez une classe.
+1813	Liste des élèves — {0} (ordre alphabétique)
+1814	(pas encore attribué)
+1815	Personnel enseignant
+1816	Liste du personnel enseignant (ordre alphabétique)
+1817	Liste des personnes autorisées à récupérer (ordre alphabétique)
+1818	Aucun enregistrement trouvé.
+1819	{0} — {1} enregistrement(s)
+1820	Généré le {0}
+1822	Choisissez un trimestre de frais.
+1823	Trimestre de frais introuvable : essayez d’actualiser.
+1824	Aucun solde impayé pour ce trimestre. 🎉
+1825	{0} élève(s) doivent des frais pour {1}.
+1827	Téléphone du tuteur
+1828	Solde
+1829	Envoyer une relance par SMS à la sélection
+1830	Aucun élève sélectionné.
+1831	Impayés — {0}
+1833	Aucun des élèves sélectionnés n’a de téléphone de tuteur enregistré.
+1834	l’école
+1835	Envoyer un SMS de relance courtois à {0} tuteur(s) ?
+1837	Échec : {0}
+1838	Envoyé à {0} tuteur(s).{1}
+1839	BULLETIN SCOLAIRE
+1840	Nom de l’élève
+1841	Professeur principal
+1842	Note de classe ({0} %)
+1843	Finale (100 %)
+1844	TOTAUX
+1845	Total des points
+1846	Rang
+1847	jours de présence ce trimestre
+1848	APPRÉCIATION DU PROFESSEUR PRINCIPAL
+1849	APPRÉCIATION DU DIRECTEUR
+1850	Professeur principal : _______________

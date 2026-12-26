@@ -9,6 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<!-- Prices per country (flyers and price list), then French for marketers in Togo, Côte d'Ivoire and Cameroon (Phase 5) -->
+<script src="js/products.js"></script>
+<script src="js/portal-fr.js"></script>
+<script src="js/nt-i18n-app.js"></script>
 <style>
 body { background: var(--bg); }
 .portal-wrap { max-width: 980px; margin: 0 auto; padding: 40px 20px 100px; }
@@ -145,6 +149,7 @@ table.dash-table tr:last-child td { border-bottom: none; }
       <button type="submit" class="btn btn-gold btn-block" id="login-submit">Sign In</button>
     </form>
     <p style="text-align:center;margin:16px 0 0;"><a href="#" id="forgot-link" style="color:var(--gold);font-size:13.5px;">Forgot password?</a></p>
+    <div data-nt-lang style="text-align:center;margin-top:14px;font-size:13px;color:var(--text-dim);"></div>
   </div>
 
   <!-- Forgot password: ask for a reset link by email -->
@@ -205,10 +210,15 @@ const E = s => !s ? '' : String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&
 // Money in the currency of whoever is being shown: a marketer sees their own (GH₵ or ₦, Phase 4);
 // the company-wide figures for the master and Accountant are in GH₵. MONEY_SYM is set before each view is drawn.
 let MONEY_SYM = 'GH\u20B5';
-const money = (n, sym) => (sym || MONEY_SYM) + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = (n, sym) => {
+  const sy = sym || MONEY_SYM;
+  // CFA is written the French way: 2 000 CFA (no decimals, symbol after)
+  if (/^F?CFA\s*$/.test(sy)) return Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') + '\u00a0' + sy.trim();
+  return sy + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+};
 const GH = n => money(n);
 const CEDIS = n => money(n, 'GH\u20B5');
-const CUR_SYM = { GHS: 'GH\u20B5', NGN: '\u20A6' };
+const CUR_SYM = { GHS: 'GH\u20B5', NGN: '\u20A6', XOF: 'CFA', XAF: 'FCFA' };
 let accessToken = null;
 let dashData = null;
 
@@ -275,6 +285,7 @@ async function loadDashboard() {
     return;
   }
   dashData = data;
+  if (window.NTI18N) NTI18N.setCountry(data.agent.country); // marketers in Togo, Côte d'Ivoire and Cameroon read French
   document.getElementById('login-password').value = '';
   document.getElementById('login-wrap').style.display = 'none';
   document.getElementById('portal-wrap').style.display = 'block';
@@ -445,7 +456,7 @@ async function openMember(code) {
       ${(m.phone || m.email) ? `<p style="font-size:14px;margin:-12px 0 20px;">${contactHtml(m)}</p>` : ''}
       <div class="stat-cards" style="margin-bottom:22px;">
         <div class="stat-card"><div class="label">Their sales</div><div class="value">${m.saleCount}</div></div>
-        <div class="stat-card"><div class="label">Sales value</div><div class="value">${MONEY_SYM}${Math.round(m.totalSales).toLocaleString('en-US')}</div></div>
+        <div class="stat-card"><div class="label">Sales value</div><div class="value">${/CFA/.test(MONEY_SYM) ? money(m.totalSales) : MONEY_SYM + Math.round(m.totalSales).toLocaleString('en-US')}</div></div>
         <div class="stat-card"><div class="label">Recruited</div><div class="value">${d.recruits.length} <span style="font-size:14px;color:var(--text-faint);">of 10</span></div></div>
       </div>
       <div class="section-title" style="margin-top:0;">Who they recruited</div>
@@ -543,6 +554,7 @@ function renderMarketerDashboard(data) {
         <li>Each caption below already ends with your link. Tap <b>Copy caption</b> and paste it when you post.</li>
       </ul>
       <div class="sr-grid" id="sr-grid"></div>
+      <p class="sr-later" style="display:none;color:var(--text-dim);font-size:13.5px;">Reels with your country’s prices are coming soon. Until then, use the flyers and price list above.</p>
     </div>
     ${monthCard(data)}
     <div class="stat-cards">
@@ -921,46 +933,75 @@ var MK_APPS = [
 var MK_KNOT = '<g fill="none" stroke="#D9A833" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 32C32 21 24 15 18 20C12 25 15 34 24 34C29 34 32 31 32 32C32 40 40 47 46 43"/><path d="M32 32C32 21 40 15 46 20C52 25 49 34 40 34C36.4 34 33.6 32.6 32.4 30.8M30.2 33.6C27 39 20 45 18 43"/></g>';
 function mkEsc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function mkWrap(text, max) { var w = String(text).split(' '), lines = [], cur = ''; w.forEach(function (x) { if ((cur + ' ' + x).trim().length > max) { lines.push(cur.trim()); cur = x; } else cur += ' ' + x; }); if (cur.trim()) lines.push(cur.trim()); return lines; }
+// Flyers and the price list use the marketer's own country prices (js/products.js) and, in French, French text.
+var MK_T = function (s) { return window.NTI18N ? NTI18N.t(s) : s; };
+function mkCountry(a) { return a && a.country && typeof priceIn === 'function' && priceIn('pos', 'standard', a.country) ? a.country : 'GH'; }
+function mkMoney(p) {
+  if (!p) return '';
+  if (p.currency === 'XOF' || p.currency === 'XAF') return Math.round(p.amount / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') + '\u00a0' + p.symbol.trim(); // 5 000 CFA
+  return formatMoney(p.amount, p.symbol);
+}
+// [monthly, yearly] for one product in the marketer's country; School's monthly plan is "monthly", the others "standard"
+function mkPrices(id, a) {
+  var c = mkCountry(a), m = id === 'school' ? 'monthly' : 'standard', y = id === 'school' ? 'yearly_300' : 'yearly';
+  return [priceIn(id, m, c), priceIn(id, y, c)];
+}
+// Outside Ghana there are no texts (SMS) yet, so flyers there don't promise them
+var MK_NO_SMS = { 'Attendance at the gate, with SMS to parents': 'Attendance at the gate and in class', 'Fast checkout with printed or SMS receipts': 'Fast checkout with printed receipts' };
+function mkPoint(pt, a) { return MK_T(mkCountry(a) !== 'GH' && MK_NO_SMS[pt] ? MK_NO_SMS[pt] : pt); }
+// a line of text no wider than the space it has: long (French) lines get a smaller font
+function mkFit(text, size, maxW) { var w = String(text).length * size * 0.47; return w > maxW ? Math.max(Math.floor(size * 0.72), Math.floor(size * maxW / w)) : size; }
 function mkFooter(a) {
   var phone = a.phone ? ' \u00B7 ' + a.phone : '';
   return '<rect x="0" y="1160" width="1080" height="190" fill="#E3A54C"/>' +
-    '<text x="70" y="1222" font-size="30" font-weight="700" fill="#14130F">Your NYANSATEK marketer</text>' +
+    '<text x="70" y="1222" font-size="30" font-weight="700" fill="#14130F">' + mkEsc(MK_T('Your NYANSATEK marketer')) + '</text>' +
     '<text x="70" y="1272" font-size="40" font-weight="800" fill="#14130F">' + mkEsc(a.full_name + phone) + '</text>' +
-    '<text x="70" y="1318" font-size="28" fill="#14130F">Buy at nyansatek.systems and enter code ' + mkEsc(a.code) + ' at checkout</text>';
+    '<text x="70" y="1318" font-size="28" fill="#14130F">' + mkEsc(MK_T('Buy at nyansatek.systems and enter code ' + a.code + ' at checkout')) + '</text>';
 }
 function mkHeader(color) {
   return '<rect width="1080" height="1350" fill="#0D1320"/><rect width="1080" height="14" fill="' + color + '"/>' +
     '<g transform="translate(70 62) scale(1.05)">' + MK_KNOT + '</g><text x="150" y="108" font-size="38" font-weight="800" fill="#F1ECE1" letter-spacing="3">NYANSATEK</text>';
 }
 function mkFlyerSVG(app, a) {
-  var name = app[1], tag = app[2], price = app[4], color = app[5], pts = app[6];
+  var name = app[1], tag = MK_T(app[2]), color = app[5], pts = app[6].map(function (pt) { return mkPoint(pt, a); }), pr = mkPrices(app[0], a);
   var nameLines = mkWrap(name.replace('NYANSATEK ', ''), 16), y = 280, out = mkHeader(color);
-  out += '<rect x="70" y="160" width="300" height="44" rx="22" fill="' + color + '" stroke="#E3A54C" stroke-width="2"/><text x="90" y="190" font-size="22" font-weight="700" fill="#E3A54C" letter-spacing="2">NYANSATEK SYSTEM</text>';
+  var pill = MK_T('NYANSATEK SYSTEM');
+  out += '<rect x="70" y="160" width="' + Math.max(300, Math.round(pill.length * 15.5 + 44)) + '" height="44" rx="22" fill="' + color + '" stroke="#E3A54C" stroke-width="2"/><text x="90" y="190" font-size="22" font-weight="700" fill="#E3A54C" letter-spacing="2">' + mkEsc(pill) + '</text>';
   nameLines.forEach(function (l) { y += 100; out += '<text x="70" y="' + y + '" font-size="100" font-weight="800" fill="#F1ECE1">' + mkEsc(l) + '</text>'; });
   y += 70; mkWrap(tag, 34).forEach(function (l) { out += '<text x="70" y="' + y + '" font-size="44" fill="#E3A54C">' + mkEsc(l) + '</text>'; y += 56; });
   y += 44;
   var gap = Math.min(74, Math.floor((960 - y) / pts.length));   // the price box sits just above the footer
   pts.forEach(function (pt) { out += '<circle cx="86" cy="' + (y - 13) + '" r="10" fill="#E3A54C"/><text x="120" y="' + y + '" font-size="' + (gap < 66 ? 36 : 40) + '" fill="#F1ECE1">' + mkEsc(pt) + '</text>'; y += gap; });
   y = 975;
-  var yr = price === 199 ? '1,990' : '990';
   out += '<rect x="70" y="' + (y + 10) + '" width="940" height="150" rx="22" fill="' + color + '" stroke="rgba(227,165,76,.5)" stroke-width="2"/>' +
-    '<text x="105" y="' + (y + 82) + '" font-size="64" font-weight="800" fill="#F1ECE1">GH\u20B5' + price + '<tspan font-size="34" font-weight="600" fill="#BFC6D6"> /month</tspan></text>' +
-    '<text x="105" y="' + (y + 130) + '" font-size="30" fill="#BFC6D6">or GH\u20B5' + yr + ' a year \u00B7 no setup fee \u00B7 live the same day</text>';
+    '<text x="105" y="' + (y + 82) + '" font-size="64" font-weight="800" fill="#F1ECE1">' + mkEsc(mkMoney(pr[0])) + '<tspan font-size="34" font-weight="600" fill="#BFC6D6"> ' + mkEsc(MK_T('/month')) + '</tspan></text>' +
+    (function (l) { return '<text x="105" y="' + (y + 130) + '" font-size="' + mkFit(l, 30, 880) + '" fill="#BFC6D6">' + mkEsc(l) + '</text>'; })(MK_T('or ' + mkMoney(pr[1]) + ' a year · no setup fee · live the same day'));
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="Arial, Helvetica, sans-serif">' + out + mkFooter(a) + '</svg>';
 }
 function mkPriceSVG(a) {
-  var out = mkHeader('#E3A54C');
-  out += '<text x="70" y="226" font-size="72" font-weight="800" fill="#F1ECE1">Business systems</text><text x="70" y="282" font-size="38" fill="#E3A54C">Built for Ghana. Live the same day you pay.</text>';
-  var tiers = [[199, '1,990'], [99, '990']], y = 326, NAPPS = MK_APPS.filter(function (x) { return x[4] === 199 || x[4] === 99; }).length,
+  var gh = mkCountry(a) === 'GH', out = mkHeader('#E3A54C');
+  out += '<text x="70" y="226" font-size="72" font-weight="800" fill="#F1ECE1">' + mkEsc(MK_T('Business systems')) + '</text><text x="70" y="282" font-size="38" fill="#E3A54C">' +
+    mkEsc(MK_T(gh ? 'Built for Ghana. Live the same day you pay.' : 'Live the same day you pay.')) + '</text>';
+  // one box per price in the marketer's country, dearest first
+  var tiers = [];
+  MK_APPS.forEach(function (x) {
+    if (x[0] === 'pricelist') return;
+    var pr = mkPrices(x[0], a); if (!pr[0]) return;
+    var key = pr[0].amount + '/' + (pr[1] ? pr[1].amount : 0), t = tiers.filter(function (q) { return q.key === key; })[0];
+    if (!t) tiers.push(t = { key: key, pr: pr, apps: [] });
+    t.apps.push(x);
+  });
+  tiers.sort(function (p, q) { return q.pr[0].amount - p.pr[0].amount; });
+  var y = 326, NAPPS = tiers.reduce(function (n, t) { return n + t.apps.length; }, 0),
     RH = Math.min(46, Math.floor((1110 - 326 - tiers.length * 110) / NAPPS));   // rows shrink as products are added, so the list never runs into the footer
   tiers.forEach(function (t) {
-    var apps = MK_APPS.filter(function (x) { return x[4] === t[0]; });
-    out += '<rect x="70" y="' + y + '" width="940" height="' + (88 + apps.length * RH) + '" rx="22" fill="#141C2E" stroke="rgba(227,165,76,.35)" stroke-width="2"/>' +
-      '<text x="105" y="' + (y + 62) + '" font-size="46" font-weight="800" fill="#E3A54C">GH\u20B5' + t[0] + ' a month</text><text x="985" y="' + (y + 62) + '" font-size="30" fill="#BFC6D6" text-anchor="end">or GH\u20B5' + t[1] + ' a year</text>';
-    apps.forEach(function (x, i) { var yy = y + 112 + i * RH; out += '<text x="105" y="' + yy + '" font-size="31" font-weight="700" fill="#F1ECE1">' + mkEsc(x[1].replace('NYANSATEK ', '')) + '</text><text x="985" y="' + yy + '" font-size="24" fill="#BFC6D6" text-anchor="end">' + mkEsc(x[2]) + '</text>'; });
-    y += 88 + apps.length * RH + 22;
+    out += '<rect x="70" y="' + y + '" width="940" height="' + (88 + t.apps.length * RH) + '" rx="22" fill="#141C2E" stroke="rgba(227,165,76,.35)" stroke-width="2"/>' +
+      '<text x="105" y="' + (y + 62) + '" font-size="46" font-weight="800" fill="#E3A54C">' + mkEsc(MK_T(mkMoney(t.pr[0]) + ' a month')) + '</text><text x="985" y="' + (y + 62) + '" font-size="30" fill="#BFC6D6" text-anchor="end">' + mkEsc(MK_T('or ' + mkMoney(t.pr[1]) + ' a year')) + '</text>';
+    t.apps.forEach(function (x, i) { var yy = y + 112 + i * RH; out += '<text x="105" y="' + yy + '" font-size="31" font-weight="700" fill="#F1ECE1">' + mkEsc(MK_T(x[1].replace('NYANSATEK ', ''))) + '</text><text x="985" y="' + yy + '" font-size="' + mkFit(MK_T(x[2]), 24, 560) + '" fill="#BFC6D6" text-anchor="end">' + mkEsc(MK_T(x[2])) + '</text>'; });
+    y += 88 + t.apps.length * RH + 22;
   });
-  out += '<text x="70" y="' + (y + 18) + '" font-size="26" fill="#BFC6D6">Every staff login included \u00B7 phone, tablet or PC \u00B7 pay by MoMo or card</text>';
+  var foot = MK_T(gh ? 'Every staff login included · phone, tablet or PC · pay by MoMo or card' : 'Every staff login included · phone, tablet or PC · pay by card');
+  out += '<text x="70" y="' + (y + 18) + '" font-size="' + mkFit(foot, 26, 940) + '" fill="#BFC6D6">' + mkEsc(foot) + '</text>';
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="Arial, Helvetica, sans-serif">' + out + mkFooter(a) + '</svg>';
 }
 function mkSVG(id, a) { var app = MK_APPS.filter(function (x) { return x[0] === id; })[0]; return id === 'pricelist' ? mkPriceSVG(a) : mkFlyerSVG(app, a); }
@@ -999,6 +1040,8 @@ function srCopy(text, btn) {
 }
 function drawReels(agent) {
   var g = document.getElementById('sr-grid'); if (!g) return;
+  // the reels show and say Ghana prices, so other countries get a note instead for now
+  if (mkCountry(agent) !== 'GH') { g.style.display = 'none'; var later = g.parentNode.querySelector('.sr-later'); if (later) later.style.display = 'block'; return; }
   var link = window.location.origin + '/go?ref=' + encodeURIComponent(agent.code);
   g.innerHTML = SR_REELS.map(function (r) {
     var f = 'assets/social/nyansatek-' + r.id;

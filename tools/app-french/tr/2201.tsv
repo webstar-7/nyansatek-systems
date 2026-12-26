@@ -1,0 +1,328 @@
+2201	ex. Afi Agbeko
+2203	Scannez ou saisissez l’identifiant d’un élève
+2204	Scannez ou saisissez l’identifiant d’un élève, puis Entrée
+2205	Marquer les élèves scannés comme
+2206	Tout sélectionner
+2209	Traitement
+2210	NYANSATEK School : scan au portail avec SMS aux parents, appels en classe, frais de scolarité, bulletins et portail parents.
+2211	Logiciel de gestion scolaire
+2212	par NYANSATEK
+2213	Connectez-vous à votre établissement
+2214	Choisissez votre mot de passe
+2215	Première connexion : choisissez un mot de passe personnel.
+2216	Nouveau mot de passe (8 caractères min.)
+2217	Confirmer le mot de passe
+2218	Enregistrer et continuer
+2219	Compte suspendu
+2220	Votre abonnement doit être renouvelé pour continuer.
+2221	Si vous pensez qu’il s’agit d’une erreur, contactez l’assistance au +233 536 340 578.
+2222	Veuillez contacter l’administrateur de l’école pour réactiver ce compte avant de vous connecter.
+2223	HORS LIGNE
+2224	0 en attente de synchronisation
+2225	ENTRÉE
+2226	SORTIE
+2227	RÉCUPÉRATION
+2228	Scannez la carte ou le code QR
+2229	Aucun scan aujourd’hui.
+2230	Motif
+2231	Notification
+2232	Réinitialisation dans
+2233	RÉCUPÉRATION D’UN ÉLÈVE
+2234	Comparez la personne qui vient chercher cet élève aux photos ci-dessous. Ne confirmez que si la correspondance est évidente.
+2235	Refuser / Pas la bonne personne
+2236	Scan dans le bus
+2237	MONTÉE
+2238	DESCENTE
+2239	Visez le code QR de la carte de l’élève
+2240	Gestion de l’établissement
+2241	Membres
+2242	Fiche élève
+2243	Frais par trimestre
+2244	Paiements des frais
+2245	Rapport de présences
+2246	Appel en classe
+2247	Notifications
+2248	Trimestres
+2249	Classes
+2250	Bus
+2251	Personnel
+2252	Configuration des notes
+2253	Carnet de notes
+2254	Bulletins
+2255	Rapports
+2256	SMS groupés
+2257	Récupérations
+2258	Enseignants
+2259	Inscrire un nouveau membre
+2260	Classe / Service
+2261	Masculin
+2262	Féminin
+2263	Nom du tuteur / contact d’urgence
+2264	Téléphone du tuteur / d’urgence
+2265	Nom du second tuteur (facultatif)
+2266	Téléphone du second tuteur (facultatif)
+2267	Membres inscrits
+2268	Rechercher un élève
+2269	Recherchez et sélectionnez un élève ci-dessus pour voir sa fiche complète.
+2270	Détermine si un solde impayé bloque réellement l’entrée au portail ou dans le bus. Les deux valent 0 par défaut (refus pour tout solde, dès le premier jour du trimestre) tant que vous ne les changez pas.
+2271	Seuil de refus
+2272	Le solde doit dépasser ce montant pour qu’il y ait refus : par ex. 500 pour ignorer les petits soldes.
+2273	Délai de grâce (jours)
+2274	Personne n’est refusé pour frais impayés avant ce nombre de jours après le début du trimestre de frais.
+2275	Enregistrer la règle d’accès
+2276	Ajouter un trimestre de frais
+2277	Fixez un montant différent par classe à chaque trimestre, ou laissez « Toutes les classes » pour un tarif par défaut qui s’applique à toute classe sans tarif propre.
+2278	Nom du trimestre
+2279	Montant
+2280	Date de début
+2281	Date de fin
+2282	Marquer comme trimestre actif en cours
+2283	Enregistrer le trimestre de frais
+2284	Enregistrer un paiement de frais
+2285	Rechercher un membre
+2286	Montant payé
+2287	Espèces
+2288	Virement bancaire
+2289	Chèque
+2290	Réf. du reçu
+2291	Enregistrer le paiement
+2292	Paiements récents
+2293	Actualiser
+2294	Cliquez sur Actualiser pour charger.
+2295	Générer
+2296	Choisissez les dates et cliquez sur Générer.
+2297	Ajouter un trimestre
+2298	Année scolaire
+2299	Enregistrer le trimestre
+2300	Trimestres
+2301	Créer une classe
+2302	Nom de la classe
+2303	Crèche
+2304	Maternelle
+2305	Collège
+2306	Lycée
+2307	Ajouter une matière à la classe
+2308	Choisir la classe
+2309	Nom de la matière
+2310	Ajouter la matière
+2311	Affecter un élève à une classe
+2312	Choisir le trimestre (facultatif)
+2313	Affecter l’élève
+2314	Choisissez une classe ci-dessus pour voir ses matières.
+2315	Ajouter un bus / trajet
+2316	Le personnel qui scanne les élèves dans un bus choisit dans cette liste : il n’y a pas encore d’affectation élève-bus, tout bus actif peut servir à scanner n’importe quel élève. « Nom du chauffeur » n’est qu’une étiquette, pas un identifiant : créez un vrai compte pour le chauffeur dans l’onglet Personnel.
+2317	Nom du bus / trajet
+2318	Nom du chauffeur (facultatif)
+2319	Créer le bus
+2320	Les comptes du personnel peuvent scanner au portail et dans le bus : il n’y a pas de rôle séparé, donc chacun peut remplacer un absent. Chaque scan porte le nom de la personne.
+2321	Un mot de passe temporaire s’affiche une seule fois : le membre du personnel doit le changer à la première connexion.
+2322	Nouvel identifiant
+2323	Remplissez le formulaire et cliquez sur Créer le compte du personnel.
+2324	Comptes du personnel
+2325	La désactivation bloque immédiatement sa connexion. Elle ne supprime pas sa fiche : les scans passés gardent son nom.
+2326	Ceci fixe la politique de notation de toute l’école : la saisie des notes se fait dans le Carnet de notes (cet onglet) et dans l’écran Mes notes de chaque enseignant.
+2327	Pondérations et barème
+2328	Contrôle continu + examen doivent faire 100 %.
+2329	Pondération du contrôle continu (%)
+2330	Pondération de l’examen (%)
+2331	Barème
+2332	Lettre + GPA
+2333	Enregistrer les réglages des notes
+2334	Composantes du contrôle continu
+2335	Ce que les enseignants saisissent pour chaque élève : interrogation, travail en classe, devoir maison, travail de groupe… Le total des points max. n’a pas besoin de faire 100 : il est ramené automatiquement à la pondération du contrôle continu à gauche.
+2336	Ajouter une composante
+2337	Tranches lettre / GPA
+2338	Les tranches incluent leurs bornes (ex. 90 à 100). Vérifiez qu’elles ne se chevauchent pas et couvrent toute la plage 0–100.
+2339	Ajouter une tranche
+2340	Charger les notes
+2341	Choisissez le trimestre, la classe et la matière ci-dessus.
+2342	Chaque professeur principal fait l’appel de sa classe (en scannant les cartes ou à la main). Le portail montre qui est entré dans l’école ; ceci montre qui était dans chaque classe.
+2343	Choisissez les dates, puis appuyez sur Afficher.
+2344	Choisissez le trimestre et la classe, puis cliquez sur Générer.
+2345	Renumérotation unique des identifiants
+2346	Réattribue à chaque
+2347	élève, enseignant et personne autorisée existant un identifiant neuf et cohérent de type
+2349	dans l’ordre d’inscription. À utiliser une seule fois, avant de commencer à imprimer les cartes : cela change tous les codes déjà notés ailleurs (feuilles de scan, listes exportées…), ne le lancez donc pas une fois les cartes en circulation.
+2350	Renuméroter tout le monde
+2351	Choisissez un rapport ci-dessous et ses options, puis générez un PDF téléchargeable.
+2352	Classement de la classe
+2353	Liste (ordre alphabétique)
+2354	Type de liste
+2355	Élèves (par classe)
+2356	Enseignants (tous)
+2357	Personnes autorisées (toutes)
+2358	Choisissez un type de liste, puis cliquez sur Générer.
+2359	Impayés et relance par SMS
+2360	Classe (facultatif)
+2361	Décochez ceux que vous ne voulez pas inclure avant d’envoyer ou de télécharger.
+2362	Choisissez un trimestre de frais, puis cliquez sur Générer.
+2363	Envoyer un SMS groupé aux parents
+2364	Filtrer par classe (facultatif)
+2365	Le SMS sera envoyé à tous les tuteurs dont le téléphone est enregistré.
+2366	Envoyer à tous les parents
+2367	Ajouter une personne autorisée
+2368	Photo de la personne (pour vérifier son identité)
+2369	Oncle
+2370	Tante
+2371	Grand-parent
+2372	Frère ou sœur aîné(e)
+2373	Personnes autorisées pour l’élève sélectionné
+2374	Recherchez et sélectionnez un élève à gauche pour voir les personnes autorisées.
+2375	Date de naissance
+2376	Un mot de passe temporaire s’affiche une seule fois : l’enseignant doit le changer à la première connexion.
+2377	Remplissez le formulaire et cliquez sur Créer l’enseignant.
+2378	La désactivation bloque immédiatement sa connexion et le retire des listes « attribuer une matière / professeur principal ». Elle ne supprime pas sa fiche : les notes, présences et attributions passées gardent son nom.
+2379	Attribuer la matière
+2380	Attributions actuelles
+2381	Choisir l’enseignant
+2382	Enregistrer la fiche enseignant
+2383	Facturation et abonnement
+2384	Seules vos classes et matières attribuées sont affichées ci-dessous.
+2385	Votre classe
+2386	Choisissez votre trimestre, votre classe et votre matière ci-dessus.
+2387	Appel de la classe
+2388	Faites l’appel en scannant la carte de chaque élève ou en les marquant ci-dessous. Seuls les élèves de la classe choisie peuvent être marqués ; le portail concerne toute l’école.
+2389	Marquer présent
+2390	Marquer en retard
+2391	Choisissez votre classe pour voir l’appel.
+2392	Remplissez un bulletin pour chaque élève. Les notes viennent de
+2393	Quand vous publiez un bulletin, le parent peut le télécharger en PDF et l’administrateur de l’école le voit aussi.
+2394	Choisissez un trimestre et votre classe.
+2395	Enfant
+2396	Chargement --
+2397	Aucun enfant n’est encore lié à votre compte. Veuillez contacter le secrétariat de l’école.
+2398	Prospectus et événements
+2399	Prospectus, événements et messages
+2400	Cette section arrive bientôt. Vous pourrez y consulter le prospectus de l’école, les événements à venir et écrire aux enseignants de votre enfant.
+2426	Fourni par
+2427	Capturer
+2428	Bulletin
+2429	NYANSATEK HRMS
+2431	Mensuel
+2432	Annuel
+2433	Impossible de charger la bibliothèque de l’application. Vérifiez votre connexion Internet et rechargez la page.
+2434	Temps plein
+2435	Temps partiel
+2436	Contrat
+2437	Occasionnel
+2438	Stagiaire
+2439	Bénévole
+2440	En congé
+2441	Suspendu
+2442	Démissionnaire
+2443	Licencié
+2444	Retraité
+2445	CDI
+2446	CDD
+2447	Période d’essai
+2448	Stage
+2449	Expiré
+2450	Hebdomadaire
+2451	Journalier
+2452	Horaire
+2453	Certificat
+2454	Pièce d’identité
+2455	CV
+2456	Évaluation
+2457	Disciplinaire
+2458	Accès complet aux données RH, à l’équipe et aux paramètres.
+2459	Gère les employés, les contrats et les documents.
+2460	Peut voir la paie et les données personnelles, sans les modifier.
+2461	Voit sa propre fiche, et son équipe s’il encadre des personnes.
+2462	Éducation
+2463	Santé
+2464	Commerce
+2465	Finance
+2466	Technologie
+2467	Industrie
+2468	Hôtellerie-restauration
+2469	BTP
+2470	Associatif
+2471	Administration publique
+2472	Célibataire
+2473	Marié(e)
+2474	Divorcé(e)
+2475	Veuf/Veuve
+2476	Informations personnelles
+2477	Document
+2478	Service
+2479	Membre de l’équipe
+2480	Invitation
+2481	Organisation
+2482	Ajouté
+2483	Modifié
+2484	Supprimé
+2485	Gestion du personnel
+2486	Une erreur s’est produite.
+2487	Vous n’avez pas l’autorisation de faire cela.
+2488	Ce numéro d’employé est déjà utilisé.
+2489	Cet employé a déjà un contrat actif. Terminez-le d’abord, ou enregistrez celui-ci comme brouillon.
+2490	Cet e-mail a déjà une invitation en attente.
+2491	Un service porte déjà ce nom.
+2492	Un poste porte déjà cet intitulé.
+2493	La date de départ doit être égale ou postérieure à la date d’embauche.
+2494	La date de fin doit être égale ou postérieure à la date de début.
+2495	Une formation porte déjà ce titre.
+2496	Un cycle d’évaluation porte déjà ce nom.
+2497	La période doit se terminer le jour où elle commence ou après.
+2498	La progression doit être comprise entre 0 et 100.
+2499	Cette personne a déjà postulé à cette offre.
+2500	Cette offre a des candidats, elle ne peut donc pas être supprimée. Clôturez-la plutôt.
+2501	Un gain peut être un montant fixe ou un pourcentage du salaire de base.
+2502	Cet élément de paie est déjà attribué à cette personne.
+2503	Un élément de paie porte déjà ce nom.
+2504	La limite haute doit être supérieure à la limite basse.
+2505	La période doit se terminer le jour où elle commence ou après, et ne pas dépasser trois mois.
+2506	Cet employé a des bulletins de paie, il ne peut donc pas être supprimé. Marquez-le plutôt comme parti.
+2507	Ce type de congé a déjà des demandes. Marquez-le plutôt comme indisponible au lieu de le supprimer.
+2508	Impossible de joindre le serveur. Vérifiez votre connexion Internet et réessayez.
+2509	Chaque dossier d’employé, en ordre.
+2510	Les données personnelles et les salaires restent réservés aux RH et à la paie. Les responsables ne voient que leur équipe.
+2511	Contrats et documents au même endroit, avec alertes avant expiration.
+2512	Invitez vos collègues avec les bons accès, et voyez qui a modifié quoi.
+2514	Utilisez le code de l’organisation, le matricule et le mot de passe qui vous ont été remis.
+2515	Bon retour. Saisissez vos informations pour ouvrir votre espace.
+2516	Code de l’organisation
+2517	Mot de passe oublié ? Demandez aux RH de le réinitialiser.
+2518	Mot de passe oublié ?
+2519	Invité ? Créez votre compte
+2520	Nouvelle organisation ?
+2521	Voir les formules et acheter
+2522	Votre nom
+2523	E-mail professionnel
+2524	Au moins 8 caractères.
+2525	Créez votre compte
+2526	Pour les personnes invitées dans une organisation. Utilisez l’adresse e-mail à laquelle l’invitation a été envoyée.
+2527	Créer le compte
+2528	Déjà inscrit ?
+2529	Saisissez votre e-mail et nous vous enverrons un lien pour choisir un nouveau mot de passe.
+2530	Répéter le nouveau mot de passe
+2531	Choisissez un nouveau mot de passe
+2532	Saisissez un nouveau mot de passe pour votre compte.
+2533	Enregistrer le mot de passe
+2534	Choisissez votre propre mot de passe
+2535	Vous vous êtes connecté avec un mot de passe temporaire. Choisissez-en un nouveau que vous seul connaissez.
+2536	Enregistrer le mot de passe et continuer
+2537	Consultez votre boîte de réception
+2538	Nous avons envoyé un lien de confirmation à
+2539	Ouvrez-le, puis revenez ici pour vous connecter.
+2540	Renvoyer l’e-mail
+2541	Impossible de charger votre espace
+2542	Si vous venez de configurer la base de données, vérifiez que le schéma
+2543	figure dans Project Settings > API > Exposed schemas.
+2544	Réessayer
+2545	Gratuit et libre d’utilisation
+2546	Formule {0} · {1} par {2}
+2547	Expirée le {0}
+2548	dans {0} jours
+2549	Expire {0}
+2550	Payé jusqu’au {0}
+2551	Renouveler maintenant · {0}
+2552	Formule {0} · {1} par {2} · {3}
+2554	Paiement reçu. Merci !
+2555	La formule {0} de cet espace a expiré le {1}.
+2556	Cet espace est suspendu.
+2557	Cet espace a été résilié.
+2558	ou par e-mail
+2559	Appelez NYANSATEK ou écrivez sur WhatsApp au
+2560	Demandez au propriétaire de cet espace de le renouveler.

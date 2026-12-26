@@ -1,0 +1,3939 @@
+1	Show
+2	Hide
+3	Hide password
+4	Show password
+5	NYANSATEK Gold
+6	use strict
+7	Gold Dealership Manager
+8	NYANSATEK
+9	Weigh in Refined or Box gold, price it exactly the way the Gold App does — karat chart and all — pay the seller on the spot, and track the day’s cash float.
+10	Jan
+11	Feb
+12	Mar
+13	Apr
+14	May
+15	Jun
+16	Jul
+17	Aug
+18	Sep
+19	Oct
+20	Nov
+21	Dec
+22	Sun
+23	Mon
+24	Tue
+25	Wed
+26	Thu
+27	Fri
+28	Sat
+29	GH₵
+30	Ghana cedi
+31	Nigerian naira
+32	CFA
+33	West African CFA franc
+34	FCFA
+35	Central African CFA franc
+36	Liberian dollar
+37	US dollar
+38	Ghana
+39	GHS
+40	Nigeria
+41	NGN
+42	Togo
+43	XOF
+44	Côte d’Ivoire
+45	Cameroon
+46	XAF
+47	Liberia
+48	USD
+49	GH
+50	GN-
+51	id{0}{1}
+52	Could not save to the server — check your connection and try again
+53	Could not save that change — check your connection
+54	Could not delete that — check your connection
+55	Could not save that setting
+56	Nothing here yet
+57	toast {0}
+58	Close
+59	Escape
+60	Please confirm
+61	Cancel
+62	Yes
+63	choose —
+64	Start typing a name
+65	Save
+66	Choose "{0}" from the list
+67	Fill in: {0}
+68	Powered by {0} — {1}
+69	Tel: {0}
+70	Qty
+71	Item
+72	Unit
+73	Price
+74	Thank you
+75	Receipt
+76	Print receipt
+77	Today
+78	Last 7 days
+79	Last 30 days
+80	All
+81	Edit
+82	Delete
+83	Use the add button to create the first one.
+84	Search
+85	Add
+86	Added {0}{1}
+87	Saved
+88	Delete this {0}{1}? This cannot be undone.
+89	Deleted
+90	Nothing to show yet
+91	Good morning
+92	Good afternoon
+93	Good evening
+94	Activity appears here as you work (this session only).
+95	Recent activity
+96	Country and currency
+97	Rates, purchases and reports are shown in this currency, and the world gold price is converted into it. Changing it doesn’t convert amounts you have already entered.
+98	Country
+99	Currency
+100	Save country and currency
+101	Could not save: {0}
+102	Saved. Reloading to show {0}
+103	Business
+104	Plan
+105	Subscription
+106	Active
+107	Unknown
+108	Renews / expires
+109	Dealership details
+110	Name shown on receipts and screens
+111	Contact phone
+112	Location
+113	Save changes
+114	Your account
+115	Your data
+116	Everything here is stored securely online under your business account, backed up automatically. You can still download a plain copy any time.
+117	Download a backup (.json)
+118	Install on this device
+119	Add an icon for {0} so it opens like a regular app, without going through the browser address bar.
+120	Add to desktop / home screen
+121	Backup downloaded
+122	Add {0} to your desktop
+123	Your browser isn’t offering the one-click install here, but a shortcut is still a couple of clicks away
+124	Click the
+125	Choose
+126	Save and share → Create shortcut
+127	(Chrome) or
+128	Apps → Install this site as an app
+129	(Edge).
+130	Tick
+131	Open as window
+132	then click
+133	Create
+134	Got it
+135	Name
+136	(you)
+137	Role
+138	Owner
+139	Staff
+140	Username
+141	Phone
+142	Status
+143	Inactive
+144	Deactivate
+145	Activate
+146	Just you so far
+147	Add staff
+148	Full name
+149	Username (for sign-in)
+150	Letters/numbers only, no spaces
+151	Temporary password
+152	At least 8 characters — share this with them directly
+153	Could not add staff
+154	Staff account created
+155	Could not update that account
+156	Updated
+157	Overview
+158	Buy Gold
+159	Cash & Balances
+160	Gold Stock
+161	Sellers
+162	Ledger
+163	Settings
+164	How to use
+165	Open
+166	about 4 minutes
+167	about a minute
+168	Video guide: how to use NYANSATEK Gold
+169	Watch: how to use NYANSATEK Gold
+170	A narrated walkthrough of the steps below, {0}. Turn your sound on.
+171	Buying gold from a seller
+172	Choose the kind of gold at the top
+173	Refined
+174	Box (raw/crude)
+175	Refined — New Karat Chart
+176	Pick the
+177	Seller
+178	or leave it on
+179	Walk-in seller
+180	Type the
+181	Weight (grams)
+182	For refined gold also type the
+183	Density (water test)
+184	Check the working shown underneath: pounds, karat from the chart, the rate used, and the
+185	Amount to pay seller
+186	Tap
+187	View karat chart
+188	if you want to see the chart itself.
+189	Record purchase & pay seller
+190	The receipt opens, ready to print.
+191	Need a receipt again? Find the purchase under
+192	Recent purchases
+193	and tap
+194	Reprint
+195	Call
+196	Ask the owner, or call
+197	Something not working?
+198	{0} NYANSATEK support on
+199	Signing in
+200	Sign in with the
+201	and password the owner created for you, not the business name.
+202	Everything you need to weigh in gold and pay a seller. Tap a heading to open it.
+203	Today at a glance: gold bought, money paid to sellers, cash float remaining and the last 7 days.
+204	Weigh in Refined or Box gold, see the price worked out, pay the seller and print the receipt.
+205	Record cash received to buy with, and see each day’s opening and closing balance.
+206	Gold in stock, dispatching gold onward, the world gold market, and your buying and resale rates.
+207	Your regular sellers, how often they sell to you and what you have paid them.
+208	Create staff logins and switch them off when someone leaves.
+209	The full record of purchases and dispatches, the profit report and your expenses.
+210	Dealership name, phone and location for receipts, a backup of your data, and installing the app.
+211	Setting up
+212	What each screen does
+213	Rates
+214	Buying gold
+215	Cash float
+216	Stock & dispatch
+217	Ledger & profit
+218	Daily routine
+219	Setting up your dealership (do these in order)
+220	Enter your dealership name, phone and location so they print on every receipt.
+221	Set today’s buying rates
+222	Rate per Pound
+223	Rate per Blade
+224	and your resale rate.
+225	Record the cash you have been given to buy with.
+226	Add your regular sellers. Anyone else can be bought from as a walk-in seller.
+227	Create a login for each member of staff who weighs in gold.
+228	Buy your first gold and print the receipt.
+229	Setting your buying and resale rates
+230	and find
+231	Buying & resale rates
+232	used for refined gold and the
+233	used for box gold.
+234	which is what you expect to sell at.
+235	Save rates
+236	Your rate history
+237	keeps the old ones.
+238	The
+239	World Gold Market
+240	card on the same screen shows the world price and the dollar rate as a guide. It does not change your rates for you.
+241	Tracking the cash float
+242	Whenever cash is sent to you to buy with, tap
+243	Record cash received
+244	and enter the amount, who it came from and a note.
+245	Money paid to sellers is taken off the float automatically each time you record a purchase.
+246	Daily opening & closing balance
+247	shows each day’s opening balance, cash received, cash paid out and closing balance.
+248	Gold in stock and sending gold onward
+249	to see what you hold, split into Refined and Box.
+250	When you sell or send gold onward, fill in
+251	Dispatch / sell gold onward
+252	which stock it comes from, the weight and who it was sold to.
+253	Record dispatch
+254	The gold leaves your stock and the sale appears in the ledger.
+255	Keeping your sellers
+256	Add seller
+257	Enter the name and, if you have it, a phone number.
+258	Choose the seller on the Buy Gold screen each time they sell to you.
+259	The Sellers list then shows how many times each one has sold to you, how much gold they supplied and what you paid them.
+260	Giving staff their own logins
+261	Enter their full name, a username with no spaces, and a temporary password of at least 8 characters.
+262	Give them the username and password yourself. Staff sign in with the username and only see
+263	and this guide.
+264	When someone leaves, tap
+265	beside their name. Their past purchases stay in your records.
+266	The ledger, profit and expenses
+267	Purchases (full record)
+268	lists every purchase with its weight, karat or blade-equivalent, weigher and amount paid.
+269	Dispatches / Resale
+270	lists the gold you have sent onward and what it brought in.
+271	Profit report
+272	sets what you sold against what it cost you. Tap
+273	Add expense
+274	there to record costs such as security, assay fees, rent or transport.
+275	A simple daily routine
+276	Morning: check the rates and update them if the market has moved.
+277	Record any cash received before you start buying.
+278	Through the day: record every purchase as it happens and hand over the receipt.
+279	Evening: compare the closing balance with the cash in hand, and look over the Overview.
+280	How to use {0}
+281	Everything you need to set up your dealership and run it day to day. Tap a heading to open it; the buttons take you straight to the right screen.
+282	Main
+283	Sign out
+284	Online
+285	No connection
+286	Something went wrong
+287	The cross-business admin console isn’t part of this app yet — sign in with a dealership account instead.
+288	Account suspended
+289	Your subscription needs to be renewed to continue. Contact {0} at {1}.
+290	User
+291	Offline — showing your last saved data from this device
+292	assets/gold-reel{0}
+293	{0} by
+294	Your records are backed up automatically, under your own account
+295	Staff get their own logins with their own access
+296	Works from a phone, tablet, or the shop computer
+297	Sign in
+298	Use your business name (owner) or your staff username.
+299	Business name, username or email
+300	Password
+301	Could not sign in
+302	Could not load your account — check your connection and try again.
+303	below chart — very low purity, please double-check
+304	{0} lb-eq
+305	font-weight:800;font-size:16px
+306	(New Karat Chart)
+307	Gold purchase receipt — Refined{0}
+308	Receipt No.
+309	Date
+310	Weighed by
+311	Weight
+312	Density
+313	Karat (new chart)
+314	Karat (chart)
+315	Weight — Pounds
+316	{0} lb
+317	Amount paid
+318	Thank you for your business
+319	Gold purchase receipt — Box (raw)
+320	Blade-equivalent
+321	Density (from the water test) on the left, the karat it corresponds to on the right.
+322	Karat
+323	Every karat on the original chart multiplied by 0.99 (truncated to 2 decimals). The
+324	New karat
+325	on the right is the value used to work out the price.
+326	Original karat
+327	New karat (× 0.99)
+328	Gold Karat Charts — Royal Ama Yaba Ent.
+329	Karat Chart
+330	New Karat Chart
+331	Enter a weight above zero to see the price
+332	Weight in pounds
+333	Karat index (grams ÷ density)
+334	Karat (from original chart)
+335	0.99 → New karat (used for price)
+336	Karat (from chart)
+337	Below 23k — rate factor
+338	23k or above
+339	full market rate applies
+340	Adjusted pound rate
+341	Blade-equivalent (grams ÷ 0.8)
+342	Priced at blade rate
+343	no karat test for raw/box gold
+344	Refined (new chart)
+345	Box
+346	{0}g box
+347	No purchases recorded yet today.
+348	Total gold held
+349	Cash float remaining today
+350	Ref
+351	Type
+352	Paid
+353	No purchases yet
+354	Weigh in gold from a seller
+355	Today’s purchases
+356	Gold in stock right now
+357	Enter both weight and density
+358	Enter a weight greater than zero
+359	GP-{0}
+360	Bought {0} gold ({1}g) from {2} — paid {3}
+361	Opening balance
+362	Cash received today
+363	Paid out today
+364	Closing balance (running)
+365	Opening
+366	Received
+367	Paid out
+368	Closing
+369	No cash activity yet
+370	Amount
+371	Note
+372	No cash float recorded yet
+373	Cash float received
+374	Cash sent down to buy gold with — usually on Tuesdays.
+375	Weekly float
+376	Cash float received: {0}
+377	Recorded
+378	Available in that pile
+379	Expected revenue
+380	To
+381	From
+382	Revenue
+383	No dispatches recorded yet
+384	No rate changes logged yet
+385	World gold price
+386	{0} / oz
+387	World gold price (pound-unit)
+388	{0} / lb
+389	World gold price (common 16oz lb)
+390	USD ⇄ {0}
+391	World price / gram
+392	World equivalent / pound-unit
+393	Your buying rate vs. world equivalent
+394	Live gold + forex feed, refreshed when you open this page. Small moves between refreshes are a cosmetic animation, not new quotes.
+395	Live feed unavailable right now (check the connection or the price-feed setup) — showing a simulation around your anchor values below. Correct them to match today’s actual print in the meantime.
+396	Two different "pounds" shown on purpose
+397	common 16oz lb
+398	is the everyday avoirdupois pound (453.6g) some clients may compare against international quotes with.
+399	e.g. Precious Metals Refinery
+400	Gold in stock
+401	Total
+402	Refined purchases already come in pounds; Box purchases convert at 10 blade-equivalents = 1 pound-equivalent, so both sit on one scale — dispatches are tagged by pile, so the split above is exact, not estimated.
+403	From stock
+404	Weight to dispatch (pound-equivalent)
+405	Sold to
+406	Anchor: world price (USD/oz)
+407	Anchor: USD → {0} rate
+408	Reset live feed to these anchors
+409	Recent dispatches
+410	Only {0} of {1} gold in stock
+411	Buyer
+412	GD-{0}
+413	Dispatch recorded
+414	Updated gold buying/resale rates
+415	Rates saved
+416	Live feed reset to your anchors
+417	Times sold to us
+418	Total supplied
+419	Total paid
+420	Seller name
+421	Phone (optional)
+422	Gold Trading Ledger
+423	Karat / Blade-eq
+424	new chart
+425	Pound-equivalent
+426	Weigher
+427	Rate
+428	No dispatches yet
+429	Avg. cost — Refined (per lb-eq)
+430	Avg. cost — Box (per lb-eq)
+431	Revenue from dispatches
+432	Cost of gold sold (COGS)
+433	Gross profit
+434	Operating expenses
+435	Net profit
+436	Current stock
+437	Inventory value (at cost)
+438	Inventory value (at resale rate)
+439	Unrealized gain if sold today
+440	Category
+441	No expenses logged
+442	Gold still in stock (not yet sold — carried as inventory, not an expense)
+443	Security
+444	Assay fees
+445	Rent
+446	Transport
+447	Other
+448	Expense {0} — {1}
+449	Expense recorded
+450	Bought this week
+451	{0} purchases
+452	Paid to sellers this week
+453	{0} transactions
+454	Cash float remaining
+455	as of today
+456	Gold bought — last 7 days (pound-equivalent)
+457	sb_publishable_Qdy6DDmex9k62up4G-PoOw_HJox3e6p
+458	netlify/functions/{0}
+459	POST
+460	Bearer {0}
+461	Email or password is incorrect.
+462	Could not reach the server. Check your internet connection and try again.
+463	Sign In
+464	Loading
+465	Could not load your dashboard.
+466	Passport Photos
+467	Official-size ID photos
+468	Full-Body Photos
+469	Clean full-length shots
+470	Video Editor
+471	Trim, cut and export
+472	Graphic Design
+473	Flyers, posts and more
+474	Beat Making
+475	Build tracks in the browser
+476	PeopleDesk HR
+477	Shared team records
+478	NYANSATEK Resources animated banner
+479	Your team toolkit — photo, video, design, music and HR tools in one place. Opens in a new tab.
+480	Open NYANSATEK Resources
+481	What's inside
+482	UTC
+483	From 1 January 2027, team commissions are paid in any month you make at least {0} of new sales yourself. Your own 10% is always paid.
+484	Done for this month. Your held team commissions are unlocked and ready to pay.
+485	{0} of held
+486	Sell {0} more this month to unlock {1} team commissions. Your own 10% is always paid.
+487	{0} has expired.
+488	This month's new sales
+489	{0} of {1}
+490	held until {0}
+491	NG
+492	LR
+493	New
+494	Could not load this member.
+495	You
+496	Level {0} of your team
+497	{0} levels below you
+498	Contact
+499	{0} sale(s) — {1}
+500	No recruits yet.
+501	This is level 5, the deepest level you earn on, so their recruits can't be opened from your account.
+502	Joined
+503	Their sales
+504	Sales value
+505	Recruited
+506	of 10
+507	Who they recruited
+508	Code
+509	Their recruits
+510	Could not reach the server. Check your connection and try again.
+511	People you recruited
+512	Level {0}'s recruits
+513	({0} active)
+514	No one yet — share your recruiting link above.
+515	Previous slide
+516	Next slide
+517	Recruiting link
+518	Copy
+519	Customers enter your code
+520	at checkout to credit the sale to you. New marketers who join through your link join your team.
+521	Training
+522	The new commission structure
+523	What you sell, the 10% on your own sales, how recruiting 10 builds a team five levels deep, and the three rules to remember. 2 minutes, with narration, so turn your sound on.
+524	Training · Monday 21 December
+525	Your first six months: the M1–M6 plan
+526	Recruit your 10, sell GH₵1,000 in your M1, and help your team do the same, five levels deep.
+527	Open PDF
+528	Download PDF
+529	Prev
+530	Next ›
+531	Slides not showing? Use
+532	the PDF version
+533	Marketing materials
+534	Flyers and a price list with your details on them
+535	Your name, phone and code {0} are printed on each one, so customers who buy enter your code at checkout. Share them on WhatsApp or print them.
+536	Social media reels
+537	Reels for TikTok, Instagram, Facebook and WhatsApp Status
+538	Each reel ends with “Link in bio”. Put your own link in your bio, so everyone who buys through it is credited to you automatically.
+539	Your link for your bio
+540	Put that link in your TikTok, Instagram and Facebook bio. On WhatsApp Status, paste it in the caption.
+541	Post one reel every day or two. In TikTok or Instagram, add a trending sound and keep the voice on.
+542	Each caption below already ends with your link. Tap
+543	Copy caption
+544	and paste it when you post.
+545	Total earned
+546	Ready to pay
+547	Held team commission
+548	From your sales
+549	From your team
+550	Team size
+551	Your team by level
+552	Level
+553	Who
+554	Your share of their sales
+555	Marketers
+556	You've earned
+557	You earn {0}% on your own sales, and the share above on sales made by your team, on first sales and every renewal.
+558	Your commission history
+559	Reactivate
+560	Agents
+561	Sponsor
+562	Region
+563	Held (sales rule)
+564	Total paid out
+565	Expired to NYANSATEK
+566	Payouts due
+567	Everything ready to pay now, by country, in the currency each marketer is paid in. Pay once a month, then tap
+568	Mark paid
+569	for each marketer you paid.
+570	All commissions
+571	No commission records yet.
+572	Agent
+573	Level {0} team
+574	Own sale
+575	Mark unpaid
+576	Product
+577	Sale amount
+578	Commission
+579	Could not load payouts.
+580	Nothing to pay right now.
+581	State
+582	includes sales in another currency, converted
+583	{0} marketer(s) · {1}
+584	Download CSV
+585	Marketer
+586	Commissions
+587	To pay
+588	Could not update.
+589	Email
+590	Includes converted amounts
+591	NYANSATEK payouts {0} {1}.csv
+592	status-msg {0} show
+593	Sending
+594	Too many reset emails were asked for just now. Please wait a few minutes and try again.
+595	If that email has a NYANSATEK account, a reset link is on its way. Check your inbox and spam folder. The link works once and expires in an hour.
+596	Send reset link
+597	The two passwords do not match.
+598	Saving
+599	Please choose a password different from your old one.
+600	This reset link has expired or was already used. Go back and ask for a new one.
+601	Save and sign in
+602	That reset link has expired or was already used. Enter your email to get a new one.
+603	All systems
+604	Price list
+605	NYANSATEK School
+606	Run your school from one app
+607	Attendance at the gate, with SMS to parents
+608	Fees, receipts and defaulter reminders
+609	Scores, results and report cards
+610	Teacher, parent and admin logins
+611	Works on phone, tablet or PC
+612	NYANSATEK POS
+613	Sell faster, never lose track of stock
+614	Fast checkout with printed or SMS receipts
+615	Stock across stores and warehouse
+616	Credit customers and suppliers
+617	Cashier logins and daily reports
+618	Works without internet
+619	NYANSATEK Restaurant
+620	Orders, kitchen and menu in one place
+621	Eat in, takeaway and delivery orders
+622	Kitchen screen for your cooks
+623	Menu with sold-out switches
+624	Online orders through NYANSATEK Food
+625	Sales and profit reports
+626	Buy gold the way the market works
+627	Refined and Box pricing, calculated for you
+628	Karat density chart built in
+629	World gold price in USD and cedis
+630	Daily cash float and balance
+631	Stock on hand by type
+632	NYANSATEK HRMS
+633	Your staff, leave and payroll, sorted
+634	Employee files and contracts
+635	Leave requests and approvals
+636	Clock-in and gate scanning
+637	Payroll with payslips
+638	A login for every employee
+639	NYANSATEK Accounts
+640	Proper books, without the headache
+641	Journal entries that always balance
+642	Chart of accounts and general ledger
+643	Live trial balance
+644	Profit and loss and balance sheet
+645	NYANSATEK Hotel & Lodge
+646	The front desk on one screen
+647	Room board: who is in, who is due
+648	Bookings and deposits, no double booking
+649	Meals and laundry added to the bill
+650	Printed invoice at check-out
+651	Cash, MoMo and card totals each day
+652	NYANSATEK Pharmacy
+653	Never sell an expired medicine
+654	Fast dispensing with receipts
+655	Stock by batch and expiry date
+656	Oldest batch sold first
+657	Alerts before medicines expire
+658	Reorder list before you run out
+659	NYANSATEK Clinic
+660	From check-in to payment
+661	Patient queue and appointments
+662	Records with vitals and allergies
+663	Printed prescriptions
+664	Fees, payments and balances
+665	Notes private to clinical staff
+666	NYANSATEK Diagnostics
+667	From request to approved report
+668	Barcode labels for every sample
+669	Results flagged against normal ranges
+670	Approval before release
+671	Printed reports on your letterhead
+672	Referring doctors and commission
+673	NYANSATEK Gym
+674	Members in, payments on time
+675	Check members in by number
+676	Expired members refused at the door
+677	Plans, renewals and receipts
+678	Walk-in day passes
+679	Who is expiring this week
+680	NYANSATEK Church & Association
+681	Every member, every cedi, in order
+682	Members and groups
+683	Tithes, offerings and dues with receipts
+684	Pledges and progress
+685	Attendance at every service
+686	Yearly giving statements
+687	NYANSATEK Transport
+688	Sell seats, never twice
+689	Seat booking on a seat map
+690	Printed tickets and refunds
+691	Trips and passenger manifests
+692	Takings by clerk, cash and MoMo
+693	Your NYANSATEK marketer
+694	Buy at nyansatek.systems and enter code {0} at checkout
+695	NYANSATEK SYSTEM
+696	GH₵{0}
+697	or GH₵{0} a year · no setup fee · live the same day
+698	Business systems
+699	Built for Ghana. Live the same day you pay.
+700	GH₵{0} a month
+701	or GH₵{0} a year
+702	Every staff login included · phone, tablet or PC · pay by MoMo or card
+703	price list
+704	Share
+705	POS for shops
+706	Still writing your sales in a book? 📒 NYANSATEK POS: sell in seconds with cash, MoMo or card, see what's running out before it does, and get your own online shop free. Every cashier has their own login, so every cedi is accounted for. GH₵99 a month. Works without internet. 👉 {LINK} #Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #ShopOwner #RetailGhana #POS
+707	Restaurant
+708	Orders getting lost between the counter and the kitchen? 🍛 NYANSATEK Restaurant sends every order straight to the kitchen screen: eat in, takeaway or delivery. Sold out? Switch it off in one tap. Plus your own online menu. GH₵99 a month. 👉 {LINK} #Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #RestaurantGhana #ChopBar #FoodBusiness
+709	School
+710	Do you know which students are absent today? 🏫 NYANSATEK School: attendance class by class, parents can follow their child's attendance, and term grades and reports ready to print. Teachers see their classes; the head teacher sees the whole school. GH₵199 a month. 👉 {LINK} #Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #SchoolsInGhana #Education #PrivateSchool
+711	Gold
+712	Buying gold on paper and memory? ⚖️ NYANSATEK Gold works out refined and box prices for you, balances your cash float against what you've paid out, and keeps every seller's history with receipts. With the world gold price in dollars and cedis on your screen. GH₵199 a month. 👉 {LINK} #Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #GoldGhana #GoldDealer #Obuasi
+713	HRMS
+714	Who is at work today? Do you really know? 👥 NYANSATEK HRMS: staff clock in and out, leave approved from your phone, and payroll with payslips, advances and loans. Plus ID cards and alerts before contracts expire. GH₵199 a month. 👉 {LINK} #Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #HRGhana #Payroll #StaffManagement
+715	Accounts
+716	Does your business keep proper books? 📊 NYANSATEK Accounts: every entry balances, a trial balance that always agrees, and profit and loss in one tap. Ready for your accountant, your bank and the tax office. GH₵199 a month. 👉 {LINK} #Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #Accounting #Bookkeeping #SMEGhana
+717	Hotel & Lodge
+718	Is a room ever booked twice at your lodge? 🛏️ NYANSATEK Hotel & Lodge: every room at a glance, deposits taken, no double bookings, and a clean invoice at check-out. Cash, MoMo and card counted every day. GH₵199 a month. 👉 {LINK} #Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #HotelGhana #Guesthouse #Hospitality
+719	Pharmacy
+720	Expired medicine still on your shelf? 💊 NYANSATEK Pharmacy: fast dispensing, the oldest batch sells first, and you're warned before anything expires. Prescription medicines need an Rx number. GH₵199 a month. 👉 {LINK} #Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #PharmacyGhana #Chemist #HealthGhana
+721	Clinic
+722	Patients waiting with no idea who's next? 🩺 NYANSATEK Clinic: a queue everyone can follow, vitals, diagnosis and prescription in one place, appointment reminders by text, and balances tracked. GH₵199 a month. 👉 {LINK} #Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #ClinicGhana #HealthcareGhana
+723	Diagnostics
+724	Lab results still handwritten? 🧪 NYANSATEK Diagnostics: request, bill and label every sample, High and Low flagged instantly, and every report approved before it leaves. Patients and doctors get a text when results are ready. GH₵199 a month. 👉 {LINK} #Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #LabGhana #DiagnosticCentre #MedicalLab
+725	Gym
+726	Expired members still walking into your gym? 🏋️ NYANSATEK Gym: scan the membership card at the door, green for welcome, red for expired. Cards with photo and QR code, renewals, day passes and reminders by text. GH₵99 a month. 👉 {LINK} #Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #GymGhana #Fitness #GymOwner
+727	Church & Association
+728	Can every member see what they've given this year? ⛪ NYANSATEK Church & Association: every cedi with a receipt, pledges followed to the end, and attendance for every service. For churches, mosques and associations. GH₵99 a month. 👉 {LINK} #Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #ChurchGhana #Association #Welfare
+729	Two passengers, one seat? 🚌 NYANSATEK Transport: pick a seat on the map, a seat can only be sold once, the manifest printed for the driver, and takings by clerk every day. GH₵99 a month. 👉 {LINK} #Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #TransportGhana #Station #Travel
+730	All 13 systems
+731	Running your business on paper? 📄➡️📱 Thirteen NYANSATEK systems for Ghanaian businesses: shops, restaurants, schools, hotels, pharmacies, clinics, labs, gyms, churches, transport, gold, staff and accounts. They work without internet, with MoMo payments and texts to your customers. Find yours 👉 {LINK} #Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #Business #Entrepreneur
+732	Earn as a marketer
+733	Want to earn selling software? 💰 As a NYANSATEK marketer you earn 10% on every sale you make, plus a share of your team's sales five levels deep. Thirteen products every business needs. Free to join. We train you. Join 👉 {LINK} and tap Earn as a marketer. #Ghana #GhanaBusiness #SmallBusinessGhana #MadeInGhana #NYANSATEK #Jobs #EarnMoney #SalesJobsGhana
+734	Copied
+735	Copy this
+736	assets/social/nyansatek-{0}
+737	Preparing
+738	video/mp4
+739	Slide {0} of {1}
+740	Team Portal — NYANSATEK Systems
+741	Team Portal
+742	Sign in with the email and password from your application.
+743	Forgot password?
+744	Reset your password
+745	Enter the email you sign in with, and we'll email you a link to set a new password.
+746	Back to sign in
+747	Set a new password
+748	Choose a new password of at least 8 characters.
+749	New password
+750	Confirm new password
+751	Log Out
+752	Dashboard
+753	NYANSATEK RESOURCES
+754	Passport
+755	passport/
+756	Take, cut out, frame and print passport photos and batch sheets.
+757	Fullbody
+758	fullbody/
+759	Take whole-scene photos, swap the background environment, and print them.
+760	veditor/
+761	Trim and join clips, add text and music, export, and keep every finished video and project in a library.
+762	Graphic Studio
+763	studio/
+764	Design mugs, T-shirts, flyers and certificates. Open PDFs and scans to edit their text.
+765	Beat
+766	beat/
+767	Make beats and export WAV, stems or MIDI for recording. Create any frequency for meditation, healing and focus, and learn how sound works.
+768	POS
+769	Point of sale for shops: sell and print receipts, manage stock across stores, suppliers, and sales and profit reports.
+770	Point of sale for restaurants and chop bars: take orders, tables, kitchen screen, menu, and sales and profit reports.
+771	School management: register students, attendance, fees, results, gate pickups and messages to parents.
+772	Staff records, attendance and gate scanning, leave, payroll and payslips, advances and loans, appraisals, recruitment and team calls.
+773	gold/
+774	Gold dealership: karat charts and daily rates, dispatches, cash received and expenses.
+775	Double-entry books: journal entries, general ledger, trial balance and financial statements.
+776	Room board, bookings, check-in and check-out, guest bills, invoices and cash, MoMo and card payments.
+777	Dispensing, stock by batch and expiry, first-expiry-first-out, expiry alerts and write-offs.
+778	Patient queue, appointments, records with vitals, printed prescriptions, fees and balances.
+779	Labs and diagnostic centres: requests and billing, barcode sample labels, results with normal ranges, approval, reports and referral commission.
+780	Member check-in, plans, renewals, walk-in day passes and payments.
+781	Members and groups, tithes, offerings and dues with receipts, pledges, services and attendance.
+782	Seat booking on a seat map, tickets, trips, passenger manifests and takings by clerk.
+783	Store
+784	Live
+785	The online store: shop from local shops, pay by MoMo and a rider delivers. Use it to show customers how to order. Orders placed here are real.
+786	Food
+787	Order food from restaurants near you, by app, phone call or voice note. Use it to show customers how to order. Orders placed here are real.
+788	Team Console
+789	Team
+790	Run Store and Food orders: confirm MoMo payments, phone and voice-note orders, couriers, payouts, menus, restaurants and campaigns. Needs a team login.
+791	Rider
+792	Riders
+793	The app for delivery riders: sign up, pick up jobs and confirm deliveries. Share it with riders who want to deliver for NYANSATEK.
+794	frame-{0}
+795	Opening {0}
+796	camera; microphone; clipboard-read; clipboard-write; fullscreen; display-capture; autoplay; web-share
+797	Nyansatek
+798	Demo International School
+799	Admin
+800	admin@school.demo
+801	Teacher
+802	teacher@school.demo
+803	Parent
+804	parent@school.demo
+805	Gate
+806	gate@school.demo
+807	DEMO
+808	admin@pos.demo
+809	Cashier
+810	cashier@pos.demo
+811	DEMO RESTAURANT
+812	admin@restaurant.demo
+813	cashier@restaurant.demo
+814	Kitchen
+815	kitchen@restaurant.demo
+816	Demo Gold Dealership
+817	admin@gold.demo
+818	staff@gold.demo
+819	DEMO (use the Email tab)
+820	admin@hrms.demo
+821	HR officer
+822	hr@hrms.demo
+823	Payroll
+824	payroll@hrms.demo
+825	Employee
+826	employee@hrms.demo
+827	gate@hrms.demo
+828	Nhyira Trading Ltd
+829	admin@accounts.demo
+830	Accountant
+831	accountant@accounts.demo
+832	Sunrise Lodge
+833	Manager
+834	admin@hotel.demo
+835	Front desk
+836	frontdesk@hotel.demo
+837	Healthway Pharmacy
+838	Superintendent
+839	admin@pharmacy.demo
+840	Dispenser
+841	dispenser@pharmacy.demo
+842	Grace Family Clinic
+843	Administrator
+844	admin@clinic.demo
+845	Doctor
+846	doctor@clinic.demo
+847	frontdesk@clinic.demo
+848	Clearview Diagnostic Centre
+849	admin@diagnostics.demo
+850	frontdesk@diagnostics.demo
+851	Scientist
+852	scientist@diagnostics.demo
+853	Approver
+854	approver@diagnostics.demo
+855	PowerHouse Fitness
+856	admin@gym.demo
+857	frontdesk@gym.demo
+858	Emmanuel Chapel
+859	admin@church.demo
+860	Financial sec.
+861	finance@church.demo
+862	Secretary
+863	secretary@church.demo
+864	SwiftLine Transport
+865	Station manager
+866	admin@transport.demo
+867	Ticket clerk
+868	clerk@transport.demo
+869	Password for every demo login
+870	Password for every demo login: ask your team leader.
+871	{0} · NYANSATEK Resources
+872	Demo logins · NYANSATEK Resources
+873	Activity log · NYANSATEK Resources
+874	Staff access · NYANSATEK Resources
+875	Sender names · NYANSATEK Resources
+876	NYANSATEK Resources
+877	You have been signed out.
+878	Please sign in again.
+879	Your access to NYANSATEK Resources has been switched off. Ask your administrator if this is a mistake.
+880	gerr{0}
+881	Can't reach the sign-in service. Check your internet connection and reload the page.
+882	Can't reach the sign-in service. Check your internet connection and try again.
+883	That email or password is not right.
+884	st-msg{0}
+885	Switch off
+886	Switch on
+887	Make staff
+888	Make admin
+889	Manager & team
+890	Reset password
+891	Remove
+892	Team: {0}
+893	No team
+894	Manager: {0}
+895	No manager
+896	On
+897	Off
+898	Last seen {0}
+899	Off since {0}
+900	For example Marketing
+901	No staff yet.
+902	Requested: {0}
+903	Own name in use
+904	Sends as NYANSATEK
+905	Type it here only once Hubtel has approved it.
+906	{0}{1} · {2} of {3} texts this month
+907	Approved sender name
+908	Texts / month
+909	GH₵ per extra
+910	No sender names waiting.
+911	No businesses yet.
+912	Sender names are 3 to 11 letters or numbers.
+913	Only save "{0}" once it is APPROVED on the NYANSATEK Hubtel account. Unregistered names are blocked by the networks (texts then fall back to NYANSATEK). Save it now?
+914	Saved for {0}.
+915	Switch off this person? They will be signed out of NYANSATEK Resources within two minutes.
+916	Access switched off.
+917	Access switched on.
+918	Role changed.
+919	Remove {0} from the staff list? Their login stays for any other NYANSATEK app they use.
+920	Removed from the staff list.
+921	New password for {0} (at least 8 characters). This also changes their password for HRMS or School if they use the same login.
+922	Password changed. Give the new password to the person directly.
+923	Manager and team saved.
+924	{0} already had a NYANSATEK login, so they sign in with their existing password.
+925	{0} can now sign in with {1} and the starting password you set. Give it to them directly.
+926	Client visit
+927	Sales call
+928	Flyer or material distribution
+929	Event or activation
+930	Meeting
+931	Delivery
+932	Office work
+933	Made a sale
+934	Interested
+935	Needs a follow-up
+936	Not interested
+937	Information only
+938	Just now
+939	Someone
+940	View on map{0}
+941	(permission off)
+942	No location{0}
+943	You can delete a log for 10 minutes after making it
+944	Nothing logged yet. Your logs will show here.
+945	Nothing logged
+946	No one to show.
+947	Person
+948	Activities
+949	Days active
+950	Client visits
+951	Sales
+952	No location
+953	Last log
+954	No activity in this period.
+955	The map couldn’t load. Use the “View on map” links below.
+956	OpenStreetMap contributors
+957	All teams
+958	Everyone
+959	Getting your location
+960	Location permission is switched off for this site.
+961	Your location couldn’t be found.
+962	{0} Log this activity without a location? Your manager will see that it has no location.
+963	Log activity
+964	Logged, with your location.
+965	Logged without a location.
+966	Delete this log? You can only do this within 10 minutes of making it.
+967	Log deleted.
+968	Date and time
+969	Activity
+970	Client or place
+971	Outcome
+972	Notes
+973	Latitude
+974	Longitude
+975	Accuracy (m)
+976	No
+977	activity-{0}.csv
+978	Install
+979	How to
+980	NYANSATEK Resources home
+981	Tools
+982	A login for every role in every NYANSATEK app, for training
+983	Log your visits and activities
+984	At least 8 characters
+985	For example Kejetia Market, Kumasi
+986	Who you met, what was agreed, next step
+987	Install the app
+988	Not now
+989	Resources
+990	Staff sign in
+991	NYANSATEK Resources is for NYANSATEK staff only.
+992	Need access? Ask your NYANSATEK administrator.
+993	LOGINS
+994	Activity log
+995	Install app on this device
+996	Manage staff
+997	Sender names (SMS)
+998	All tools
+999	Every NYANSATEK tool in one place. Pick a tab to use a tool right here.
+1000	DEMO LOGINS
+1001	A ready login for every role in every NYANSATEK app, with sample data, for training and showing customers.
+1002	Passport, Fullbody, Video Editor, Graphic Studio and Beat keep your work on your own device, each with its own saved files. The apps marked Training (POS, Restaurant, School, HRMS, Gold, Accounts, Hotel & Lodge, Pharmacy, Clinic, Diagnostics, Gym, Church & Association and Transport) are the live systems: practise with the
+1003	demo logins
+1004	never a customer’s account. Store and Food are the live customer sites: any order placed there is real.
+1005	Demo logins
+1006	Each app has a demo business with sample data and one login for every role, so you see exactly what an admin, a cashier, a teacher or a parent sees. Every demo login uses the same password.
+1007	Demo businesses are shared by the whole team: anything you enter, others will see. In the new business apps, the admin login has
+1008	Settings Reset demo data
+1009	to put back the sample business before a training session. Please don't change demo passwords.
+1010	Staff access
+1011	Only the people listed here, and switched on, can sign in to NYANSATEK Resources. When someone leaves, switch them off: they are signed out within two minutes and can’t sign back in.
+1012	Add a staff member
+1013	Starting password
+1014	Admin (can manage staff)
+1015	Add staff member
+1016	If the person already has a NYANSATEK login (for HRMS or School), they keep their existing password and the starting password is ignored.
+1017	Businesses on Accounts, Hotel & Lodge, Pharmacy, Clinic, Gym, Church and Transport. When an owner requests a sender name, register it on the NYANSATEK Hubtel account with their signed letter, then type it under
+1018	Approved
+1019	and save. Until then their texts go out as NYANSATEK. Each plan includes its monthly allowance; texts over it are billed at the rate shown.
+1020	Waiting for approval
+1021	All businesses
+1022	Include demo businesses
+1023	Log each visit, call or task as you do it, so your manager can see your work.
+1024	My log
+1025	Your location is saved with each log.
+1026	When you press
+1027	your phone shares where you are at that moment. Nothing is tracked between logs. You, your manager and the owner can see your logs.
+1028	Log an activity
+1029	What did you do?
+1030	No outcome yet
+1031	Sale amount (GH&#8373;)
+1032	Period
+1033	Last 90 days
+1034	Performance
+1035	Map
+1036	Loading map
+1037	All activity
+1038	Get the NYANSATEK app
+1039	Open the portal straight from your home screen.
+1040	Add NYANSATEK to your home screen
+1041	Tap the
+1042	at the bottom (or top) of Safari.
+1043	Scroll down and tap
+1044	Add to Home Screen
+1045	Open NYANSATEK from your home screen from now on.
+1046	Use Safari for this step: Chrome on iPhone may not show “Add to Home Screen”.
+1047	assets/school-reel{0}
+1048	SCH
+1049	cr-{0}-{1}
+1050	failed to fetch
+1051	item pending sync
+1052	items pending sync
+1053	term_id,subject_id,member_id
+1054	You're still offline — changes will sync automatically once you're back online.
+1055	Passwords do not match.
+1056	You're currently offline. If you log out now, this device won't be able to sign back in until it reconnects to the internet — staying signed in works offline, but signing back in never can. Log out anyway?
+1057	You're offline and this device hasn't completed a login here before. Connect to the internet once to sign in — after that, this device can boot offline for up to {0} days without needing a fresh connection.
+1058	{0} — GH₵{1}{2}
+1059	Unknown plan
+1060	Your current plan ("{0}") isn't recognized — contact NYANSATEK support before renewing.
+1061	Confirming payment
+1062	{0}/renew-subscription
+1063	Something went wrong. If you were charged, contact support@nyansatek.systems.
+1064	Payment confirmed — reloading
+1065	Network error. If you were charged, contact support@nyansatek.systems.
+1066	Tenant SMS
+1067	Bus
+1068	Billing
+1069	Register
+1070	Scores
+1071	Report Cards
+1072	My Children
+1073	Institution
+1074	Enter
+1075	the school bus
+1076	QUEUED
+1077	None
+1078	ID not found in system
+1079	Outstanding fees: {0}
+1080	No active term
+1081	Grace period — Bal: {0}
+1082	Fully Paid
+1083	Unknown error
+1084	Error recording this scan: {0}
+1085	ALLOWED
+1086	DENIED
+1087	Last: {0} — {1} — {2}
+1088	class_id.eq.{0},class_id.is.null
+1089	URGENT - {0}: {1} was DENIED entry at {2} on {3} due to outstanding fees of {4}. Please report to the school office immediately. - NYANSATEK
+1090	{0}: {1} left the premises at {2} on {3}. - NYANSATEK
+1091	{0}: {1} arrived safely at {2} on {3}. - NYANSATEK
+1092	rc-banner {0}
+1093	ENTRY ALLOWED
+1094	EXIT RECORDED
+1095	ENTRY DENIED
+1096	Unknown ID: {0}
+1097	Entry
+1098	Exit
+1099	Outstanding balance — parent notified by SMS
+1100	Queued (offline) — will send once back online
+1101	Sent to {0}
+1102	Not sent
+1103	8963; Use Keyboard Scanner Instead
+1104	128247; Use Camera Instead
+1105	Camera access is not supported in this browser. Please use the keyboard scanner input instead.
+1106	Could not access the camera: {0}. You can still use the keyboard scanner input.
+1107	Select a bus/route above before scanning.
+1108	Last: {0} — {1}
+1109	URGENT - {0}: {1} was DENIED boarding {2} at {3} on {4} due to outstanding fees of {5}. Please contact the school office immediately. - NYANSATEK
+1110	{0}: {1} was dropped off from {2} at {3} on {4}. - NYANSATEK
+1111	{0}: {1} boarded {2} at {3} on {4} and is on the way to school. - NYANSATEK
+1112	of this student
+1113	Correct the name{0}
+1114	Could not change the name: {0}
+1115	{0} class{1}
+1116	{0} report card{1}
+1117	{0} register mark{1}
+1118	{0} gate scan{1}
+1119	Also corrected on
+1120	Name changed: {0} → {1}
+1121	Error: {0}
+1122	{0} subject mark(s)
+1123	{0} report card(s)
+1124	{0} gate scan(s)
+1125	{0} register mark(s)
+1126	{0} parent link(s)
+1127	This ALSO deletes
+1128	If this is the record you keep, cancel and delete the other one.
+1129	This record has no marks, report cards or attendance.
+1130	To confirm, type DELETE
+1131	DELETE
+1132	Could not delete: {0}
+1133	Select Term --
+1134	No members registered yet.
+1135	Change photo
+1136	Add photo
+1137	Registered twice or by mistake? Delete this record
+1138	128465; Delete
+1139	Correct the spelling of this name
+1140	9999;&#65039; Edit name
+1141	128247; Photo
+1142	127760; ID
+1143	Photo
+1144	Class/Dept
+1145	Guardian
+1146	Full name is required.
+1147	local-{0}
+1148	{0}_S_OFFLINE-{1}
+1149	You're offline — "{0}" has been saved on this device (temporary ID: {1}) and will sync once you're back online, when a permanent ID number is assigned.
+1150	Admission text sent to {0} guardian{1}.
+1151	Member registered! ID Number: {0}{1}
+1152	Selected: {0}
+1153	Student not found.
+1154	Second guardian
+1155	No active fee term
+1156	Type parent name or email
+1157	Class
+1158	Gender
+1159	Fees Balance
+1160	Attendance
+1161	{0} entries allowed, {1} denied
+1162	127760; Print ID Card
+1163	Parent / Guardian Portal Accounts
+1164	Link Existing Parent
+1165	Search Parent
+1166	Relationship
+1167	Select --
+1168	Mother
+1169	Father
+1170	Primary contact
+1171	Link Parent
+1172	Create New Parent Account
+1173	Full Name
+1174	Email (used to log in)
+1175	Create & Link
+1176	Could not load guardians.
+1177	No parent/guardian accounts linked yet.
+1178	Primary
+1179	128106; Link to more children
+1180	Search student name or ID
+1181	Relationship (e.g. Father)
+1182	Link {0} to more children
+1183	Tick each of their children. Children already linked are shown ticked and greyed out.
+1184	Link selected
+1185	already linked
+1186	same surname
+1187	No student matches.
+1188	Type a name above to find their children.
+1189	Tick at least one child.
+1190	guardian_id,member_id
+1191	Could not link: {0}
+1192	The parent
+1193	{0} is now linked to {1} more child{2}. They will see every linked child when they sign in.
+1194	Remove this parent/guardian link? This does not delete their login, only the connection to this student.
+1195	Could not remove link: {0}
+1196	No matching parent account found. Use "Create New Parent Account" instead.
+1197	Search and select a parent account first.
+1198	{0} is already linked to this student. To link them to their other children, tap "Link to more children" beside their name below.
+1199	Could not link parent: {0}
+1200	Full name and email are required.
+1201	Creating
+1202	Could not create parent account.
+1203	They'll be asked to set a new password on first login. Save/share this now — it won't be shown again.
+1204	can log in with
+1205	(All Classes)
+1206	Select Fee Term --
+1207	All Classes (default rate)
+1208	No fee terms yet.
+1209	All Classes
+1210	{0} to {1}
+1211	Term
+1212	All fields are required.
+1213	Fee term saved!
+1214	Please search and select a member first.
+1215	Select a fee term and enter an amount.
+1216	FPR-OFFLINE-{0}
+1217	You're offline — payment saved on this device (Ref: {0}) and will sync once you're back online. Receipt printing is available once it's synced.
+1218	FPR
+1219	Confirmation text sent to {0} guardian{1}.
+1220	Payment recorded!{0} Print the receipt now? (Two copies on one A4 sheet — one for the guardian, one for the school.)
+1221	No payments recorded yet.
+1222	128196; Receipt
+1223	Member
+1224	Method
+1225	not found
+1226	Could not load payment: {0}
+1227	PAY-{0}
+1228	Student
+1229	Student ID
+1230	Fee Term
+1231	Payment Method
+1232	Total fee (this term)
+1233	Total paid (this term)
+1234	Fees fully paid for this term
+1235	Fee Payment Receipt
+1236	Balance remaining
+1237	Received by (name & signature)
+1238	School stamp
+1239	Parent / Guardian
+1240	Printed {0} | Powered by NYANSATEK
+1241	Parent / Guardian copy
+1242	School copy
+1243	Receipt {0}
+1244	Select both dates.
+1245	No records for this period.
+1246	TOTAL SCANS
+1247	Date & Time
+1248	Event
+1249	No notifications sent yet.
+1250	Sent To
+1251	Message
+1252	nyansatek_logo_{0}
+1253	Could not save the logo: {0}
+1254	Logo saved. It now appears on fee receipts, ID cards, report cards, PDF reports, the sidebar and the gate screen.
+1255	Remove the logo? Printouts will go back to showing your initials.
+1256	Could not remove the logo: {0}
+1257	No logo yet
+1258	Change logo
+1259	Upload logo
+1260	Remove logo
+1261	School logo
+1262	Your logo appears on fee receipts, ID cards, report cards, PDF reports, the sidebar and the gate screen. A square logo on a white or clear background looks best; PNG or JPG.
+1263	PNG
+1264	JPEG
+1265	FAST
+1266	nyansatek_sms_settings_{0}
+1267	Our school
+1268	into {0}
+1269	{0}: Welcome! {1} has been admitted{2}. Student ID: {3}. We look forward to working with you.
+1270	Balance: {0}.
+1271	Fees fully paid.
+1272	{0}: Payment of {1} received for {2}{3}. Receipt {4}. {5} Thank you.
+1273	The first guardian’s phone number is required — it is used for gate alerts.
+1274	Could not save guardian contacts: {0}
+1275	Guardian contacts saved.
+1276	and the second guardian
+1277	e.g. the other parent
+1278	Guardian contacts for text messages
+1279	Admission and fee payment texts go to both guardians. Gate alerts go to the first guardian{0} (change this in Settings).
+1280	First guardian name
+1281	First guardian phone
+1282	Second guardian name
+1283	Second guardian phone
+1284	Save guardian contacts
+1285	What you’ll need to provide
+1286	The networks only approve a sender name when it clearly belongs to you. After you request a name, send scans of these to NYANSATEK on
+1287	An
+1288	authorisation letter
+1289	on your school letterhead, signed by the head or proprietor and stamped, allowing NYANSATEK to use the name for you. Use
+1290	Print authorisation letter
+1291	below — it is filled in for you.
+1292	Proof your school is registered
+1293	your Registrar-General certificate, or Ghana Education Service / district approval.
+1294	A copy of the
+1295	Ghana Card
+1296	of the person who signs the letter.
+1297	Choose a name that clearly points to your school (for example your name plus initials). A plain common word on its own is usually rejected.
+1298	Email: {0}
+1299	or the school on {0}
+1300	Sender ID authorisation letter
+1301	The Messaging Compliance Team
+1302	Hubtel Limited
+1303	65 Hotel Road, Kokomlemle
+1304	Accra
+1305	Dear Sir/Madam,
+1306	RE: AUTHORISATION TO USE THE SMS SENDER ID "{0}"
+1307	{0} hereby authorises
+1308	to register and use the SMS Sender ID
+1309	on our behalf through its Hubtel account.
+1310	NYANSATEK is our appointed provider for the NYANSATEK School Management System, which we use to run our school. The Sender ID will be used only to send messages from {0} to the parents and guardians of our own students, namely
+1311	school notices and fee reminders sent by the school administration.
+1312	The Sender ID
+1313	stands for {0} and will not be used for any other organisation, for promotional messages, or by any other party. We take responsibility for the content of messages sent in our name, and we will inform Hubtel in writing if we withdraw this authorisation.
+1314	Our school is registered with
+1315	registration number
+1316	A copy of our registration certificate is attached.
+1317	For verification, please contact the undersigned on
+1318	Yours faithfully,
+1319	Fees, payments and balances are shown in this currency. Changing it doesn’t convert amounts you have already entered.
+1320	Saved. The app will reload to show {0}.
+1321	Loading settings
+1322	Text messages to parents
+1323	Texts to parents are available for schools in Ghana for now. We’ll switch them on for {0} as soon as they’re ready.
+1324	Arrival (scan in)
+1325	Text the parent when their child is scanned in at the gate or boards the bus.
+1326	Departure (scan out)
+1327	Text the parent when their child is scanned out at the gate or dropped off by the bus.
+1328	Denied entry
+1329	Text the parent when their child is refused entry because of unpaid fees.
+1330	Bus alerts
+1331	Turn off to stop all bus texts while keeping gate texts.
+1332	Send gate and bus texts to both guardians
+1333	Off: only the first guardian is texted, which halves the cost of gate alerts.
+1334	Admission confirmation
+1335	Text both guardians when a new student is registered.
+1336	Fee payment confirmation
+1337	Text both guardians when a fee payment is recorded, with the remaining balance.
+1338	Your school’s own sender name
+1339	is approved and in use.
+1340	To change it, request a new name below.
+1341	To send texts under your school’s name, request it below.
+1342	Requested
+1343	waiting for NYANSATEK to register it with the networks.
+1344	e.g. ACCRAROYAL
+1345	Choose which automatic texts your school sends. Every text counts towards your monthly SMS allowance, so turning off the ones you don’t need keeps costs down.
+1346	of {0} texts used this month
+1347	Gate and bus
+1348	Office
+1349	Each student’s own “Notify on Entry / Exit” ticks still apply on top of these settings. Bulk SMS and fee reminders are sent only when you send them.
+1350	Save message settings
+1351	Sender name
+1352	The name parents see as the sender of your texts. Today your texts come from
+1353	{0} Sender names must be 3–11 letters or numbers (for example
+1354	ACCRAROYAL
+1355	and every name must be approved by the mobile networks, which usually takes a few days once your documents are in. Until it is approved, your texts keep coming from {0}.
+1356	Requested sender name
+1357	Request this sender name
+1358	Could not save settings: {0}
+1359	Message settings saved. They apply on every device from the next scan.
+1360	NYANSATEK School: {0} requested the SMS sender name "{1}". Register it on Hubtel, then enter it in the master console.
+1361	Use 3 to 11 letters or numbers, for example ACCRAROYAL.
+1362	Could not save your request: {0}
+1363	A school
+1364	Request saved. NYANSATEK will register "{0}" with the networks. Your texts keep coming from the current sender until it is approved.
+1365	Loading overview
+1366	Add the current academic term
+1367	Terms organise scores, report cards and class lists.
+1368	Create your classes and subjects
+1369	e.g. JHS 1A, Primary 4 — then add each class’s subjects.
+1370	Set fee terms and the gate fee policy
+1371	Fee amounts per class, and whether unpaid balances block entry.
+1372	Register your students
+1373	Name, class, photo and a guardian phone for SMS alerts.
+1374	Enroll students into their classes
+1375	Needed for the gradebook, report cards and rosters.
+1376	Create teacher accounts
+1377	Then assign each teacher their class subjects.
+1378	Create staff accounts for the gate and buses
+1379	Staff can scan at the gate and on any bus.
+1380	Add your buses (if you run any)
+1381	Staff pick the bus before scanning students on and off.
+1382	Give parents their portal accounts
+1383	From a student’s profile: create and link the parent.
+1384	Add authorized pickup persons
+1385	Photos are checked at the gate when a child is collected.
+1386	Print ID cards
+1387	From Student Profile, Teachers and Pickups. Run ID renumbering in Reports first, once.
+1388	Students let in through the gate, last 7 days
+1389	Students
+1390	In school today
+1391	{0}% of students
+1392	Not in yet
+1393	{0} signed out
+1394	Denied at gate today
+1395	Fees collected
+1396	Teachers
+1397	Allowed
+1398	Denied
+1399	Time
+1400	See full attendance report
+1401	No scans yet today. Open the gate scanner to start checking students in.
+1402	Setup complete
+1403	Getting started
+1404	Optional
+1405	View
+1406	Start
+1407	Good {0}{1}
+1408	Open gate scanner
+1409	Register a student
+1410	Record a fee payment
+1411	Students in school — last 7 days
+1412	Counts each student once per day, from allowed gate and bus entry scans.
+1413	Today’s scans
+1414	{0} of {1} done
+1415	Open the full guide
+1416	Scanning at the gate
+1417	in the menu. Pick the mode at the top
+1418	in the morning,
+1419	at closing,
+1420	Pickup
+1421	when a parent or guardian collects a child.
+1422	Scan the student’s ID card. A USB/Bluetooth barcode scanner types straight into the box; on a phone or tablet tap
+1423	Use Camera Instead
+1424	and point it at the QR code.
+1425	Read the result
+1426	(green) or
+1427	(red) with the reason, such as an outstanding fee balance. The screen clears itself after a few seconds, ready for the next student.
+1428	Pickup mode
+1429	scan the student’s card, compare the person collecting against the photos shown, then tap
+1430	Confirm Match
+1431	Deny / No Match
+1432	No internet? Keep scanning. Scans are saved on the device and sync automatically when the connection returns (the yellow “pending sync” badge shows how many are waiting).
+1433	The gate scanner records arrivals and departures and texts parents automatically.
+1434	Scanning on the bus
+1435	in the menu and choose the bus or route from the list.
+1436	Boarding
+1437	when students get on and
+1438	Drop-off
+1439	when they get off.
+1440	Point the camera at each student’s ID card QR code. Parents get a text if SMS alerts are on for that student.
+1441	Buses are added by the school admin under Admin → Buses. Any staff member can scan on any bus.
+1442	Register, scores and report cards (teachers)
+1443	My Scores
+1444	You only see the classes and subjects the admin assigned to you.
+1445	Pick the term, your class and the subject, then tap
+1446	Load
+1447	Enter each student’s continuous assessment and exam scores and save.
+1448	and choose your class. Today’s date is filled in.
+1449	Students who scanned in at the gate are already marked
+1450	Present
+1451	with the time they arrived.
+1452	Scan each student’s ID card (with a scanner or
+1453	Scan with camera
+1454	they are marked and saved straight away. Cards from other classes are refused.
+1455	Mark the rest Present, Late or Absent by hand (or use the quick buttons), then tap
+1456	Save register
+1457	choose the term and your class, then tap
+1458	Fill report
+1459	next to a student.
+1460	Attendance is worked out from the gate and your register; check it, add the vacation and re-opening dates and your comment.
+1461	Letter grade + GPA
+1462	WAEC
+1463	The preview updates as you type.
+1464	Publish to parents
+1465	The parent can then download the report as a PDF, and the admin can see it.
+1466	Marking the register
+1467	Report cards
+1468	Missing a class or subject? Ask the school admin to assign it under Admin → Teachers.
+1469	Using the parent portal
+1470	Sign in with the email the school registered for you. On first sign-in you choose your own password.
+1471	and pick a child if you have more than one at the school.
+1472	Use the tabs to see
+1473	Results
+1474	Fees
+1475	(balance and payments) and
+1476	(arrival and departure times).
+1477	Don’t see your child? Contact the school office so they can link your account.
+1478	about 5 minutes
+1479	about 2 minutes
+1480	Video guide: how to use NYANSATEK School
+1481	Watch: how to use NYANSATEK School
+1482	Short guides for the screens you have access to. Tap a heading to open it.
+1483	Members
+1484	Register students: name, class, photo and guardian phone, and choose whether parents get SMS on entry and/or exit.
+1485	Student Profile
+1486	Look up one student: details, fees, attendance, print their ID card, and create or link parent portal accounts.
+1487	Fee Terms
+1488	Set fee amounts per term (per class, or one default rate) and the gate fee policy that decides who is denied entry.
+1489	Fee Payments
+1490	Record a payment (cash, MoMo, bank, cheque) and print a receipt. Balances update at the gate immediately.
+1491	Attendance Report
+1492	See every gate and bus scan for any date range, filter allowed or denied, and print it.
+1493	Notifications
+1494	History of SMS alerts sent to parents.
+1495	Acad. Terms
+1496	Add academic terms (e.g. Term 1, 2026/2027) and mark the current one.
+1497	Classes
+1498	Create classes, add subjects to each class, and enroll students into classes.
+1499	Buses
+1500	Add buses or routes that staff choose from when scanning on the bus.
+1501	Create logins for gate and bus staff. Every scan is stamped with the staff member’s name.
+1502	Grading Setup
+1503	Set the CA/exam weighting, assessment components and the grading scale (WAEC or letter grade + GPA).
+1504	Gradebook
+1505	View and edit scores for any class and subject.
+1506	Generate and print report cards for a class and term.
+1507	Reports
+1508	Class ranking, alphabetical rosters, fee defaulters with SMS reminders — and the one-time ID renumbering.
+1509	Bulk SMS
+1510	Text all parents, or one class’s parents, at once.
+1511	Pickups
+1512	Add the people allowed to collect each student, with a photo, and print their pickup cards.
+1513	Create teacher logins, assign them subjects, add their photo and print staff ID cards.
+1514	Parents
+1515	Grades & report cards
+1516	ID cards
+1517	Text messages & Settings
+1518	Setting up your school (do these in order)
+1519	Open Settings
+1520	Upload your school logo in Settings — it appears on receipts, ID cards and report cards. {0}
+1521	Add the current academic term. {0}
+1522	Create your classes, then add each class’s subjects. {0}
+1523	Create fee terms and save the gate fee policy. {0}
+1524	Set up grading: weights, assessment components and grading scale. {0}
+1525	Register your students. {0}
+1526	Enroll each student into their class. {0}
+1527	Create teacher accounts and assign their subjects. {0}
+1528	Create staff accounts for the gate and buses. {0}
+1529	Add buses, if you run any. {0}
+1530	Create parent portal accounts from each student’s profile. {0}
+1531	Add authorized pickup persons. {0}
+1532	Open Reports
+1533	Run the one-time ID renumbering, then print ID cards. {0}
+1534	A new school takes about an hour to set up. The
+1535	screen ticks these off as you go.
+1536	Admin → {0}
+1537	Today at a glance: who is in school, who was denied, fees collected and your setup progress.
+1538	Scan students in and out, and verify pickups.
+1539	Scan students boarding and getting off a bus.
+1540	Your NYANSATEK subscription: plan, renewal date and payment.
+1541	Upload your school logo (used on receipts, ID cards, report cards and reports), choose which texts parents receive, and request your school’s own sender name.
+1542	Onboarding a student
+1543	Go to
+1544	Admin → Members
+1545	Take or upload a photo — it appears on the ID card and on the gate screen.
+1546	Enter the full name and class. Leave
+1547	ID Number
+1548	empty and one is created automatically.
+1549	Enter the first guardian’s name and phone, and the second guardian’s (for example mother and father) if you have them. Tick
+1550	Notify on Entry
+1551	Notify on Exit
+1552	for gate alerts. Tap
+1553	Register Member
+1554	both guardians get an admission text with the student’s ID number.
+1555	Need to add or change a guardian later? Use
+1556	Guardian contacts
+1557	on the student’s profile. {0}
+1558	Enroll the student into their class under
+1559	Classes → Enroll Student into Class
+1560	Print their ID card from
+1561	No photo yet, or it needs replacing? Tap
+1562	beside the student in the Members list, or
+1563	on their profile — then reprint the ID card.
+1564	Onboarding a teacher
+1565	Admin → Teachers
+1566	and fill in
+1567	Create New Teacher
+1568	(name, email, phone). {0}
+1569	A temporary password is shown
+1570	write it down and give it to the teacher with their email. They choose their own password at first sign-in.
+1571	Teacher forgot their password? In
+1572	Teacher Accounts
+1573	beside their name and give them the new temporary password (or send it by SMS). Never create a second account for the same teacher.
+1574	Under
+1575	Assign Subject to Teacher
+1576	pick the teacher, class and subject. Repeat for each subject they teach.
+1577	Teacher Profile
+1578	add their photo, then tap
+1579	ID
+1580	to print their staff ID card.
+1581	Optionally make them class teacher when creating or editing a class. {0}
+1582	Giving a parent portal access
+1583	Admin → Student Profile
+1584	and search for the child. {0}
+1585	In
+1586	either search for an existing parent (for siblings) and tap
+1587	or fill in
+1588	Give the parent their email and the temporary password shown. At first sign-in they pick their own password.
+1589	The parent then sees results, fees and attendance for each linked child.
+1590	SMS alerts use the guardian phone on the student’s record, so they work even without a portal account.
+1591	Adding authorized pickup persons
+1592	Admin → Pickups
+1593	and search for the student. {0}
+1594	Take or upload a clear photo of the person — gate staff compare against it.
+1595	Enter their name, relationship and phone, then tap
+1596	Save Pickup Person
+1597	In the list on the right, tap
+1598	to print their pickup card, or
+1599	to add or replace their photo later.
+1600	At collection time, gate staff use
+1601	mode on the Gate screen.
+1602	Creating staff accounts (gate and bus)
+1603	Admin → Staff
+1604	Create New Staff Account
+1605	Note the temporary password shown once and give it to the staff member. They set their own at first sign-in.
+1606	Staff can scan at the gate and on any bus, so one person can cover for another.
+1607	beside a staff member to add their photo, then
+1608	Their login stops at once, but their past scans keep their name.
+1609	Forgotten password? Tap
+1610	beside their name and give them the new temporary password (or send it by SMS). Never create a second account for the same person.
+1611	Setting up and scanning on buses
+1612	Add each bus or route under
+1613	Admin → Buses
+1614	The driver name is only a label — create a staff login for the person who scans. {0}
+1615	The staff member opens
+1616	chooses the bus, then
+1617	They point the camera at each student’s ID card. Parents get a text if alerts are on.
+1618	Fees and the gate fee policy
+1619	Admin → Fee Terms
+1620	add a fee term with an amount. Leave Class as “All Classes” for a default rate, or add a separate term per class. Tick “current active term”. {0}
+1621	Save the
+1622	Gate Fee Policy
+1623	the balance a student can owe before being denied, and how many days into the term before anyone is denied.
+1624	Record payments in
+1625	Both guardians get a text confirming the amount and the balance left, and the student is allowed through the gate as soon as their balance clears. {0}
+1626	Print the receipt: one A4 sheet holds two copies. Cut along the dotted line — give the top half (guardian copy) to the parent and file the bottom half (school copy).
+1627	For reminders, use
+1628	Reports → Fee Defaulters & SMS Reminder
+1629	Grades and report cards
+1630	Set the CA and exam weights, the assessment components and the grading scale in
+1631	Teachers enter scores in their own
+1632	screen. Admins can view or adjust them in
+1633	Generate and print report cards for a class and term in
+1634	Class rankings and rosters are under
+1635	Printing ID cards
+1636	Before printing any cards for the first time
+1637	One-Time ID Renumbering
+1638	in Reports so everyone gets a tidy ID. Never run it after cards are handed out — old cards would stop working. {0}
+1639	search →
+1640	Print ID Card
+1641	Teachers → Teacher Profile
+1642	select →
+1643	Pickup persons
+1644	select the student →
+1645	beside the person.
+1646	Cards print in colour with your school’s name. Print on card stock at 100% scale and cut to size.
+1647	Text messages and Settings
+1648	to choose which of these texts your school sends — for example turn off departure texts, or send gate alerts to the first guardian only, to keep SMS costs down. Your texts used this month are shown at the top. {0}
+1649	Want texts to come from your school’s name instead of NYANSATEK? Request a sender name (3–11 letters or numbers) in Settings. Send NYANSATEK the signed authorisation letter (Settings prints it for you), proof your school is registered, and the signer’s Ghana Card. Until the name is approved, texts keep coming from NYANSATEK.
+1650	To text everyone at once, use
+1651	filter by class to reach one class. {0}
+1652	See everything that was sent under
+1653	Parents get automatic texts when their child is admitted, when a fee payment is recorded, when their child is scanned in or out, and when entry is denied.
+1654	A typical school day
+1655	Morning: gate staff open
+1656	mode; bus staff scan
+1657	During the day: record fee payments as they come in; check
+1658	for who is in and who was denied.
+1659	Closing: switch the gate to
+1660	for children being collected.
+1661	End of term: teachers finish scores, then print report cards and fee defaulter lists.
+1662	How to use NYANSATEK School Management System
+1663	Everything you need to set up your school and run it day to day. Tap a heading to open it; the buttons take you straight to the right screen.
+1664	Need help?
+1665	Call NYANSATEK support on
+1666	None --
+1667	Late
+1668	Absent
+1669	Gate: not allowed in
+1670	Not marked yet
+1671	by {0}
+1672	in at the gate {0}
+1673	left {0}
+1674	Days Present
+1675	(last 4 months)
+1676	No academic terms have been set up yet.
+1677	Select a term.
+1678	on {0}
+1679	Report card is ready
+1680	Published by the class teacher{0}
+1681	No scores recorded for this term yet.
+1682	Subject
+1683	Class Score
+1684	Exam Score
+1685	Final
+1686	Grade
+1687	Average
+1688	across {0} subject(s).
+1689	For {0}
+1690	No active fee term found.
+1691	Current Balance
+1692	Payment History
+1693	No attendance records yet.
+1694	Gate scan
+1695	Present {0} · Late {1} · Absent {2} — from the class register and the school gate.
+1696	Marked by
+1697	Gate in
+1698	Gate out
+1699	NYANSATEK — Master Console
+1700	No institutions registered yet.
+1701	Set only after Hubtel/NCA approve this name
+1702	Since
+1703	SMS Allowance / mo
+1704	Overage Rate (GH&#8373;)
+1705	Approved Sender ID
+1706	Sender ID must be 3–11 letters or numbers.
+1707	Only set "{0}" once Hubtel/NCA have APPROVED it — unregistered sender names are blocked by the networks. (If Hubtel rejects it, texts automatically fall back to NYANSATEK.) Continue?
+1708	SMS billing updated for this institution.
+1709	Select institution and both dates.
+1710	{0} {1} to {2} {3} records ({4} allowed, {5} denied)
+1711	Dept
+1712	Values cannot be negative.
+1713	Gate fee policy saved!
+1714	Couldn't verify your SMS allowance right now (connection issue) — try again in a moment. Gate and Bus notifications are unaffected either way.
+1715	This would send {0} SMS, but only {1} remain in this month's allowance ({2}/{3} used). Trim your recipient list, or contact NYANSATEK to increase your monthly allowance. Gate and Bus notifications are never affected by this limit.
+1716	Mid Test
+1717	Class Work
+1718	Home Work
+1719	Group Work
+1720	Name (e.g. Mid Test)
+1721	Max points
+1722	No components yet — add at least one.
+1723	Min
+1724	Max
+1725	Letter
+1726	GPA
+1727	No bands yet — add at least one.
+1728	Continuous Assessment Weight + Exam Weight must add up to 100.
+1729	Add at least one CA component.
+1730	Add at least one grade band for the GPA scale.
+1731	Grading settings saved! These apply the next time a gradebook is opened.
+1732	Excellent
+1733	Very Good
+1734	Good
+1735	Credit
+1736	Pass
+1737	Weak Pass
+1738	Fail
+1739	GPA {0}
+1740	No terms yet.
+1741	Year
+1742	Term saved!
+1743	Select Class --
+1744	No classes yet.
+1745	Set
+1746	Reassign
+1747	Class teacher updated!
+1748	Class name and level are required.
+1749	Class created!
+1750	No buses yet.
+1751	Bus / Route
+1752	Driver
+1753	Bus / Route name is required.
+1754	Bus created!
+1755	Select Bus --
+1756	Select a class above.
+1757	No subjects yet for this class.
+1758	Select Subject --
+1759	Select a class and enter subject name.
+1760	Subject added!
+1761	Select a class and search for a student.
+1762	Error: {0} (Student may already be enrolled in this class/term)
+1763	Student enrolled successfully!
+1764	Select term, class and subject.
+1765	No students enrolled in this class. Go to Classes tab to enroll students.
+1766	(max {0})
+1767	CA Total ({0}%)
+1768	Exam Score ({0}%)
+1769	Remarks
+1770	128190; Save All Scores
+1771	Component {0}
+1772	local-score-{0}-{1}-{2}
+1773	You're offline — scores saved on this device and will sync once you're back online.
+1774	All scores saved successfully!
+1775	Error saving scores: {0}
+1776	Select a term and class.
+1777	No students enrolled in this class.
+1778	Parents see each child's position in class (1st, 2nd…) on the report card and the printout.
+1779	Positions are hidden from parents and printouts. You still see the ranking below.
+1780	Published
+1781	Draft
+1782	Not started
+1783	Fill
+1784	PDF
+1785	Print
+1786	Show positions on report cards
+1787	Ranked by total marks across all subjects. {0} students — {1} — {2}
+1788	Teacher's reports
+1789	{0} published to parents, {1} draft, {2} not started. Open one to read it, add the head teacher's comment or download the PDF.
+1790	Subjects
+1791	Teacher's report
+1792	'>Print All Report Cards
+1793	Printing uses the same report card parents see: the teacher's attendance, comments and the student's photo.
+1794	Show each student's position in class on report cards and printouts?
+1795	Hide positions from report cards and printouts? Parents will no longer see them. You can turn this back on at any time.
+1796	The PDF tool is still loading. Try again in a moment.
+1797	Preparing {0} report card(s)
+1798	report-cards-{0}-{1}
+1799	{0}.pdf
+1800	Couldn't prepare the report cards: {0}
+1801	This will permanently reassign ID numbers for EVERY student, teacher, and pickup person in your school, in registration order, using the {0}_S/T/P_0001 scheme. This cannot be undone automatically. Continue?
+1802	Final check: make sure no ID cards have been printed or issued yet, since old codes will stop matching. Proceed with renumbering everyone now?
+1803	Renumbering stopped early due to an error: {0}
+1804	{0} failed
+1805	Renumbering complete. Students: {0} updated{1} Teachers: {2} updated{3} Pickup persons: {4} updated{5}
+1806	Note: these columns are missing from your database, so those records could not be renumbered
+1807	Run the ALTER TABLE SQL shared earlier, then click this button again.
+1808	128190; Download PDF
+1809	Class Performance Ranking
+1810	{0} · {1} · Generated {2}
+1811	class-ranking-{0}.pdf
+1812	Select a class.
+1813	Student Roster — {0} (Alphabetical)
+1814	(not yet assigned)
+1815	Teaching Staff
+1816	Teaching Staff Roster (Alphabetical)
+1817	Authorized Pickup Persons Roster (Alphabetical)
+1818	No records found.
+1819	{0} — {1} record(s)
+1820	Generated {0}
+1821	roster-{0}.pdf
+1822	Select a fee term.
+1823	Fee term not found — try refreshing.
+1824	No outstanding balances found for this term. 🎉
+1825	{0} student(s) owe fees for {1}.
+1826	cb.checked=this.checked)">
+1827	Guardian Phone
+1828	Balance
+1829	128241; Send SMS Reminder to Selected
+1830	No students selected.
+1831	Fee Defaulters — {0}
+1832	fee-defaulters-{0}.pdf
+1833	No selected students have a guardian phone number on file.
+1834	the school
+1835	Send a gentle fee reminder SMS to {0} guardian(s)?
+1836	Dear Parent, this is a gentle reminder from {0} that {1} has an outstanding fee balance of {2} for {3}. Kindly settle at your earliest convenience. Thank you.
+1837	Failed: {0}
+1838	Sent to {0} guardian(s).{1}
+1839	ACADEMIC REPORT CARD
+1840	Student Name
+1841	Class Teacher
+1842	Class Score ({0}%)
+1843	Final (100%)
+1844	TOTALS
+1845	Total Marks
+1846	Position
+1847	days present this term
+1848	CLASS TEACHER'S REMARKS
+1849	HEADMASTER'S REMARKS
+1850	Class Teacher: _______________
+1851	Signature: _______________
+1852	Date: _______________
+1853	School Stamp
+1854	Parent/Guardian: _______________
+1855	Generated by NYANSATEK School Management System
+1856	Please type a message first.
+1857	0 characters
+1858	No members with guardian phone numbers found.
+1859	Send SMS to {0} guardian(s)?
+1860	You're offline — this message has been saved on this device and will send automatically to all {0} guardian(s) once you're back online.
+1861	Camera capture is not supported in this browser. Please use Upload Photo instead.
+1862	Could not access the camera: {0}. You can use Upload Photo instead.
+1863	Camera is still starting up — try again in a moment.
+1864	Update photo
+1865	No photo yet
+1866	128247; Take Photo
+1867	128193; Upload Photo
+1868	Remove photo
+1869	Save photo
+1870	Could not use that picture: {0}
+1871	Staff member
+1872	{0} — gate & bus staff{1}
+1873	Could not find that person. Refresh the list and try again.
+1874	This student is still waiting to sync. Add the photo once you are back online and the student has synced.
+1875	You're offline. Photos can only be saved with an internet connection — please try again once you're back online.
+1876	Could not save the photo: {0}
+1877	Photo saved. Reprint the ID card to show the new photo.
+1878	Photo removed.
+1879	9888; No authorized pickup persons on file for this student.
+1880	Contact admin to add authorized persons.
+1881	10003; Confirm Match
+1882	Student released to {0} at {1}
+1883	Pickup confirmed (offline — will sync): released to {0} at {1}
+1884	Pickup confirmed: released to {0} at {1}
+1885	Error recording pickup: {0}
+1886	Pickup DENIED — no authorized person matched.
+1887	No QR
+1888	Warning: the QR code library did not load, so this ID card will print without a scannable QR code. Check your internet connection and try again — if this keeps happening, the CDN link may need attention.
+1889	Staff ID
+1890	Member ID
+1891	Scan to clock in/out
+1892	PU-{0}
+1893	Authorized pickup
+1894	Picks up
+1895	Present at gate for pickup
+1896	Could not find that staff member. Refresh the list and try again.
+1897	STF-{0}
+1898	This staff member
+1899	{0} has no photo yet. Print the ID card without a photo? (Tap Photo first to add one.)
+1900	Gate & Bus Staff
+1901	Staff identification
+1902	TCH-{0}
+1903	Student: {0}
+1904	No authorized pickup persons yet for this student.
+1905	Search and select a student first.
+1906	Name and relationship are required.
+1907	ID Number: {0}
+1908	Authorized pickup person saved!{0}
+1909	An account with this email already exists. It may be used for another NYANSATEK app, such as Resources or PeopleDesk. Please use a different email address for this account.
+1910	Could not create teacher.
+1911	can now log in with
+1912	{0} Email
+1913	Create Teacher
+1914	Could not create staff account.
+1915	Create Staff Account
+1916	No staff accounts yet.
+1917	Deactivated
+1918	this staff member
+1919	Forgotten password? Give them a new temporary one
+1920	128273; Reset password
+1921	They will be logged out immediately and won't be able to sign in.
+1922	They will be able to sign in again.
+1923	Could not {0} account.
+1924	Monthly — up to 300 students
+1925	Yearly — up to 300 students
+1926	Yearly — up to 500 students
+1927	Yearly — up to 800 students
+1928	Yearly — up to 1,000 students
+1929	Yearly — up to 1,500 students
+1930	Yearly — up to 2,000 students
+1931	Yearly — up to 2,500 students
+1932	Yearly — up to 3,000 students
+1933	Yearly — up to 3,500 students
+1934	Yearly — up to 4,000 students
+1935	Yearly — up to 4,500 students
+1936	Could not load billing info.
+1937	Suspended — payment needed
+1938	{0} — GH₵{1}/{2}
+1939	Card
+1940	Mobile Money
+1941	Includes
+1942	{0} SMS/month
+1943	Current plan
+1944	Renews on
+1945	Payment method
+1946	Renew Now
+1947	Renewing early extends your current renewal date — it doesn't reset it to today.
+1948	Switch Plan
+1949	Switching starts a fresh billing period from today at the new plan's price — any time left on your current plan isn't carried over.
+1950	SMS Usage This Month
+1951	Over allowance
+1952	GH₵{0} already paid this month
+1953	GH&#8373;{0} owed for this month's SMS overage
+1954	{0} SMS over your allowance GH&#8373;{1}/SMS{2}
+1955	Pay Overage Now
+1956	{0} / {1} SMS used
+1957	Gate and Bus attendance notifications always send, regardless of this allowance — it only limits Bulk SMS and Fee Defaulter reminders.
+1958	Could not load SMS usage.
+1959	Payment system failed to load. Please refresh and try again.
+1960	billing@nyansatek.systems
+1961	MAN-{0}-{1}
+1962	Switch to {0} for GH₵{1}/{2}? This starts a fresh billing period from today — any time left on your current plan isn't carried over.
+1963	Something went wrong confirming your payment. If you were charged, contact support@nyansatek.systems.
+1964	Done! Your subscription is updated.
+1965	Network error confirming payment. If you were charged, contact support@nyansatek.systems.
+1966	this person
+1967	Reset the password for {0}? They get a new temporary password and must choose their own when they next sign in.
+1968	Could not reset the password.
+1969	{0}: your NYANSATEK School login. Email: {1} Temporary password: {2} Sign in at nyansatek.school and choose your own password.
+1970	128241; Send by SMS to {0}
+1971	New temporary password
+1972	Give these to
+1973	They will choose their own password when they sign in. This is shown only once.
+1974	Done
+1975	Sent by SMS.
+1976	The SMS did not go through. Read the password to them instead.
+1977	Sent ✓
+1978	Try SMS again
+1979	No teacher accounts yet.
+1980	this teacher
+1981	They will be logged out immediately and won't be able to sign in. Past scores, attendance, and assignments stay unchanged.
+1982	Select Teacher --
+1983	None / Assign Later --
+1984	Select teacher, class and subject.
+1985	Error: {0} (may already be assigned)
+1986	Subject assigned!
+1987	No assignments yet.
+1988	Reassign to
+1989	Error: {0} (that teacher may already have this class/subject)
+1990	Assignment reassigned!
+1991	Remove this teacher-subject assignment?
+1992	Select a teacher to view their profile.
+1993	Teacher not found.
+1994	{0} years
+1995	Age
+1996	Select a teacher first.
+1997	Teacher profile saved!
+1998	You are not assigned to this subject.
+1999	(class teacher)
+2000	No class has been assigned to you yet. Ask the school admin to make you a class teacher or assign you a subject.
+2001	Choose your class.
+2002	Couldn't load the class: {0}
+2003	No students are enrolled in this class yet.
+2004	({0} late)
+2005	Not marked
+2006	Last saved by {0}.
+2007	Not saved yet for this day.
+2008	st-{0}
+2009	out {0}
+2010	9989; Gate in {0}{1}
+2011	9711; Not scanned at gate
+2012	Attendance for {0}
+2013	Register saved
+2014	On roll
+2015	Came through gate
+2016	Present{0}
+2017	{0}. Students scanned in at the gate are marked present for you. {1}
+2018	Mark unmarked present
+2019	Mark unmarked absent
+2020	8635; Refresh gate scans
+2021	class_id,member_id,reg_date
+2022	Couldn't save the register: {0}
+2023	ADVANCED
+2024	PROFICIENT
+2025	APPROACHING PROFICIENCY
+2026	DEVELOPING
+2027	BEGINNING
+2028	E-mail: {0}
+2029	PHOTO
+2030	Subject GPA
+2031	No scores have been entered for this term yet.
+2032	OUT OF
+2033	Final GPA
+2034	Average Score
+2035	Child Progress (Total Raw Score)
+2036	Conduct
+2037	Interest
+2038	Head Teacher's Comment
+2039	Grading: Letter grade + GPA. 3.5–4.0 Advanced · 3.0 Proficient · 2.0–2.9 Approaching proficiency · 1.0–1.9 Developing · below 1.0 Beginning.
+2040	Grading: WAEC. A1 80–100 Excellent · B2 70–79 Very Good · B3 60–69 Good · C4 55–59 · C5 50–54 · C6 45–49 Credit · D7 40–44 · E8 35–39 Pass · F9 below 35 Fail.
+2041	Position: by total marks of all subjects in the class this term, highest first. Students with equal totals share a position.
+2042	STUDENT REPORT
+2043	Vacation Date
+2044	Re-opens
+2045	Class Size
+2046	Subject / Course
+2047	Class Score {0}%
+2048	Exams Score {0}%
+2049	Total Score 100%
+2050	Total Raw Score
+2051	Class Teacher's Comment
+2052	{0} · School management by NYANSATEK
+2053	ATTENDANCE
+2054	{0} OUT OF {1}
+2055	TOTAL RAW SCORE
+2056	FINAL GPA
+2057	AVERAGE SCORE
+2058	POSITION
+2059	CLASS TEACHER'S COMMENT
+2060	HEAD TEACHER'S COMMENT
+2061	Class teacher: {0}
+2062	Grading: Letter grade + GPA. 3.5-4.0 Advanced | 3.0 Proficient | 2.0-2.9 Approaching proficiency | 1.0-1.9 Developing | below 1.0 Beginning.
+2063	Grading: WAEC. A1 80-100 Excellent | B2 70-79 Very Good | B3 60-69 Good | C4 55-59, C5 50-54, C6 45-49 Credit | D7 40-44, E8 35-39 Pass | F9 below 35 Fail.
+2064	Position: by total marks of all subjects in the class this term, highest first; equal totals share a position.
+2065	report-{0}-{1}
+2066	Couldn't make the PDF: {0}
+2067	Choose a term and one of your classes.
+2068	{0} · {1} subject score(s)
+2069	{0} students ·
+2070	published to parents · {0} draft · {1} not started
+2071	Couldn't open the report: {0}
+2072	Published — parents can see and download it
+2073	Draft — parents can't see it yet
+2074	Not saved yet
+2075	Prepared by {0}
+2076	Head teacher's comment
+2077	(admin)
+2078	the gradebook
+2079	Unpublish
+2080	e.g. Very good
+2081	e.g. Reading, football
+2082	How the child did this term and what to work on next
+2083	Grading system
+2084	WAEC (A1 – F9)
+2085	Days present
+2086	Out of (school days)
+2087	Filled in from gate scans and your register ({0} of {1}). Change it if needed.
+2088	Vacation date
+2089	(optional)
+2090	Class teacher's comment
+2091	Subject scores come from {0}; {1} subject(s) recorded for this term.
+2092	Save draft
+2093	This is the report card prepared by the class teacher{0}.
+2094	Days present cannot be more than the number of school days.
+2095	There's no class teacher's comment yet. Publish anyway?
+2096	No subject scores have been entered for this student this term. Publish anyway?
+2097	term_id,member_id
+2098	Couldn't save the report: {0}
+2099	Published. Parents can now see and download this report.
+2100	Unpublished. Parents can no longer see it.
+2101	Draft saved.
+2102	reg-flash {0}
+2103	Choose your class first.
+2104	this class
+2105	is not in {0}. Not marked.
+2106	10060; Unknown ID
+2107	is already marked {0}.
+2108	marked {0}.
+2109	Couldn't save: {0}
+2110	This browser cannot use the camera. Type or scan the ID instead.
+2111	9632; Stop camera
+2112	Couldn't open the camera: {0}
+2113	128247; Scan with camera
+2114	The "To" date is before the "From" date.
+2115	No classes set up yet.
+2116	No class teacher
+2117	{0} late
+2118	{0} not marked ·
+2119	{0} day(s) ·
+2120	{0} present
+2121	{0} absent
+2122	{0}{1}% attendance · by {2}
+2123	in this period
+2124	Register not taken{0} · {1} on roll · {2} gate scan(s)
+2125	{0} · register taken in
+2126	No students enrolled.
+2127	128190; PDF
+2128	Class attendance — {0}
+2129	{0} · Class teacher: {1}
+2130	attendance-{0}-{1}
+2131	Reminder: 7 days before
+2132	Reminder: 3 days before
+2133	Reminder: due today
+2134	Reminder: 1 day overdue
+2135	Reminder: 7 days overdue
+2136	MoMo (automatic)
+2137	Card (automatic)
+2138	Paused
+2139	No renewal date
+2140	{0} day{1} overdue
+2141	Due today
+2142	{0} day{1} left
+2143	No valid phone number
+2144	Invalid number
+2145	No number
+2146	Manual
+2147	Paid until for {0}
+2148	Select {0}
+2149	No tenants match this filter.
+2150	(skipped: switched off)
+2151	{0} sent{1}
+2152	Last run: {0}{1}
+2153	Not run yet. The first automatic run is at 9:00 tomorrow.
+2154	no valid number
+2155	(when switched on)
+2156	Send these {0} reminder{1} now
+2157	Otherwise they go out automatically at 9:00{0}.
+2158	No reminders are due today.
+2159	Sent
+2160	Failed
+2161	Nothing sent yet.
+2162	your renewal date
+2163	contains special characters (e.g. ₵), so each text holds only 70
+2164	{0} characters · {1} text{2} each{3}
+2165	tenant{0} selected ·
+2166	text{0} in total
+2167	Select tenants in the table above
+2168	Preview for {0}
+2169	Send to {0} tenant{1}
+2170	Send to selected tenants
+2171	Could not load tenants: {0}
+2172	Send today's renewal reminders now ({0} text{1})? Each reminder is only ever sent once, so the 9:00 run won't repeat them.
+2173	{0} failed (see Sent messages)
+2174	{0} already sent earlier
+2175	Reminders: {0} sent{1}{2}.
+2176	({0} text{1})
+2177	Send this message to {0} tenant{1}{2}? Texts are charged on the NYANSATEK Hubtel account.
+2178	{0} sent{1}.
+2179	Hi {name}, a reminder that your {0} plan renews on {date}. Renew in Billing to keep your account active. Thank you!
+2180	Hi {name}, NYANSATEK will carry out maintenance tonight from 10pm to 11pm. The app may be briefly unavailable. Thank you for your patience.
+2181	Hi {name}, thank you for choosing NYANSATEK. If you need help at any time, contact NYANSATEK support.
+2182	you@example.com
+2183	Click to sync now
+2184	Waiting for scan
+2185	Or type ID code manually
+2186	Auto-generated on save (e.g. OIS_S_0001)
+2187	e.g. JHS 2A or Finance
+2188	Filter by name
+2189	Type student name or code
+2190	e.g. Term 1 — 2026
+2191	Type member name
+2192	e.g. Term 1
+2193	e.g. JHS 2A
+2194	e.g. Mathematics
+2195	Type student name
+2196	e.g. Bus 3 or Spintex Route
+2197	e.g. Kwame Owusu
+2198	staff@example.com
+2199	Search student by name or code
+2200	e.g. Dear Parent, Term 1 results are ready. Please visit school to collect report cards.
+2201	e.g. Mary Asante
+2202	teacher@example.com
+2203	Scan or type a student ID
+2204	Scan or type a student ID, then Enter
+2205	Mark scanned students as
+2206	Select all shown
+2207	Type your message. {name} becomes the tenant
+2208	NYANSATEK School Management System
+2209	Processing
+2210	NYANSATEK School Management System: gate scanning with parent SMS, class registers, fees, report cards and a parent portal.
+2211	School Management System
+2212	by NYANSATEK
+2213	Sign in to your institution
+2214	Set Your Password
+2215	First login — choose a private password.
+2216	New Password (min 8 chars)
+2217	Confirm Password
+2218	Save & Continue
+2219	Account Suspended
+2220	Your subscription needs to be renewed to continue.
+2221	If you believe this is a mistake, contact support at 0536 340 578.
+2222	Please contact the school administrator to reactivate this account before you can sign in.
+2223	9888; OFFLINE
+2224	0 pending sync
+2225	8680; ENTRY
+2226	8678; EXIT
+2227	128118; PICKUP
+2228	Scan ID card or QR code
+2229	No scans yet today.
+2230	Reason
+2231	Notification
+2232	Resetting in
+2233	128118; STUDENT PICKUP
+2234	Verify the person collecting this student against the photos below. Only confirm if there is a clear match.
+2235	10060; Deny / No Match
+2236	Bus Scanning
+2237	8680; BOARDING
+2238	8678; DROP-OFF
+2239	Point the camera at the student's ID card QR code
+2240	Institution Management
+2241	128101; Members
+2242	128196; Student Profile
+2243	128197; Fee Terms
+2244	128176; Fee Payments
+2245	128202; Attendance Report
+2246	9989; Class Attendance
+2247	128241; Notifications
+2248	128197; Acad. Terms
+2249	127979; Classes
+2250	128652; Buses
+2251	128737; Staff
+2252	9878; Grading Setup
+2253	128221; Gradebook
+2254	128203; Report Cards
+2255	128196; Reports
+2256	128241; Bulk SMS
+2257	128118; Pickups
+2258	128104;&#8205;&#127979; Teachers
+2259	Register New Member
+2260	Class / Department
+2261	Male
+2262	Female
+2263	Guardian / Emergency Contact Name
+2264	Guardian / Emergency Phone
+2265	Second Guardian Name (optional)
+2266	Second Guardian Phone (optional)
+2267	Registered Members
+2268	Search Student
+2269	Search and select a student above to view their full profile.
+2270	Controls whether an outstanding balance actually blocks entry at the Gate or on a Bus scan. Both default to 0 — deny on any balance, from day one of the term — until set otherwise.
+2271	Denial Threshold (GH&#8373;)
+2272	Balance must exceed this to be denied — e.g. set to 20 to ignore small stray balances.
+2273	Grace Period (days)
+2274	No one is denied for unpaid fees until this many days after the fee term's start date.
+2275	Save Gate Fee Policy
+2276	Add Fee Term
+2277	Set a different amount per class each term, or leave Class as "All Classes" for a default rate that applies to any class without its own override.
+2278	Term Name
+2279	Amount (GH&#8373;)
+2280	Start Date
+2281	End Date
+2282	Mark as current active term
+2283	Save Fee Term
+2284	Record Fee Payment
+2285	Search Member
+2286	Amount Paid (GH&#8373;)
+2287	Cash
+2288	Bank Transfer
+2289	Cheque
+2290	Receipt Ref
+2291	Record Payment
+2292	Recent Payments
+2293	Refresh
+2294	Click Refresh to load.
+2295	Generate
+2296	Select dates and click Generate.
+2297	Add Academic Term
+2298	Academic Year
+2299	Save Term
+2300	Academic Terms
+2301	Create Class
+2302	Class Name
+2303	Nursery
+2304	KG
+2305	JHS
+2306	SHS
+2307	Add Subject to Class
+2308	Select Class
+2309	Subject Name
+2310	Add Subject
+2311	Enroll Student into Class
+2312	Select Term (optional)
+2313	Enroll Student
+2314	Select a class above to see its subjects.
+2315	Add Bus / Route
+2316	Staff scanning students onto a bus will pick from this list — no student-to-bus assignment yet, any active bus can be used to scan any student. "Driver Name" is just a label here, not a login — create an actual account for the driver under the Staff tab.
+2317	Bus / Route Name
+2318	Driver Name (optional)
+2319	Create Bus
+2320	Staff accounts can use both Gate and Bus scanning — there's no separate role for each, so any staff member can cover for another if someone's absent. Every scan they perform is stamped with their name.
+2321	A temporary password will be shown once — the staff member must change it on first login.
+2322	New Login
+2323	Fill in the form and click Create Staff Account.
+2324	Staff Accounts
+2325	Deactivating blocks their login immediately. It does not delete their record — past scans still show their name.
+2326	This sets school-wide grading policy — actual score entry happens in the Gradebook (this tab) and each teacher's own My Scores view.
+2327	Weights & Scale
+2328	Continuous Assessment + Exam must add up to 100%.
+2329	Continuous Assessment Weight (%)
+2330	Exam Weight (%)
+2331	Grading Scale
+2332	Letter Grade + GPA
+2333	Save Grading Settings
+2334	CA Components
+2335	What teachers enter per student — e.g. Mid Test, Class Work, Homework, Group Work. Their max points don't need to total 100; they're automatically scaled to the CA weight on the left.
+2336	Add Component
+2337	Letter Grade / GPA Bands
+2338	Score ranges are inclusive (e.g. 90 to 100). Make sure ranges don't overlap and cover the full 0–100 range.
+2339	Add Band
+2340	Load Scores
+2341	Select term, class and subject above.
+2342	Each class teacher marks their own register (by scanning ID cards or by hand). The gate shows who entered the school; this shows who was in each class.
+2343	Choose dates, then tap Show.
+2344	Select term and class, then click Generate.
+2345	9888; One-Time ID Renumbering
+2346	Reassigns
+2347	existing student, teacher, and pickup person to a fresh, consistent
+2348	{PREFIX}_S/T/P_0001
+2349	style ID, in the order they were registered. Use this once, before you start printing ID cards — it will change any codes already recorded elsewhere (gate scan sheets, exported lists, etc.), so don't run it after cards are in circulation.
+2350	Renumber Everyone Now
+2351	Pick a report below, choose the options, then generate a downloadable PDF.
+2352	127942; Class Performance Ranking
+2353	128196; Roster (Alphabetical)
+2354	Roster Type
+2355	Students (by class)
+2356	Teachers (all)
+2357	Authorized Pickup Persons (all)
+2358	Choose a roster type, then click Generate.
+2359	128176; Fee Defaulters & SMS Reminder
+2360	Class (optional)
+2361	Untick anyone you don't want to include before sending or downloading.
+2362	Select a fee term, then click Generate.
+2363	Send Bulk SMS to Parents
+2364	Filter by Class (optional)
+2365	9888; SMS will be sent to all guardians who have a phone number on file.
+2366	Send to All Parents
+2367	Add Authorized Pickup Person
+2368	Photo of pickup person (for ID verification)
+2369	Uncle
+2370	Aunt
+2371	Grandparent
+2372	Elder Sibling
+2373	Authorized Persons for Selected Student
+2374	Search and select a student on the left to see their authorized pickup persons.
+2375	Date of Birth
+2376	A temporary password will be shown once — the teacher must change it on first login.
+2377	Fill in the form and click Create Teacher.
+2378	Deactivating blocks their login immediately and removes them from "assign subject / class teacher" pickers. It does not delete their record — past scores, attendance entries, and assignments still show their name.
+2379	Assign Subject
+2380	Current Assignments
+2381	Select Teacher
+2382	Save Teacher Profile
+2383	Billing & Subscription
+2384	Only your assigned classes and subjects are shown below.
+2385	Your Class
+2386	Select your term, class and subject above.
+2387	Class Register
+2388	Take your class register by scanning each student's ID card or by marking them below. Only students in the chosen class can be marked; the gate is for the whole school.
+2389	Mark as present
+2390	Mark as late
+2391	Choose your class to see the register.
+2392	Fill a report card for each student. Scores come from
+2393	When you publish a card, the parent can download it as a PDF and the school admin sees it too.
+2394	Choose a term and your class.
+2395	Child
+2396	Loading --
+2397	No children are linked to your account yet. Please contact the school office.
+2398	Prospectus & Events
+2399	Prospectus, Events & Messages
+2400	This section is coming soon. Once available you'll be able to view the school prospectus, upcoming events, and message your child's teachers here.
+2401	Automatic renewal reminders
+2402	Sent from
+2403	at 9:00 every morning, at most one text per tenant per day, never the same reminder twice
+2404	7 days
+2405	3 days
+2406	before the renewal date,
+2407	on the day
+2408	1 day
+2409	after if it is still unpaid. The wording matches how each tenant pays (MoMo prompt, card, or renew in Billing).
+2410	Tenants
+2411	Due in 14 days
+2412	Overdue or paused
+2413	Tenant
+2414	Pays by
+2415	Paid until
+2416	Phone numbers come from the tenant's contact number, then its admin's phone, then its MoMo number. Tenants who are billed automatically get their renewal date from payments; for the rest you can set it here so reminders go out.
+2417	Send a message
+2418	Start from
+2419	Renewal reminder
+2420	Service notice
+2421	Sent messages
+2422	When
+2423	Registered Institutions
+2424	Attendance Overview — Any Institution
+2425	Select an institution and date range.
+2426	Powered by
+2427	128248; Capture
+2428	Report card
+2429	NYANSATEK Employee Management System
+2430	NYANSATEK EMS
+2431	Monthly
+2432	Yearly
+2433	Could not load the app library. Check your internet connection and reload the page.
+2434	Full-time
+2435	Part-time
+2436	Contract
+2437	Casual
+2438	Intern
+2439	Volunteer
+2440	On leave
+2441	Suspended
+2442	Resigned
+2443	Terminated
+2444	Retired
+2445	Permanent
+2446	Fixed-term
+2447	Probation
+2448	Internship
+2449	Expired
+2450	Weekly
+2451	Daily
+2452	Hourly
+2453	Certificate
+2454	ID document
+2455	CV or résumé
+2456	Appraisal
+2457	Disciplinary
+2458	Full access to HR data, team and settings.
+2459	Manages employees, contracts and documents.
+2460	Can view pay and personal details, but cannot edit.
+2461	Sees their own record, and their team if they manage people.
+2462	Education
+2463	Healthcare
+2464	Retail
+2465	Finance
+2466	Technology
+2467	Manufacturing
+2468	Hospitality
+2469	Construction
+2470	Non-profit
+2471	Government
+2472	Single
+2473	Married
+2474	Divorced
+2475	Widowed
+2476	Personal details
+2477	Document
+2478	Department
+2479	Team member
+2480	Invitation
+2481	Organization
+2482	Added
+2483	Changed
+2484	Removed
+2485	Employee Management System
+2486	Something went wrong.
+2487	You don't have permission to do that.
+2488	That employee number is already in use.
+2489	This employee already has an active contract. End it first, or save this one as a draft.
+2490	That email already has a pending invitation.
+2491	A department with that name already exists.
+2492	A position with that title already exists.
+2493	The exit date must be on or after the hire date.
+2494	The end date must be on or after the start date.
+2495	A course with that title already exists.
+2496	A review cycle with that name already exists.
+2497	The period must end on or after it starts.
+2498	Progress must be between 0 and 100.
+2499	This person has already applied for this job.
+2500	This job has applicants, so it cannot be deleted. Close it instead.
+2501	An earning can be a fixed amount or a percentage of basic pay.
+2502	That pay item is already assigned to this person.
+2503	A pay item with that name already exists.
+2504	The upper limit must be higher than the lower limit.
+2505	The period must end on or after it starts, and be no longer than three months.
+2506	This employee has payslips, so they cannot be deleted. Mark them as left instead.
+2507	This leave type already has requests. Mark it as not available instead of deleting it.
+2508	Can't reach the server. Check your internet connection and try again.
+2509	Every employee file, in order.
+2510	Personal details and salaries stay private to HR and payroll. Managers see only their team.
+2511	Contracts and documents in one place, with alerts before they expire.
+2512	Invite colleagues with the right access, and see who changed what.
+2513	assets/ems-reel{0}
+2514	Use the organization code, staff ID and password you were given.
+2515	Welcome back. Enter your details to open your workspace.
+2516	Organization code
+2517	Forgot your password? Ask HR to reset it.
+2518	Forgot your password?
+2519	Invited? Create your account
+2520	New organization?
+2521	See plans and buy
+2522	Your name
+2523	Work email
+2524	At least 8 characters.
+2525	Create your account
+2526	For people who have been invited to an organization. Use the email address your invitation was sent to.
+2527	Create account
+2528	Already registered?
+2529	Enter your email and we will send you a link to choose a new password.
+2530	Repeat new password
+2531	Choose a new password
+2532	Enter a new password for your account.
+2533	Save password
+2534	Choose your own password
+2535	You signed in with a temporary password. Choose a new one that only you know.
+2536	Save password and continue
+2537	Check your inbox
+2538	We sent a confirmation link to
+2539	Open it, then come back here and sign in.
+2540	Send the email again
+2541	We couldn't load your workspace
+2542	If you have just set up the database, check that the
+2543	schema is listed under Project Settings > API > Exposed schemas.
+2544	Try again
+2545	Free and open to use
+2546	{0} plan · {1} per {2}
+2547	Ran out on {0}
+2548	in {0} days
+2549	Runs out {0}
+2550	Paid through {0}
+2551	Renew now · {0}
+2552	{0} plan · {1} per {2} · {3}
+2553	MAN-hrms-{0}-{1}
+2554	Payment received. Thank you!
+2555	The {0} plan for this workspace ran out on {1}.
+2556	This workspace is suspended.
+2557	This workspace has been cancelled.
+2558	or email
+2559	Call or WhatsApp NYANSATEK on
+2560	Ask the owner of this workspace to renew it.
+2561	Switch organization
+2562	{0} is locked
+2563	{0} Your data is safe and will be available again once the plan is active.
+2564	You are not in an organization yet
+2565	You are signed in as
+2566	but no organization has added this email.
+2567	Were you invited?
+2568	Ask HR to check the email address on your invitation, then tap Check again.
+2569	Starting a new organization?
+2570	Organizations are set up when you buy {0}.
+2571	Check again
+2572	Company
+2573	People
+2574	Pay
+2575	Growth
+2576	My space
+2577	Help
+2578	Home
+2579	Calls and meetings
+2580	Announcements
+2581	Employees
+2582	My team
+2583	Recruitment
+2584	Departments & positions
+2585	Leave
+2586	Leave & work hours
+2587	Advances and loans
+2588	Gate and cards
+2589	Pay setup
+2590	My profile
+2591	My payslips
+2592	My interviews
+2593	Team & access
+2594	about 3 minutes
+2595	Video guide: how to use NYANSATEK HRMS
+2596	Watch: how to use NYANSATEK HRMS
+2597	Ask your HR team, or call
+2598	On the sign-in screen choose
+2599	and enter the organization code, staff ID and password HR gave you. If you were invited by email, choose
+2600	and use that email address.
+2601	Forgotten your password? With a staff ID, ask HR to reset it. With an email, tap
+2602	on the sign-in screen.
+2603	Asking for leave
+2604	Leave: requests and approvals
+2605	Request leave
+2606	choose the type of leave and the dates, and send it.
+2607	Your request goes to the person who approves your leave. You will see it change to approved or declined on the same screen.
+2608	Requests waiting for a decision show a number beside
+2609	in the menu. Open one to approve or decline it.
+2610	Your leave balance at the top of the screen goes down as leave is approved.
+2611	Leave types, yearly allowances and working hours are set under
+2612	Clocking in and out
+2613	Clock in
+2614	when you start work and
+2615	Clock out
+2616	when you finish.
+2617	Your own attendance record appears on the same screen.
+2618	The same screen shows who is in today.
+2619	Seeing your payslips
+2620	A payslip appears here once payroll for that period has been approved.
+2621	Announcements, documents and calls
+2622	holds news and notices from your organization. A number beside it means there is something you have not read.
+2623	holds company information and shared documents.
+2624	is for video calls and scheduled meetings. A call rings while the other person has the app open.
+2625	Your home screen and profile
+2626	shows your leave, payslips and the latest announcements in one place.
+2627	shows the details HR holds about you. If something is wrong, ask HR to correct it.
+2628	If you do not see your own details yet, ask HR to link your login to your employee record.
+2629	Your own leave, payslips and the latest announcements.
+2630	Headcount and what needs attention across the organization.
+2631	Reports on headcount, leave and payroll cost.
+2632	Video calls, conference calls and scheduled meetings.
+2633	News and notices for everyone.
+2634	Company information and shared documents.
+2635	Every employee file: personal details, job, documents and pay.
+2636	The people who report to you.
+2637	Job postings, applicants and interviews, through to hiring.
+2638	Departments and positions.
+2639	Leave requests, approvals and balances.
+2640	Clocking in and out, and who is in today.
+2641	Leave types, allowances and working hours.
+2642	Salary advances, rent advances and staff loans.
+2643	Gate scanning, ID cards and who is on site.
+2644	Prepare, approve and pay your team.
+2645	The rules payroll follows.
+2646	Goals and reviews.
+2647	Courses, completions and certificate expiry.
+2648	Your own employee record.
+2649	Your own pay statements.
+2650	Interviews you have been asked to take part in.
+2651	Who can sign in, and what each person can do.
+2652	The 100 most recent changes, and who made them.
+2653	Your organization’s details.
+2654	Setting up your organization (do these in order)
+2655	Check your organization’s details.
+2656	Add your departments and positions.
+2657	Add your employees with
+2658	Add employee
+2659	Set leave types, allowances and working hours.
+2660	Set the rules payroll follows.
+2661	Give people their logins with
+2662	Create logins
+2663	Adding employees and keeping their files
+2664	Enter their personal details, department, position and hire date, then save.
+2665	Open an employee to see their whole file. Contracts and documents are kept there, with alerts before they expire.
+2666	Personal details and salaries stay private to HR and payroll. Managers see only their own team.
+2667	Giving people their logins
+2668	to make a login for everyone who does not have one.
+2669	Open an employee’s file and tap
+2670	Create login
+2671	Print login slips
+2672	and hand each person their slip. It carries the organization code, their staff ID and a first password.
+2673	Staff sign in under
+2674	on the sign-in screen and choose their own password the first time.
+2675	To reset a forgotten password, open the employee’s file and tap
+2676	To give someone HR, payroll or admin rights, invite them with their email address under
+2677	and choose their access level.
+2678	Gate scanning and ID cards
+2679	Issue and print an ID card for each employee from this screen.
+2680	At the gate, scan the card to record the person coming in or going out. The screen shows who is on site.
+2681	Running payroll
+2682	First time only: set the rules payroll follows under
+2683	New payroll run
+2684	Calculate payroll
+2685	and check each person’s figures. Tap
+2686	Recalculate
+2687	if you change anything.
+2688	Approve payroll
+2689	Payslips then appear for each employee under
+2690	When the money has gone out, tap
+2691	Mark as paid
+2692	Salary advances and staff loans are recorded under
+2693	Give an advance or loan
+2694	Hiring
+2695	New job posting
+2696	Add each person who applies with
+2697	Add applicant
+2698	When you choose someone, tap
+2699	Hire
+2700	and they become an employee.
+2701	Performance and training
+2702	holds goals and reviews.
+2703	holds courses, who has completed them and when certificates expire. Add one with
+2704	Add course
+2705	and give it to people with
+2706	Assign training
+2707	Seeing who changed what
+2708	lists the 100 most recent changes and who made them.
+2709	Logins
+2710	Payslips
+2711	Everything you need for your own leave, attendance and pay
+2712	Set up your organization and run it day to day
+2713	Tap a heading to open it. The buttons take you straight to the right screen.
+2714	x> waiting
+2715	waiting">
+2716	Open menu
+2717	No employees yet
+2718	Add your first employee to start building your people records.
+2719	No department
+2720	Overdue
+2721	Soon
+2722	Review
+2723	{0} leave request{1} waiting
+2724	Review and decide
+2725	Payroll for {0} is waiting for approval
+2726	Review and approve
+2727	appraisal ready to finalize
+2728	appraisals ready to finalize
+2729	Open Performance
+2730	review to write
+2731	reviews to write
+2732	self review to write
+2733	self reviews to write
+2734	{0} new applicant{1} to review
+2735	Open the recruitment pipeline
+2736	Nothing needs attention right now.
+2737	{0} are in the app but not switched on yet.
+2738	Run
+2739	in the Supabase SQL Editor to add them.
+2740	Leave and attendance
+2741	Payroll and payslips
+2742	Recruitment tools
+2743	Performance and training tools
+2744	Announcements and the company hub
+2745	Gate attendance
+2746	{0} of {1} employees
+2747	Your plan
+2748	{0} of {1} employees used
+2749	No data yet.
+2750	People employed
+2751	On leave now
+2752	Joined in 30 days
+2753	Left in 90 days
+2754	People by department
+2755	Needs attention
+2756	Try a different search or filter.
+2757	Employees you add will appear here.
+2758	No employees found
+2759	Hired
+2760	Export CSV
+2761	Current staff
+2762	Left the organization
+2763	People who report to you
+2764	{0} current
+2765	All departments
+2766	Search by name, number, email or phone
+2767	Search employees
+2768	Your login isn't linked to an employee record yet
+2769	Ask your HR team to link your account, or check back after they have.
+2770	Employee not found
+2771	Back to the list
+2772	Personal
+2773	Contracts
+2774	Documents
+2775	Invite to sign in
+2776	No position set
+2777	Employee number
+2778	Reports to
+2779	Employment type
+2780	Hired on
+2781	Left on
+2782	Reason for leaving
+2783	Sign-in access
+2784	Has a login
+2785	No login yet
+2786	Direct reports
+2787	Add details
+2788	Update my details
+2789	No personal details have been recorded yet.
+2790	Date of birth
+2791	Marital status
+2792	National ID type
+2793	National ID number
+2794	Tax ID number
+2795	Social security number
+2796	Home address
+2797	Emergency contact
+2798	Add contract
+2799	No contracts recorded yet.
+2800	Edit contract
+2801	Delete contract
+2802	Upload document
+2803	No documents uploaded yet.
+2804	HR only
+2805	Delete document
+2806	Download
+2807	Title
+2808	Expires
+2809	Edit employee
+2810	No position
+2811	Not specified
+2812	Hire date
+2813	Exit date
+2814	Working hours
+2815	Organization default
+2816	Social security number (SSNIT)
+2817	Tax ID number (TIN)
+2818	Personal and statutory details
+2819	(optional, can be added later under Personal)
+2820	Changes saved.
+2821	Employee added.
+2822	Emergency contact name
+2823	Emergency contact phone
+2824	Personal details saved.
+2825	Contract type
+2826	Start date
+2827	End date
+2828	Leave empty if open-ended.
+2829	Contract saved.
+2830	Upload
+2831	e.g. Signed employment contract
+2832	Expires on
+2833	File
+2834	Up to 10 MB.
+2835	The employee can see this document
+2836	Document uploaded.
+2837	Edit department
+2838	Delete department
+2839	Edit position
+2840	Delete position
+2841	How your organization is structured
+2842	Add department
+2843	Head
+2844	No departments yet. Add one to group your employees.
+2845	Add position
+2846	No positions yet. Add job titles to assign to employees.
+2847	Departments
+2848	Positions
+2849	Optional short code, such as FIN.
+2850	Head of department
+2851	Not assigned
+2852	Department saved.
+2853	Job title
+2854	Any department
+2855	Description
+2856	Position saved.
+2857	You've been invited to join {0} on {1}. 1. Open {2} 2. Choose "Create an account" (or sign in if you already have one) using this exact email address: {3} 3. Confirm your email if asked. You will be added to {4} automatically. This invitation expires on {5}.
+2858	Couldn't load the team
+2859	Remove member
+2860	Access level
+2861	Copy invitation message
+2862	Cancel invitation
+2863	Who can sign in to this organization, and what they can do
+2864	Invite all by email
+2865	Invite someone
+2866	Access
+2867	Employee record
+2868	No invitations yet.
+2869	People with access
+2870	Invitations
+2871	Invitations are not emailed automatically yet. After inviting someone, copy the message and send it to them. They join as soon as they sign in with the invited email.
+2872	Create invitation
+2873	Email address
+2874	Link to an employee record
+2875	Not linked
+2876	Links their sign-in to an existing employee so they see their own file.
+2877	Invitation ready
+2878	Send this message to
+2879	They will join {0} once they sign in with that email.
+2880	Copy message
+2881	UPDATE
+2882	No visible change
+2883	{0} changed
+2884	{0}: {1} to {2}
+2885	Couldn't load the activity log
+2886	The 100 most recent changes
+2887	No activity yet
+2888	Changes to employees, contracts and access will appear here.
+2889	System
+2890	What
+2891	Details
+2892	Your organization
+2893	Only the owner can change these settings
+2894	Organization name
+2895	Industry
+2896	Time zone
+2897	{0} · {1} per {2}
+2898	Free
+2899	Paid through
+2900	Employee limit
+2901	Unlimited
+2902	Created with the first staff login
+2903	To change your currency or your plan, call NYANSATEK on {0}.
+2904	employees-{0}.csv
+2905	Waiting
+2906	Declined
+2907	Cancelled
+2908	Monday
+2909	Tuesday
+2910	Wednesday
+2911	Thursday
+2912	Friday
+2913	Saturday
+2914	Sunday
+2915	No limit
+2916	{0} taken this year
+2917	days left of {0}
+2918	Nothing to show.
+2919	Approve
+2920	Decline
+2921	to {0}
+2922	Dates
+2923	Days
+2924	Loading your balances
+2925	Waiting for your decision
+2926	You have not requested any leave yet.
+2927	My requests
+2928	Current and upcoming
+2929	Everything
+2930	Everyone's leave
+2931	My team's leave
+2932	No leave to show for this filter.
+2933	Filter leave
+2934	Request time off and manage approvals
+2935	No leave types are set up yet. Ask HR to add them.
+2936	Send request
+2937	Type of leave
+2938	Choose your dates to see how many working days this uses.
+2939	Leave request sent.
+2940	Approve leave
+2941	Decline leave
+2942	Reason given: {0}
+2943	Note to the employee
+2944	Say why the request was declined.
+2945	asked for {0} from {1} to {2} ({3} working days).
+2946	Leave approved.
+2947	Leave declined.
+2948	Adjust leave balance
+2949	Days to add
+2950	Use a negative number to remove days.
+2951	e.g. Carry-over from last year
+2952	Balance adjusted.
+2953	Adjust balance
+2954	No leave types are set up yet.
+2955	No leave recorded yet.
+2956	Leave balances
+2957	Leave history
+2958	Record a day
+2959	Attendance is recorded at the gate
+2960	Scan your card when you arrive and when you leave. Your record appears below.
+2961	Not clocked in
+2962	{0} minutes late
+2963	On time
+2964	In since {0}
+2965	Done for today
+2966	{0} to {1}, {2}
+2967	{0} min late
+2968	Out
+2969	Hours
+2970	Arrival
+2971	No attendance recorded yet.
+2972	My last 30 days
+2973	Late by {0} min
+2974	Day off
+2975	Everyone today
+2976	My team today
+2977	Working days
+2978	Late days
+2979	Minutes late
+2980	No one to report on for these dates.
+2981	Choose a date range and select Show report.
+2982	Attendance report
+2983	Show report
+2984	Your login is not linked to an employee record yet
+2985	Ask HR to link it, then you can clock in here.
+2986	Clock in, and see who is in today
+2987	Save record
+2988	Time in
+2989	Time out
+2990	e.g. Corrected after a power cut
+2991	Attendance saved.
+2992	{0} days a year
+2993	Unpaid
+2994	Edit leave type
+2995	Delete leave type
+2996	Edit holiday
+2997	Delete holiday
+2998	Default
+2999	Edit working hours
+3000	Delete working hours
+3001	{0} min
+3002	Set the rules that leave and attendance follow
+3003	Allowance
+3004	No leave types yet.
+3005	No holidays yet. Holidays are skipped when counting leave days.
+3006	Grace period
+3007	No working hours yet.
+3008	Save weekend days
+3009	Only the owner can change the weekend days.
+3010	Leave types
+3011	Add leave type
+3012	Allowances apply to every employee each calendar year. Use "Adjust balance" on an employee's Leave tab for carry-over or exceptions.
+3013	Public holidays
+3014	Add holiday
+3015	Add working hours
+3016	People who clock in after the start time plus the grace period are marked late. The default applies to everyone unless you choose different hours on an employee's record.
+3017	Weekend days
+3018	Days a year
+3019	Leave empty for no limit.
+3020	Paid leave
+3021	Available for requests
+3022	Leave type saved.
+3023	Holiday saved.
+3024	e.g. Standard day
+3025	End
+3026	Grace period (minutes)
+3027	People arriving within this time after the start are not marked late.
+3028	Use as the default for everyone
+3029	Working hours saved.
+3030	Earning
+3031	Deduction
+3032	Employer contribution
+3033	Fixed amount
+3034	Percent of basic pay
+3035	Percent of gross pay
+3036	{0}% of {1} pay
+3037	Set up your pay items first.
+3038	Add allowances, deductions and your income tax bands so payslips are worked out correctly.
+3039	Go to pay setup
+3040	Prepare, approve and pay your team
+3041	Gross pay
+3042	Net pay
+3043	No payroll runs yet
+3044	Create a run for a pay period, then calculate it.
+3045	Payroll run not found
+3046	Back to payroll
+3047	Reopen
+3048	Print all payslips
+3049	Check the figures, then approve. Approving locks the payroll and lets employees see their payslips.
+3050	Check the figures, then ask an owner or admin to approve.
+3051	Calculate to work out each employee's payslip.
+3052	Approved. Employees can now see their payslips. Mark it as paid once the money has been sent.
+3053	Paid. This payroll is final.
+3054	paid on {0}
+3055	{0} to {1}{2}
+3056	Loading payslips
+3057	Skipped because they have no active monthly contract covering this period
+3058	Calculated for {0} {1}.
+3059	Check deductions
+3060	Gross
+3061	Deductions
+3062	Income tax
+3063	No payslips yet. Select Calculate payroll.
+3064	People paid
+3065	Cost to employer
+3066	Edit payroll run
+3067	Create run
+3068	Period starts
+3069	Period ends
+3070	Pay date
+3071	Optional. Shown on payslips.
+3072	Payroll run created.
+3073	Pay period
+3074	Paid by your employer (not deducted from your pay)
+3075	Payslip for {0}
+3076	Earnings
+3077	Total deductions
+3078	Payslip
+3079	Print or save as PDF
+3080	width=820,height=900
+3081	Allow pop-ups for this site to print.
+3082	Taxable
+3083	Tax-free
+3084	Taken before tax
+3085	Taken after tax
+3086	Assigned people
+3087	Edit pay item
+3088	Delete pay item
+3089	and above
+3090	Edit tax band
+3091	Delete tax band
+3092	The rules payroll follows
+3093	Tax treatment
+3094	Applies to
+3095	No pay items yet. Examples: a transport allowance (earning), a pension contribution (deduction, before tax), an employer pension contribution.
+3096	Tax rate
+3097	No tax bands yet. Payslips will show no income tax until you add them. A band taxes only the slice of monthly taxable income between its From and To.
+3098	Pay items
+3099	Add pay item
+3100	Income tax bands (per month)
+3101	Add band
+3102	How pay is worked out
+3103	Each payslip starts with the basic salary from the employee's active monthly contract. It is pro-rated if they joined or left part-way through the period, and reduced for approved unpaid leave. Earnings are then added and deductions taken off. Income tax is worked out on taxable income (basic pay plus taxable earnings, less any before-tax deductions) using the bands above. Employer contributions are added to your cost but not taken from the employee's pay.
+3104	e.g. Transport allowance
+3105	How it is worked out
+3106	Earnings can be fixed or a percent of basic pay.
+3107	Amount or percentage
+3108	A currency amount for fixed items, a percentage otherwise.
+3109	Only people it is assigned to
+3110	Taxable (for earnings): counts towards taxable income
+3111	Taken before tax (for deductions): lowers taxable income, such as a pension
+3112	Pay item saved.
+3113	Add tax band
+3114	From ({0} a month)
+3115	Leave empty for no upper limit.
+3116	Tax rate (%)
+3117	Tax band saved.
+3118	Pay item
+3119	Remove pay item
+3120	Nothing assigned. Pay items that apply to everyone are added automatically when payroll is calculated. Assign an item here if only some people receive it, or to give this person a personal amount.
+3121	Pay items assigned to this person
+3122	Assign pay item
+3123	Add pay items in Pay setup first.
+3124	Personal amount
+3125	Leave empty to use the standard amount. For percentage items, enter the percentage.
+3126	Pay item assigned.
+3127	Applied
+3128	Screening
+3129	Interview
+3130	Assessment
+3131	Offer
+3132	Rejected
+3133	Withdrawn
+3134	Website
+3135	Referral
+3136	Job board
+3137	Agency
+3138	Walk-in
+3139	Closed
+3140	In person
+3141	Video call
+3142	Scheduled
+3143	Completed
+3144	Strong yes
+3145	Strong no
+3146	Job
+3147	Pipeline
+3148	Job postings
+3149	Interviews
+3150	From job posting to first day
+3151	Rating
+3152	{0} interview{1}
+3153	Move {0} to another stage
+3154	Start with a job posting
+3155	Create a job, then add the people who apply and move them through the stages.
+3156	All jobs
+3157	{0} in the pipeline
+3158	No one here
+3159	Show {0}
+3160	Hired, rejected and withdrawn
+3161	Edit job posting
+3162	Delete job posting
+3163	Filled
+3164	Active applicants
+3165	Closes
+3166	No job postings yet
+3167	Add the roles you are hiring for.
+3168	Applicant
+3169	Interviewer
+3170	No interviews yet
+3171	Open an applicant and select Schedule interview.
+3172	Edit feedback
+3173	Give feedback
+3174	Edit interview
+3175	Cancel interview
+3176	Interviews you have been asked to take part in
+3177	No interviews assigned to you
+3178	Schedule interview
+3179	Reject
+3180	Open employee record
+3181	Applying for
+3182	Stage
+3183	Applied on
+3184	Source
+3185	Expected salary
+3186	Reason for rejection
+3187	Resume
+3188	No interviews yet.
+3189	Not set
+3190	Openings
+3191	Applications close on
+3192	Open jobs accept applicants. A job closes by itself once every opening is filled.
+3193	Requirements
+3194	Job posting saved.
+3195	{0}/candidates/{1}/{2}-{3}
+3196	Create an open job posting first.
+3197	Edit applicant
+3198	How they found you
+3199	1 star
+3200	2 stars
+3201	3 stars
+3202	4 stars
+3203	5 stars
+3204	Not rated
+3205	Replace resume
+3206	Optional. Up to 10 MB.
+3207	Applicant updated.
+3208	Applicant added.
+3209	Reject {0}
+3210	Reject applicant
+3211	Optional. Only your HR team sees this.
+3212	Applicant rejected.
+3213	Schedule interview with {0}
+3214	Not assigned yet
+3215	Interviewers see only their own interviews, not the applicant's file.
+3216	Length (minutes)
+3217	Where or link
+3218	Interview saved.
+3219	Feedback: {0}
+3220	Save feedback
+3221	Score
+3222	1 - Poor
+3223	2 - Below expectations
+3224	3 - Meets expectations
+3225	4 - Strong
+3226	5 - Outstanding
+3227	Recommendation
+3228	Comments
+3229	Strengths, concerns, and anything the hiring team should know.
+3230	Feedback saved.
+3231	Hire {0}
+3232	Hire and create employee
+3233	Leave empty to add a contract later.
+3234	Payroll currently processes monthly contracts.
+3235	This creates an employee record{0} and, if you enter a salary, an active contract. You can change any detail afterwards.
+3236	{0} is now an employee.
+3237	In progress
+3238	Planned
+3239	1 - Needs improvement
+3240	4 - Exceeds expectations
+3241	{0}% complete
+3242	My performance
+3243	Review cycles
+3244	Edit goal
+3245	Delete goal
+3246	Completed{0}
+3247	Ready to finalize
+3248	Goal
+3249	Target date
+3250	Progress
+3251	No goals yet. Add something you want to achieve this year.
+3252	Cycle
+3253	My review
+3254	Manager review
+3255	No review cycle is open for you yet.
+3256	My goals
+3257	Add goal
+3258	My reviews
+3259	Self review
+3260	No reviews to show yet.
+3261	No goals yet.
+3262	Reviews
+3263	Goals
+3264	Set a goal
+3265	Open cycle
+3266	Add new people
+3267	Edit cycle
+3268	Delete cycle
+3269	{0} of {1} completed
+3270	No review cycles yet. Create one, for example "2026 Annual review".
+3271	Opening a cycle creates a review for every current employee. Their manager writes the review, and you finalize it. The employee sees their manager's review only after you finalize.
+3272	New cycle
+3273	Nothing to show
+3274	Ask HR to link your login to an employee record.
+3275	Goals and reviews
+3276	Edit my review
+3277	Write my review
+3278	Edit manager review
+3279	Write manager review
+3280	Finalize
+3281	Acknowledge
+3282	Strengths
+3283	To improve
+3284	Your manager's review will be shared with you once HR finalizes your appraisal.
+3285	Not written yet.
+3286	Final rating
+3287	Not submitted yet.
+3288	Acknowledged
+3289	Submit my review
+3290	How would you rate your performance?
+3291	What went well, what was hard, what you want to do next.
+3292	{0}. Your manager will see this.
+3293	Review submitted.
+3294	Review {0}
+3295	Save review
+3296	Their own rating
+3297	They have not submitted their own review yet.
+3298	What to improve
+3299	Other comments
+3300	The employee sees this only after HR finalizes the appraisal.
+3301	Review saved.
+3302	Finalize {0}
+3303	Finalize appraisal
+3304	the employee rated themselves {0}
+3305	Defaults to the manager's rating. Change it after calibration.
+3306	The manager rated {0} out of 5{1}. Finalizing shares the manager's review with the employee.
+3307	Appraisal finalized.
+3308	Acknowledge your appraisal
+3309	Anything you would like to add?
+3310	Thank you. Acknowledged.
+3311	Review cycle
+3312	Progress (%)
+3313	Goal saved.
+3314	{0} Annual review
+3315	Edit review cycle
+3316	New review cycle
+3317	Self reviews due
+3318	Manager reviews due
+3319	Review cycle saved.
+3320	My training
+3321	Courses
+3322	Mark completed
+3323	Delete training record
+3324	Due
+3325	No training yet
+3326	Courses assigned to you appear here.
+3327	Course
+3328	Up to date
+3329	Missing or expired
+3330	and {0} more
+3331	No one
+3332	Mandatory training
+3333	No training records
+3334	Assign a course to get started.
+3335	Mandatory
+3336	{0} months
+3337	Does not expire
+3338	Edit course
+3339	Delete course
+3340	Length
+3341	Certificate valid for
+3342	No courses yet
+3343	Add the courses your team takes, for example First Aid or Fire Safety.
+3344	Courses, completions and certificate expiry
+3345	Provider
+3346	Length (hours)
+3347	Certificate valid for (months)
+3348	Leave empty if it never expires. Expiry dates are then worked out automatically when someone completes the course.
+3349	Mandatory for everyone
+3350	Course saved.
+3351	Assign
+3352	One-off training (type a title)
+3353	Title for one-off training
+3354	Only needed when no course is chosen.
+3355	Due date
+3356	emp_{0}
+3357	Assigned to {0} {1}.
+3358	Mark completed: {0}
+3359	Completed on
+3360	Certificate expires on
+3361	Leave empty to use the course's validity period, if it has one.
+3362	Certificate file
+3363	Optional. Also added to the employee's documents.
+3364	{0}/training/{1}/{2}-{3}
+3365	{0} certificate
+3366	Training marked as completed.
+3367	Chart
+3368	Under 1 year
+3369	1 to 3 years
+3370	3 to 5 years
+3371	5 to 10 years
+3372	10 years or more
+3373	Staff turnover, last 12 months
+3374	{0} yrs
+3375	Average time with the organization
+3376	{0} in, {1} out
+3377	Last 12 months
+3378	Headcount by month
+3379	Based on hire and exit dates. Employees without a hire date are not counted in this history.
+3380	People joining and leaving
+3381	Left
+3382	People joining and leaving by month
+3383	By department
+3384	By time with the organization
+3385	By employment type
+3386	By gender
+3387	Leave taken in {0}
+3388	{0} days
+3389	No approved leave yet this year.
+3390	{0} working days in total. {1} request{2} waiting for a decision.
+3391	Leave days by month
+3392	Counted in the month the leave starts.
+3393	Choose dates and select Show report.
+3394	No one was late.
+3395	No unexplained absences.
+3396	Attendance rate
+3397	Arrivals that were late
+3398	Days absent without leave
+3399	Days on approved leave
+3400	Attendance rate by department
+3401	Most minutes late
+3402	Most days absent
+3403	Attendance for a period
+3404	Working days exclude weekends and public holidays.
+3405	Cost by payroll run
+3406	5AA7A0
+3407	Payroll cost by run
+3408	Approved payroll runs will appear here.
+3409	Only approved and paid runs are included.
+3410	Totals so far in {0}
+3411	Payroll runs
+3412	Income tax withheld
+3413	Payroll cost
+3414	Applicants by stage
+3415	No applicants yet.
+3416	Open jobs
+3417	Applicants in the pipeline
+3418	People hired
+3419	Average days from application to start
+3420	Final ratings, {0}
+3421	No completed appraisals yet.
+3422	Review progress
+3423	Reviews in this cycle
+3424	Self reviews submitted
+3425	Finalized
+3426	Average final rating
+3427	Mandatory training up to date
+3428	No mandatory courses set up yet.
+3429	Trainings completed, last 12 months
+3430	Certificates expiring within 60 days
+3431	Certificates already expired
+3432	Assigned, not yet completed
+3433	{0}, as of {1}
+3434	News
+3435	Policy
+3436	Urgent
+3437	Handbook
+3438	Form
+3439	unread announcement
+3440	unread announcements
+3441	leave request to decide
+3442	leave requests to decide
+3443	interview to give feedback on
+3444	interviews to give feedback on
+3445	training to complete
+3446	trainings to complete
+3447	certificate expiring soon
+3448	certificates expiring soon
+3449	Read
+3450	I have read and understood this
+3451	Mark as read
+3452	Pinned
+3453	Edit announcement
+3454	Delete announcement
+3455	HR
+3456	{0} of {1} {2}
+3457	No announcements right now.
+3458	See all
+3459	Your attendance is recorded at the gate. Scan your card when you arrive and leave.
+3460	You have not clocked in yet.
+3461	In since
+3462	Done for today: {0} to {1}
+3463	Leave balance
+3464	Latest payslip
+3465	View payslip
+3466	You are all caught up.
+3467	To do
+3468	Upcoming holidays
+3469	Ask HR to link it, then your leave, payslips and details will appear here.
+3470	Mark all as read
+3471	New announcement
+3472	News and notices from your organization
+3473	No announcements yet
+3474	Company news and notices will appear here.
+3475	Who should see it
+3476	Publish on
+3477	A future time schedules it.
+3478	Hide after
+3479	Pin to the top
+3480	Ask people to acknowledge that they have read it
+3481	Announcement saved.
+3482	About us
+3483	Policies and documents
+3484	Staff directory
+3485	Add company information
+3486	About
+3487	Mission
+3488	Values
+3489	Address
+3490	Upcoming public holidays
+3491	Add an introduction, your mission and contact details for your team.
+3492	Your HR team has not added this yet.
+3493	No company information yet
+3494	Add document
+3495	No documents yet
+3496	Handbooks, policies and forms will be listed here.
+3497	Loading directory
+3498	Search by name, job title or department
+3499	Search the directory
+3500	No one matches your search.
+3501	Company information
+3502	Company information saved.
+3503	e.g. Employee handbook 2026
+3504	Optional. Everyone in the organization can download it.
+3505	{0}/company/{1}-{2}
+3506	Document added.
+3507	You can update your contact details here. To change anything else, such as your name, job or pay, ask HR.
+3508	Your details were updated.
+3509	Gross pay so far in {0}
+3510	Income tax paid
+3511	Payslips this year
+3512	Your pay statements appear here once payroll is approved
+3513	No payslips yet
+3514	They will appear here after payroll is approved.
+3515	Everyone with a work email already has a login or a pending invitation.
+3516	Invite all employees
+3517	Create {0} invitation{1}
+3518	This invites
+3519	{0} who have a work email but no login yet. Each is linked to their own employee record, so they see only their own information.
+3520	the work email address we have on file for you
+3521	Invitations ready
+3522	Send this message to each person. They join automatically when they sign in with their work email.
+3523	Recipients
+3524	Copy email list
+3525	Everyone already has a login.
+3526	Create a login for {0}
+3527	Create {0} login{1}
+3528	Each person gets an account with a temporary password. They choose their own password the first time they sign in, and they see only their own information.
+3529	Use their work email as the login where they have one
+3530	Otherwise they sign in with the organization code and a staff ID, which works even without email.
+3531	Organization code: {0} Staff ID: {1}
+3532	{0} Website: {1} {2} Temporary password: {3}
+3533	Login details
+3534	Staff ID or email
+3535	Could not complete
+3536	These passwords are shown only once. Print or copy them now and hand them out privately. Each person must choose a new password when they first sign in.
+3537	Sign in with these details. You will be asked to choose your own password. Keep it private.
+3538	QR / barcode
+3539	RFID card
+3540	Fingerprint or face terminal
+3541	QR
+3542	RFID
+3543	Terminal
+3544	ID card
+3545	Photo: {0}
+3546	Or choose a photo from this device
+3547	A clear, front-facing photo. The guard sees it when the card is scanned.
+3548	Take a photo
+3549	Capture
+3550	Retake
+3551	Photo saved.
+3552	This browser cannot open the camera here. Use "choose a photo" below (on a phone this opens the camera).
+3553	The camera could not be opened. Allow camera access in your browser, or choose a photo instead.
+3554	The camera is still starting. Try again in a second.
+3555	HRMS:{0}
+3556	Select at least one person.
+3557	No. {0}
+3558	People and cards
+3559	Gates and devices
+3560	Scan log
+3561	Gate scanning is switched off. Turn it on under
+3562	when your gate is ready. Staff can keep clocking in from their own portal until then.
+3563	Gate scanning, ID cards and who is on site
+3564	Unknown card
+3565	Accepted
+3566	Repeat
+3567	Refused
+3568	Result
+3569	No one is on site.
+3570	On site now
+3571	Arrivals today
+3572	Departures today
+3573	Refused scans today
+3574	Today's scans
+3575	Updates every 20 seconds
+3576	Remove this card
+3577	No card yet
+3578	Print card
+3579	Issue and print card
+3580	Add ID
+3581	Cards and IDs
+3582	No one matches.
+3583	Search people
+3584	Print cards for selected
+3585	Print cards for everyone without one
+3586	A QR or barcode card is made for each person. RFID tags and fingerprint or face terminal IDs are added with "Add ID". Removing a card stops it working at once.
+3587	Login created
+3588	Create gate login
+3589	Edit gate
+3590	Delete gate
+3591	Terminal key
+3592	Device login
+3593	Last scan
+3594	No gates yet
+3595	Add each entrance where you scan, for example "Main gate".
+3596	Gates
+3597	Import a terminal log
+3598	Add gate
+3599	Setting up a gate
+3600	Add the gate, then select
+3601	and print or note the details.
+3602	On the gate computer or tablet, open this website and sign in with the
+3603	option using those details. The screen becomes the scanning screen.
+3604	Plug in a USB barcode or RFID reader (it works like a keyboard), or use the camera on a tablet.
+3605	For a fingerprint or face terminal: use
+3606	if it can send scans to a web address, or export its log and use
+3607	All scans
+3608	Repeats
+3609	No scans to show.
+3610	Filter scans
+3611	Add a correction
+3612	Every scan is kept exactly as it happened. Corrections are added as new entries with a reason, never by changing an old one. The latest 300 scans are shown.
+3613	Staff clock in on their own portal
+3614	The gate is off.
+3615	At the gate only
+3616	The clock buttons disappear from the staff portal.
+3617	Both
+3618	Staff can scan at the gate or clock in on the portal.
+3619	Ignore a repeat scan within (seconds)
+3620	The same card twice in a moment counts once.
+3621	Longest shift (hours)
+3622	A scan this long after arriving still counts as leaving, so night shifts work.
+3623	How attendance is recorded
+3624	Ways of identifying staff
+3625	QR codes and barcodes (printed ID cards)
+3626	RFID tap cards
+3627	Fingerprint and face terminals
+3628	At the gate
+3629	Show the person's photo so the guard can check it is really them
+3630	Save settings
+3631	e.g. Main gate
+3632	Gate saved.
+3633	Add an ID for {0}
+3634	Card number or ID
+3635	Tap the card on a USB reader or scan the barcode while this box is selected. For a terminal, enter the person's user ID as enrolled on the terminal.
+3636	Label
+3637	Optional, e.g. Blue tag
+3638	ID added.
+3639	Save correction
+3640	Direction
+3641	Arrived
+3642	e.g. Card was lost, guard let them in
+3643	Use this when someone forgot to scan. It is added to the log with your reason.
+3644	Correction added.
+3645	Import
+3646	No particular gate
+3647	Log file (CSV or text)
+3648	Upload the log exported from your fingerprint or face terminal. Each line needs the person's terminal ID and the time, for example
+3649	A third column with "in" or "out" is optional. Times are read in this computer's time zone. Fingerprint and face terminals must be switched on in Settings.
+3650	Imported
+3651	lines: {0} recorded, {1} repeats, {2} not recognised or refused.
+3652	{0}/functions/v1/hrms-gate-scan
+3653	{0} { "token": "{1}", "credential": "
+3654	This key is shown only once. Anyone with it can send scans for this gate. Creating a new key stops the old one working.
+3655	Key
+3656	Send each scan to this address as a POST request with a JSON body
+3657	Copy key
+3658	hrms_gate_queue_{0}
+3659	Starting the gate
+3660	{0} waiting to send
+3661	No scans yet.
+3662	Gate scanning is switched off
+3663	Ask HR to turn it on in Gate and cards, Settings.
+3664	Stop camera
+3665	Use camera
+3666	Sound on
+3667	Sound off
+3668	Scan or type a code, then press Enter
+3669	Ready
+3670	Scan a card, tap a tag, or type a code.
+3671	Automatic
+3672	Scan
+3673	IN
+3674	OUT
+3675	gate-result {0}
+3676	ALREADY SCANNED
+3677	on time
+3678	SAVED
+3679	REFUSED
+3680	Not recognised
+3681	No connection. Saved on this device and will be sent automatically.
+3682	This browser cannot read codes with the camera. Use a USB scanner or type the code.
+3683	The camera could not be started.
+3684	My gate scans
+3685	Incoming
+3686	Conference call
+3687	Incoming call from {0}
+3688	{0} more calling
+3689	{0} is ringing you
+3690	Accept
+3691	The call has ended.
+3692	You are in a call.
+3693	Rejoin
+3694	This browser cannot make calls. Use a recent Chrome, Edge, Firefox or Safari.
+3695	Could not use your microphone. Allow access in the browser and try again.
+3696	No camera found. You are joining with audio only.
+3697	The host muted your microphone.
+3698	Screen sharing is not available in this browser.
+3699	Ringing
+3700	Connecting
+3701	Can't connect. Your network may block direct calls.
+3702	Still trying to connect. A relay server may be needed.
+3703	(host)
+3704	Mute
+3705	Unmute
+3706	Camera on
+3707	Camera off
+3708	Stop sharing
+3709	Share screen
+3710	Mute everyone
+3711	Add people
+3712	Add people to this call
+3713	Ring them
+3714	Offline
+3715	There is no one else to add.
+3716	Ringing them now.
+3717	Meetings
+3718	Call someone
+3719	History
+3720	Turn them on under
+3721	Ask your administrator to turn them on.
+3722	Calls and meetings are switched off. {0}
+3723	Video calls, conference calls and scheduled meetings
+3724	A department
+3725	Invited people
+3726	Live now, {0} in the room
+3727	Join
+3728	Opens 10 minutes before
+3729	{0} at {1} · {2} min · Host: {3}
+3730	Schedule a meeting
+3731	No meetings coming up
+3732	Meetings scheduled by management will appear here.
+3733	Start a conference call with selected
+3734	Calls between staff are switched off by your administrator.
+3735	No one else to call yet.
+3736	Calls ring while the other person has the app open in their browser. A green "Online" tag means they can be reached right now.
+3737	Outgoing
+3738	Missed
+3739	With
+3740	No calls yet.
+3741	Owners, admins and HR officers only
+3742	Also people who manage a team
+3743	Most people in one call
+3744	Video goes straight between browsers, so 6 or fewer works best.
+3745	Ring for (seconds)
+3746	After this a call counts as missed.
+3747	Switch on calls and meetings
+3748	Who can schedule meetings
+3749	What staff can do
+3750	Staff can call each other
+3751	Staff can start conference calls
+3752	Check the relay server
+3753	Schedule
+3754	e.g. Monthly all-hands
+3755	Starts
+3756	15 minutes
+3757	30 minutes
+3758	45 minutes
+3759	1 hour
+3760	1 hour 30
+3761	2 hours
+3762	Who is invited
+3763	Chosen people
+3764	Department (if a department)
+3765	People (if chosen people)
+3766	Meeting scheduled.
+3767	Salary advance
+3768	Rent advance
+3769	Staff loan
+3770	Other advance
+3771	National ID card (for example Ghana Card)
+3772	Driver's licence
+3773	Voter ID
+3774	Residence permit
+3775	SSNIT (employee 5.5%)
+3776	SSNIT (employer 13%)
+3777	Basic salary.
+3778	{0} of {1} people have an active monthly contract with a basic salary. These people will be
+3779	in payroll until they do
+3780	Open the person, go to
+3781	add a contract with status
+3782	and their
+3783	Basic salary
+3784	comes from each person's contract: open the person, go to
+3785	and add an
+3786	contract with their
+3787	Statutory deductions.
+3788	Pension and income tax bands are set up.
+3789	No pension (SSNIT) item yet.
+3790	No pension item yet.
+3791	No income tax bands yet.
+3792	Quick setup for Ghana (SSNIT and PAYE)
+3793	Add your country’s pension and income tax rules under Pay items and Tax bands.
+3794	Advances and rent advances
+3795	have their own page
+3796	They are deducted automatically.
+3797	need the database update
+3798	Run it in the SQL Editor to switch them on.
+3799	Payroll setup checklist
+3800	Paid off
+3801	Record repayment
+3802	{0}, given {1}
+3803	from {0}
+3804	Salary advances, rent advances and staff loans
+3805	Advance
+3806	Amount given
+3807	Monthly deduction
+3808	Repaid
+3809	Still owed
+3810	No advances yet
+3811	Record a salary advance, rent advance or loan and it is taken from pay automatically each month until it is repaid.
+3812	Still owed by staff
+3813	The monthly deduction is taken
+3814	after tax
+3815	on each payslip and never takes pay below zero. It is recorded as repaid when you
+3816	the payroll (and taken back if you reopen it). If someone pays back in cash, use "Record repayment". A person can see these deductions on their payslip.
+3817	Optional, e.g. Rent advance (6 months)
+3818	This is the name shown on the payslip.
+3819	Deducted each month
+3820	The last month takes only what is left.
+3821	First deducted in
+3822	Date given
+3823	Advance recorded. It will be deducted from the next payroll you calculate.
+3824	Record a repayment
+3825	Amount repaid
+3826	e.g. Paid in cash
+3827	{0} for {1}. Still owed
+3828	Repayment recorded.
+3829	{0}: history
+3830	How
+3831	Taken from payroll
+3832	Paid back directly
+3833	Nothing has been repaid yet.
+3834	Given {0} on {1}. Still owed
+3835	Copied to the clipboard.
+3836	Could not copy. Select the text and copy it manually.
+3837	Confirmation email sent again.
+3838	Delete this contract? This cannot be undone.
+3839	Contract deleted.
+3840	Delete this document? This cannot be undone.
+3841	Document deleted.
+3842	Delete this department? Its employees will be left without a department.
+3843	Department deleted.
+3844	Delete this position? Its employees will be left without a position.
+3845	Position deleted.
+3846	Cancel this invitation?
+3847	Invitation cancelled.
+3848	Remove this person’s access to the organization?
+3849	Access removed.
+3850	modal-root .overlay
+3851	Access updated.
+3852	Status updated.
+3853	{0}@{1}.staff.hrms
+3854	Those details are not right. Check the organization code, staff ID and password, or ask HR to reset your password.
+3855	Password saved.
+3856	If that email has an account, a reset link is on its way.
+3857	Password updated.
+3858	Settings saved.
+3859	Cancel this leave request?
+3860	Leave cancelled.
+3861	Delete this leave type?
+3862	Leave type deleted.
+3863	Delete this holiday?
+3864	Holiday deleted.
+3865	Delete these working hours? Employees using them will fall back to the default.
+3866	Working hours deleted.
+3867	Clocked in.
+3868	Clocked out.
+3869	attendance-{0}-to-{1}.csv
+3870	{0} working day{1} (weekends and holidays are skipped).
+3871	These dates have no working days.
+3872	wk{0}
+3873	Weekend days saved.
+3874	Delete this draft payroll run and its payslips?
+3875	Payroll run deleted.
+3876	Approve this payroll? It will be locked, and employees will be able to see their payslips.
+3877	Payroll approved.
+3878	Mark this payroll as paid? A paid payroll is final.
+3879	Marked as paid.
+3880	Reopen this payroll? Employees will no longer see these payslips until it is approved again.
+3881	Payroll reopened.
+3882	payroll-{0}.csv
+3883	Net
+3884	Delete this pay item? Past payslips are not affected.
+3885	Pay item deleted.
+3886	Delete this tax band?
+3887	Tax band deleted.
+3888	Remove this pay item from the employee?
+3889	Pay item removed.
+3890	Delete this job posting?
+3891	Job posting deleted.
+3892	Applicant moved back to Applied.
+3893	Delete this applicant and their interviews? This cannot be undone.
+3894	Applicant deleted.
+3895	Cancel this interview?
+3896	Interview cancelled.
+3897	Moved to {0}.
+3898	Cancel this advance? Nothing more will be deducted from pay, and the balance still owed is written off.
+3899	Advance cancelled.
+3900	Add the standard Ghana items? • SSNIT employee 5.5% (taken before tax) • SSNIT employer 13% • The monthly PAYE income tax bands Rates were checked against published GRA and SSNIT figures in 2026, but tax rules change. Please confirm them with GRA, SSNIT or your accountant before your first payroll. SSNIT has a maximum insurable earnings cap that this app does not apply.
+3901	Ghana SSNIT and PAYE items added.
+3902	Tick the people you want to call first.
+3903	Remove this person from the call?
+3904	Cancel this meeting?
+3905	Meeting cancelled.
+3906	Checking
+3907	Calls are not switched on yet. Tick "Switch on calls and meetings", save, then check again.
+3908	A relay server is set up. Calls should connect on most networks.
+3909	Could not check.
+3910	Delete this gate? Its past scans are kept.
+3911	Gate deleted.
+3912	Reset this gate's password? The gate needs the new one to sign in.
+3913	Create a new terminal key for this gate? A previous key stops working.
+3914	scans-{0}.csv
+3915	Remove this card? It stops working immediately.
+3916	Card removed.
+3917	Sign this gate out?
+3918	Reset the password for {0}? Their old password will stop working.
+3919	Thank you.
+3920	Marked as read.
+3921	Delete this announcement?
+3922	Announcement deleted.
+3923	Delete this document?
+3924	Delete this goal?
+3925	Goal deleted.
+3926	Delete this review cycle and all of its appraisals? This cannot be undone.
+3927	Review cycle deleted.
+3928	Cycle is open. {0} new review{1} created.
+3929	Close this cycle? People will no longer be able to submit reviews.
+3930	Review cycle closed.
+3931	Delete this course? Existing training records are kept.
+3932	Course deleted.
+3933	Delete this training record?
+3934	Training record deleted.
+3935	Choose an organization
+3936	Loading your workspace
+3937	You've joined {0}.
+3938	Install NYANSATEK EMS
+3939	button in Safari.

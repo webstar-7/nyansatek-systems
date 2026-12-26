@@ -1,0 +1,57 @@
+Take Photo	Prendre une photo
+Upload Photo	Téléverser une photo
+Class Attendance	Appel en classe
+Edit name	Modifier le nom
+Roster (Alphabetical)	Liste (ordre alphabétique)
+Fee Defaulters & SMS Reminder	Impayés et relance par SMS
+Denial Threshold ({0})	Seuil de refus ({0})
+Amount ({0})	Montant ({0})
+Amount Paid ({0})	Montant payé ({0})
+Email (used to log in)	E-mail (pour se connecter)
+SMS will be sent to all guardians who have a phone number on file.	Le SMS sera envoyé à tous les tuteurs dont le téléphone est enregistré.
+{0} SMS/month	{0} SMS/mois
+Good morning	Bonjour
+Good afternoon	Bon après-midi
+Good evening	Bonsoir
+morning	matin
+afternoon	après-midi
+evening	soir
+every	chaque
+and	et
+once	une fois
+tap	appuyez sur
+, tap	, appuyez sur
+(name, email, phone).	(nom, e-mail, téléphone).
+— write it down and give it to the teacher with their email. They choose their own password at first sign-in.	: notez-le et donnez-le à l’enseignant avec son e-mail. Il choisit son propre mot de passe à la première connexion.
+, pick the teacher, class and subject. Repeat for each subject they teach.	, choisissez l’enseignant, la classe et la matière. Répétez pour chaque matière qu’il enseigne.
+Optionally make them class teacher when creating or editing a class.	Vous pouvez aussi le nommer professeur principal en créant ou en modifiant une classe.
+and search for the child.	et recherchez l’enfant.
+and search for the student.	et recherchez l’élève.
+. The driver name is only a label — create a staff login for the person who scans.	. Le nom du chauffeur n’est qu’une étiquette : créez un identifiant du personnel pour la personne qui scanne.
+, add a fee term with an amount. Leave Class as “All Classes” for a default rate, or add a separate term per class. Tick “current active term”.	, ajoutez un trimestre de frais avec un montant. Laissez la classe sur « Toutes les classes » pour un tarif par défaut, ou ajoutez un trimestre par classe. Cochez « trimestre actif en cours ».
+. Both guardians get a text confirming the amount and the balance left, and the student is allowed through the gate as soon as their balance clears.	. Les deux tuteurs reçoivent un SMS confirmant le montant et le solde restant, et l’élève peut passer le portail dès que son solde est réglé.
+, run	, lancez la
+in Reports so everyone gets a tidy ID. Never run it after cards are handed out — old cards would stop working.	dans Rapports pour que chacun ait un identifiant propre. Ne la lancez jamais après avoir distribué les cartes : les anciennes ne fonctionneraient plus.
+to choose which of these texts your school sends — for example turn off departure texts, or send gate alerts to the first guardian only, to keep SMS costs down. Your texts used this month are shown at the top.	pour choisir lesquels de ces SMS votre école envoie : par exemple, désactivez les SMS de sortie, ou envoyez les alertes du portail au premier tuteur seulement, pour réduire les coûts. Les SMS utilisés ce mois-ci s’affichent en haut.
+; filter by class to reach one class.	; filtrez par classe pour toucher une seule classe.
+Upload your school logo in Settings — it appears on receipts, ID cards and report cards.	Téléversez le logo de votre école dans les Paramètres : il apparaît sur les reçus, les cartes et les bulletins.
+Add the current academic term.	Ajoutez le trimestre en cours.
+Create your classes, then add the subjects for each.	Créez vos classes, puis ajoutez les matières de chacune.
+Create fee terms and save the gate fee policy.	Créez les trimestres de frais et enregistrez la règle d’accès au portail.
+Set up grading: weights, assessment components and grading scale.	Configurez les notes : pondérations, composantes d’évaluation et barème.
+Register your students.	Inscrivez vos élèves.
+Enroll each student into their class.	Affectez chaque élève à sa classe.
+Create teacher accounts and assign their subjects.	Créez les comptes des enseignants et attribuez leurs matières.
+Create staff accounts for the gate and buses.	Créez les comptes du personnel du portail et des bus.
+Add buses, if you run any.	Ajoutez vos bus, si vous en avez.
+Create parent portal accounts from each student’s profile.	Créez les comptes du portail parents depuis la fiche de chaque élève.
+Add authorized pickup persons.	Ajoutez les personnes autorisées à récupérer les enfants.
+Run the one-time ID renumbering, then print ID cards.	Lancez la renumérotation unique des identifiants, puis imprimez les cartes.
+Admin → Fee Payments	Admin → Paiements des frais
+Denial Threshold (	Seuil de refus (
+Amount (	Montant (
+Amount Paid (	Montant payé (
+School Management System	Logiciel de gestion scolaire
+by NYANSATEK	par NYANSATEK
+Register	Appel
+Generated {0}	Généré le {0}

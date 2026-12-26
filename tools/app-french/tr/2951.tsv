@@ -1,0 +1,378 @@
+2951	ex. Report de l’an dernier
+2952	Solde ajusté.
+2953	Ajuster le solde
+2954	Aucun type de congé n’est encore défini.
+2955	Aucun congé enregistré pour l’instant.
+2956	Soldes de congés
+2957	Historique des congés
+2958	Enregistrer une journée
+2959	La présence est enregistrée au portail
+2960	Scannez votre carte en arrivant et en partant. Votre historique s’affiche ci-dessous.
+2961	Pas encore pointé
+2962	{0} minutes de retard
+2963	À l’heure
+2964	Présent depuis {0}
+2965	Journée terminée
+2966	{0} à {1}, {2}
+2967	{0} min de retard
+2968	Sortie
+2969	Heures
+2970	Arrivée
+2971	Aucune présence enregistrée pour l’instant.
+2972	Mes 30 derniers jours
+2973	En retard de {0} min
+2974	Jour de repos
+2975	Tout le monde aujourd’hui
+2976	Mon équipe aujourd’hui
+2977	Jours travaillés
+2978	Jours de retard
+2979	Minutes de retard
+2980	Personne à inclure pour ces dates.
+2981	Choisissez une période et sélectionnez Afficher le rapport.
+2982	Rapport de présences
+2983	Afficher le rapport
+2984	Votre identifiant n’est pas encore lié à une fiche d’employé
+2985	Demandez aux RH de le lier, puis vous pourrez pointer ici.
+2986	Pointez, et voyez qui est présent aujourd’hui
+2987	Enregistrer
+2988	Heure d’arrivée
+2989	Heure de départ
+2990	ex. Corrigé après une coupure de courant
+2991	Présence enregistrée.
+2992	{0} jours par an
+2993	Non payé
+2994	Modifier le type de congé
+2995	Supprimer le type de congé
+2996	Modifier le jour férié
+2997	Supprimer le jour férié
+2998	Par défaut
+2999	Modifier les horaires
+3000	Supprimer les horaires
+3001	{0} min
+3002	Fixez les règles suivies par les congés et la présence
+3003	Droits
+3004	Aucun type de congé pour l’instant.
+3005	Aucun jour férié pour l’instant. Les jours fériés ne sont pas comptés dans les jours de congé.
+3006	Tolérance
+3007	Aucun horaire pour l’instant.
+3008	Enregistrer les jours de week-end
+3009	Seul le propriétaire peut modifier les jours de week-end.
+3010	Types de congés
+3011	Ajouter un type de congé
+3012	Les droits s’appliquent à chaque employé par année civile. Utilisez « Ajuster le solde » dans l’onglet Congés d’un employé pour un report ou une exception.
+3013	Jours fériés
+3014	Ajouter un jour férié
+3015	Ajouter des horaires
+3016	Les personnes qui pointent après l’heure de début plus la tolérance sont marquées en retard. L’horaire par défaut s’applique à tous, sauf si vous choisissez un autre horaire sur la fiche d’un employé.
+3017	Jours de week-end
+3018	Jours par an
+3019	Laissez vide pour aucune limite.
+3020	Congé payé
+3021	Disponible pour les demandes
+3022	Type de congé enregistré.
+3023	Jour férié enregistré.
+3024	ex. Journée normale
+3025	Fin
+3026	Tolérance (minutes)
+3027	Les personnes qui arrivent dans ce délai après le début ne sont pas marquées en retard.
+3028	Utiliser par défaut pour tous
+3029	Horaires enregistrés.
+3030	Gain
+3031	Retenue
+3032	Cotisation patronale
+3033	Montant fixe
+3034	Pourcentage du salaire de base
+3035	Pourcentage du salaire brut
+3036	{0} % du salaire {1}
+3037	Définissez d’abord vos éléments de paie.
+3038	Ajoutez les primes, les retenues et vos tranches d’impôt sur le revenu pour que les bulletins soient calculés correctement.
+3039	Aller aux paramètres de paie
+3040	Préparez, validez et payez votre équipe
+3041	Salaire brut
+3042	Salaire net
+3043	Aucune paie pour l’instant
+3044	Créez une paie pour une période, puis calculez-la.
+3045	Paie introuvable
+3046	Retour à la paie
+3047	Rouvrir
+3048	Imprimer tous les bulletins
+3049	Vérifiez les montants, puis validez. La validation verrouille la paie et permet aux employés de voir leurs bulletins.
+3050	Vérifiez les montants, puis demandez à un propriétaire ou un administrateur de valider.
+3051	Calculez pour établir le bulletin de chaque employé.
+3052	Validée. Les employés peuvent maintenant voir leurs bulletins. Marquez-la comme payée une fois l’argent versé.
+3053	Payée. Cette paie est définitive.
+3054	payée le {0}
+3055	{0} au {1}{2}
+3056	Chargement des bulletins
+3057	Ignorés car sans contrat mensuel actif couvrant cette période
+3058	Calculée pour {0} {1}.
+3059	Vérifier les retenues
+3060	Brut
+3061	Retenues
+3062	Impôt sur le revenu
+3063	Aucun bulletin pour l’instant. Sélectionnez Calculer la paie.
+3064	Personnes payées
+3065	Coût pour l’employeur
+3066	Modifier la paie
+3067	Créer la paie
+3068	Début de la période
+3069	Fin de la période
+3070	Date de paiement
+3071	Facultatif. Affiché sur les bulletins.
+3072	Paie créée.
+3073	Période de paie
+3074	Payé par votre employeur (non retenu sur votre salaire)
+3075	Bulletin de paie de {0}
+3076	Gains
+3077	Total des retenues
+3078	Bulletin de paie
+3079	Imprimer ou enregistrer en PDF
+3081	Autorisez les fenêtres pop-up pour ce site afin d’imprimer.
+3082	Imposable
+3083	Non imposable
+3084	Retenu avant impôt
+3085	Retenu après impôt
+3086	Personnes concernées
+3087	Modifier l’élément de paie
+3088	Supprimer l’élément de paie
+3089	et plus
+3090	Modifier la tranche d’impôt
+3091	Supprimer la tranche d’impôt
+3092	Les règles suivies par la paie
+3093	Traitement fiscal
+3094	S’applique à
+3095	Aucun élément de paie pour l’instant. Exemples : une indemnité de transport (gain), une cotisation retraite (retenue, avant impôt), une cotisation patronale de retraite.
+3096	Taux d’imposition
+3097	Aucune tranche d’impôt pour l’instant. Les bulletins n’afficheront pas d’impôt sur le revenu tant que vous n’en ajoutez pas. Une tranche n’impose que la part du revenu imposable mensuel comprise entre son « De » et son « À ».
+3098	Éléments de paie
+3099	Ajouter un élément de paie
+3100	Tranches d’impôt sur le revenu (par mois)
+3101	Ajouter une tranche
+3102	Comment la paie est calculée
+3103	Chaque bulletin part du salaire de base du contrat mensuel actif de l’employé. Il est proratisé s’il est arrivé ou parti en cours de période, et réduit pour les congés non payés validés. Les gains sont ensuite ajoutés et les retenues déduites. L’impôt sur le revenu est calculé sur le revenu imposable (salaire de base plus gains imposables, moins les retenues avant impôt) selon les tranches ci-dessus. Les cotisations patronales s’ajoutent à votre coût sans être retenues sur le salaire de l’employé.
+3104	ex. Indemnité de transport
+3105	Mode de calcul
+3106	Les gains peuvent être fixes ou un pourcentage du salaire de base.
+3107	Montant ou pourcentage
+3108	Un montant pour les éléments fixes, un pourcentage sinon.
+3109	Seulement les personnes concernées
+3110	Imposable (pour les gains) : compte dans le revenu imposable
+3111	Retenu avant impôt (pour les retenues) : réduit le revenu imposable, comme une cotisation retraite (CNSS/CNPS)
+3112	Élément de paie enregistré.
+3113	Ajouter une tranche d’impôt
+3114	De ({0} par mois)
+3115	Laissez vide pour aucune limite haute.
+3116	Taux d’imposition (%)
+3117	Tranche d’impôt enregistrée.
+3118	Élément de paie
+3119	Retirer l’élément de paie
+3120	Aucune attribution. Les éléments de paie qui s’appliquent à tous sont ajoutés automatiquement au calcul de la paie. Attribuez un élément ici si seules certaines personnes le reçoivent, ou pour donner un montant personnel à cette personne.
+3121	Éléments de paie attribués à cette personne
+3122	Attribuer un élément de paie
+3123	Ajoutez d’abord des éléments dans les paramètres de paie.
+3124	Montant personnel
+3125	Laissez vide pour utiliser le montant standard. Pour les éléments en pourcentage, saisissez le pourcentage.
+3126	Élément de paie attribué.
+3127	Candidature reçue
+3128	Présélection
+3129	Entretien
+3130	Évaluation
+3131	Offre
+3132	Refusé
+3133	Retiré
+3134	Site web
+3135	Recommandation
+3136	Site d’emploi
+3137	Cabinet
+3138	Candidature spontanée
+3139	Clôturé
+3140	En personne
+3141	Appel vidéo
+3142	Planifié
+3143	Terminé
+3144	Oui, sans hésiter
+3145	Non, catégoriquement
+3146	Offre
+3147	Suivi
+3148	Offres d’emploi
+3149	Entretiens
+3150	De l’offre d’emploi au premier jour
+3151	Note
+3152	{0} entretien{1}
+3153	Déplacer {0} vers une autre étape
+3154	Commencez par une offre d’emploi
+3155	Créez une offre, puis ajoutez les candidats et faites-les avancer d’étape en étape.
+3156	Toutes les offres
+3157	{0} en cours
+3158	Personne ici
+3159	Afficher {0}
+3160	Embauchés, refusés et retirés
+3161	Modifier l’offre d’emploi
+3162	Supprimer l’offre d’emploi
+3163	Pourvu
+3164	Candidats actifs
+3165	Clôture
+3166	Aucune offre d’emploi pour l’instant
+3167	Ajoutez les postes pour lesquels vous recrutez.
+3168	Candidat
+3169	Recruteur
+3170	Aucun entretien pour l’instant
+3171	Ouvrez un candidat et sélectionnez Planifier un entretien.
+3172	Modifier l’avis
+3173	Donner un avis
+3174	Modifier l’entretien
+3175	Annuler l’entretien
+3176	Les entretiens auxquels on vous a demandé de participer
+3177	Aucun entretien ne vous est attribué
+3178	Planifier un entretien
+3179	Refuser
+3180	Ouvrir la fiche d’employé
+3181	Candidature pour
+3182	Étape
+3183	Candidature du
+3184	Source
+3185	Salaire souhaité
+3186	Motif du refus
+3187	CV
+3188	Aucun entretien pour l’instant.
+3189	Non défini
+3190	Postes à pourvoir
+3191	Clôture des candidatures le
+3192	Les offres ouvertes acceptent des candidats. Une offre se clôt d’elle-même quand tous les postes sont pourvus.
+3193	Exigences
+3194	Offre d’emploi enregistrée.
+3196	Créez d’abord une offre d’emploi ouverte.
+3197	Modifier le candidat
+3198	Comment il vous a connu
+3199	1 étoile
+3200	2 étoiles
+3201	3 étoiles
+3202	4 étoiles
+3203	5 étoiles
+3204	Non noté
+3205	Remplacer le CV
+3206	Facultatif. Jusqu’à 10 Mo.
+3207	Candidat mis à jour.
+3208	Candidat ajouté.
+3209	Refuser {0}
+3210	Refuser le candidat
+3211	Facultatif. Seule votre équipe RH le voit.
+3212	Candidat refusé.
+3213	Planifier un entretien avec {0}
+3214	Pas encore attribué
+3215	Les recruteurs ne voient que leurs propres entretiens, pas le dossier du candidat.
+3216	Durée (minutes)
+3217	Lieu ou lien
+3218	Entretien enregistré.
+3219	Avis : {0}
+3220	Enregistrer l’avis
+3221	Note
+3222	1 - Faible
+3223	2 - En dessous des attentes
+3224	3 - Conforme aux attentes
+3225	4 - Solide
+3226	5 - Exceptionnel
+3227	Recommandation
+3228	Commentaires
+3229	Points forts, réserves et tout ce que l’équipe de recrutement doit savoir.
+3230	Avis enregistré.
+3231	Embaucher {0}
+3232	Embaucher et créer l’employé
+3233	Laissez vide pour ajouter un contrat plus tard.
+3234	La paie traite actuellement les contrats mensuels.
+3235	Cela crée une fiche d’employé{0} et, si vous saisissez un salaire, un contrat actif. Vous pourrez modifier chaque détail ensuite.
+3236	{0} est maintenant employé.
+3237	En cours
+3238	Prévu
+3239	1 - À améliorer
+3240	4 - Dépasse les attentes
+3241	{0} % réalisé
+3242	Ma performance
+3243	Cycles d’évaluation
+3244	Modifier l’objectif
+3245	Supprimer l’objectif
+3246	Terminé{0}
+3247	Prêt à finaliser
+3248	Objectif
+3249	Date cible
+3250	Progression
+3251	Aucun objectif pour l’instant. Ajoutez quelque chose que vous voulez accomplir cette année.
+3252	Cycle
+3253	Mon évaluation
+3254	Évaluation du responsable
+3255	Aucun cycle d’évaluation n’est encore ouvert pour vous.
+3256	Mes objectifs
+3257	Ajouter un objectif
+3258	Mes évaluations
+3259	Auto-évaluation
+3260	Aucune évaluation à afficher pour l’instant.
+3261	Aucun objectif pour l’instant.
+3262	Évaluations
+3263	Objectifs
+3264	Fixer un objectif
+3265	Ouvrir le cycle
+3266	Ajouter les nouveaux arrivants
+3267	Modifier le cycle
+3268	Supprimer le cycle
+3269	{0} sur {1} terminées
+3270	Aucun cycle d’évaluation pour l’instant. Créez-en un, par exemple « Évaluation annuelle 2026 ».
+3271	Ouvrir un cycle crée une évaluation pour chaque employé actuel. Son responsable rédige l’évaluation, et vous la finalisez. L’employé ne voit l’évaluation de son responsable qu’après finalisation.
+3272	Nouveau cycle
+3273	Rien à afficher
+3274	Demandez aux RH de lier votre identifiant à une fiche d’employé.
+3275	Objectifs et évaluations
+3276	Modifier mon évaluation
+3277	Rédiger mon évaluation
+3278	Modifier l’évaluation du responsable
+3279	Rédiger l’évaluation du responsable
+3280	Finaliser
+3281	Prendre connaissance
+3282	Points forts
+3283	À améliorer
+3284	L’évaluation de votre responsable vous sera communiquée une fois votre évaluation finalisée par les RH.
+3285	Pas encore rédigée.
+3286	Note finale
+3287	Pas encore soumise.
+3288	Pris connaissance
+3289	Soumettre mon évaluation
+3290	Comment évaluez-vous votre performance ?
+3291	Ce qui a bien marché, ce qui a été difficile, ce que vous voulez faire ensuite.
+3292	{0}. Votre responsable verra ceci.
+3293	Évaluation soumise.
+3294	Évaluer {0}
+3295	Enregistrer l’évaluation
+3296	Sa propre note
+3297	Il n’a pas encore soumis son auto-évaluation.
+3298	À améliorer
+3299	Autres commentaires
+3300	L’employé ne voit ceci qu’après finalisation de l’évaluation par les RH.
+3301	Évaluation enregistrée.
+3302	Finaliser {0}
+3303	Finaliser l’évaluation
+3304	l’employé s’est noté {0}
+3305	Reprend par défaut la note du responsable. Modifiez-la après harmonisation.
+3306	Le responsable a noté {0} sur 5{1}. La finalisation communique l’évaluation du responsable à l’employé.
+3307	Évaluation finalisée.
+3308	Prendre connaissance de votre évaluation
+3309	Souhaitez-vous ajouter quelque chose ?
+3310	Merci. Prise de connaissance enregistrée.
+3311	Cycle d’évaluation
+3312	Progression (%)
+3313	Objectif enregistré.
+3314	Évaluation annuelle {0}
+3315	Modifier le cycle d’évaluation
+3316	Nouveau cycle d’évaluation
+3317	Échéance des auto-évaluations
+3318	Échéance des évaluations des responsables
+3319	Cycle d’évaluation enregistré.
+3320	Mes formations
+3321	Formations
+3322	Marquer comme terminée
+3323	Supprimer la formation
+3324	Échéance
+3325	Aucune formation pour l’instant
+3326	Les formations qui vous sont attribuées apparaissent ici.
+3327	Formation
+3328	À jour
+3329	Manquante ou expirée
+3330	et {0} de plus

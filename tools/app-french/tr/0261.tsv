@@ -1,0 +1,287 @@
+261	Saisissez son nom complet, un nom d’utilisateur sans espaces et un mot de passe temporaire d’au moins 8 caractères.
+262	Donnez-lui vous-même le nom d’utilisateur et le mot de passe. Le personnel se connecte avec le nom d’utilisateur et ne voit que
+263	et ce guide.
+264	Quand quelqu’un part, appuyez sur
+265	à côté de son nom. Ses achats passés restent dans vos registres.
+266	Le registre, les bénéfices et les dépenses
+267	Achats (registre complet)
+268	liste chaque achat avec son poids, son carat ou équivalent blade, le peseur et le montant payé.
+269	Envois / Revente
+270	liste l’or que vous avez envoyé et ce qu’il a rapporté.
+271	Rapport de bénéfices
+272	compare ce que vous avez vendu à ce que cela vous a coûté. Appuyez sur
+273	Ajouter une dépense
+274	pour enregistrer des frais comme la sécurité, les frais d’essai, le loyer ou le transport.
+275	Une routine quotidienne simple
+276	Le matin : vérifiez les taux et mettez-les à jour si le marché a bougé.
+277	Enregistrez l’argent reçu avant de commencer à acheter.
+278	Pendant la journée : enregistrez chaque achat au moment où il a lieu et remettez le reçu.
+279	Le soir : comparez le solde de clôture avec l’argent en caisse et consultez la Vue d’ensemble.
+280	Comment utiliser {0}
+281	Tout ce qu’il faut pour mettre en place votre comptoir et le gérer au quotidien. Appuyez sur un titre pour l’ouvrir ; les boutons vous mènent directement au bon écran.
+282	Principal
+283	Se déconnecter
+284	En ligne
+285	Pas de connexion
+286	Une erreur s’est produite
+287	La console d’administration multi-entreprises ne fait pas encore partie de cette application : connectez-vous plutôt avec un compte de comptoir.
+288	Compte suspendu
+289	Votre abonnement doit être renouvelé pour continuer. Contactez {0} au {1}.
+290	Utilisateur
+291	Hors ligne : affichage des dernières données enregistrées sur cet appareil
+293	{0} par
+294	Vos registres sont sauvegardés automatiquement, sur votre propre compte
+295	Le personnel a ses propres identifiants et ses propres accès
+296	Fonctionne sur téléphone, tablette ou l’ordinateur de la boutique
+297	Se connecter
+298	Utilisez le nom de votre entreprise (propriétaire) ou votre nom d’utilisateur (personnel).
+299	Nom de l’entreprise, nom d’utilisateur ou e-mail
+300	Mot de passe
+301	Connexion impossible
+302	Impossible de charger votre compte. Vérifiez votre connexion et réessayez.
+303	sous la table : pureté très faible, vérifiez à nouveau
+304	{0} équiv. lb
+306	(Nouvelle table des carats)
+307	Reçu d’achat d’or — Raffiné{0}
+308	Reçu n°
+309	Date
+310	Pesé par
+311	Poids
+312	Densité
+313	Carat (nouvelle table)
+314	Carat (table)
+315	Poids — Livres
+317	Montant payé
+318	Merci de votre confiance
+319	Reçu d’achat d’or — Box (brut)
+320	Équivalent blade
+321	La densité (issue du test à l’eau) à gauche, le carat correspondant à droite.
+322	Carat
+323	Chaque carat de la table d’origine multiplié par 0,99 (tronqué à 2 décimales). Le
+324	Nouveau carat
+325	à droite est la valeur utilisée pour calculer le prix.
+326	Carat d’origine
+327	Nouveau carat (× 0,99)
+328	Tables des carats de l’or — Royal Ama Yaba Ent.
+329	Table des carats
+330	Nouvelle table des carats
+331	Saisissez un poids supérieur à zéro pour voir le prix
+332	Poids en livres
+333	Indice de carat (grammes ÷ densité)
+334	Carat (table d’origine)
+335	0,99 → Nouveau carat (utilisé pour le prix)
+336	Carat (d’après la table)
+337	Moins de 23 k — coefficient de taux
+338	23 k ou plus
+339	le plein taux du marché s’applique
+340	Taux par livre ajusté
+341	Équivalent blade (grammes ÷ 0,8)
+342	Prix au taux blade
+343	pas de test de carat pour l’or brut (Box)
+344	Raffiné (nouvelle table)
+345	Box
+346	{0} g box
+347	Aucun achat enregistré aujourd’hui.
+348	Total d’or détenu
+349	Caisse restante aujourd’hui
+350	Réf.
+351	Type
+352	Payé
+353	Aucun achat pour l’instant
+354	Acheter de l’or à un vendeur
+355	Achats du jour
+356	Or en stock en ce moment
+357	Saisissez le poids et la densité
+358	Saisissez un poids supérieur à zéro
+360	Acheté de l’or {0} ({1} g) à {2} — payé {3}
+361	Solde d’ouverture
+362	Argent reçu aujourd’hui
+363	Versé aujourd’hui
+364	Solde de clôture (en cours)
+365	Ouverture
+366	Reçu
+367	Versé
+368	Clôture
+369	Aucun mouvement de caisse pour l’instant
+370	Montant
+371	Note
+372	Aucune caisse enregistrée pour l’instant
+373	Argent reçu pour la caisse
+374	L’argent envoyé pour acheter de l’or, généralement le mardi.
+375	Caisse de la semaine
+376	Argent reçu pour la caisse : {0}
+377	Enregistré
+378	Disponible dans ce stock
+379	Recette attendue
+380	À
+381	De
+382	Recette
+383	Aucun envoi enregistré pour l’instant
+384	Aucun changement de taux enregistré
+385	Cours mondial de l’or
+386	{0} / once
+387	Cours mondial de l’or (unité livre)
+388	{0} / lb
+389	Cours mondial de l’or (livre courante de 16 oz)
+391	Cours mondial / gramme
+392	Équivalent mondial / unité livre
+393	Votre taux d’achat comparé à l’équivalent mondial
+394	Flux en direct de l’or et des devises, actualisé à l’ouverture de cette page. Les petits mouvements entre deux actualisations sont une animation, pas de nouvelles cotations.
+395	Flux en direct indisponible pour le moment (vérifiez la connexion ou la configuration du flux de prix) : simulation autour de vos valeurs de référence ci-dessous. Corrigez-les pour qu’elles correspondent au cours réel du jour en attendant.
+396	Deux « livres » différentes affichées volontairement
+397	livre courante de 16 oz
+398	est la livre avoirdupois courante (453,6 g) à laquelle certains clients comparent les cotations internationales.
+399	ex. : Raffinerie de métaux précieux
+400	Or en stock
+401	Total
+402	Les achats d’or raffiné sont déjà en livres ; les achats Box sont convertis à 10 équivalents blade = 1 équivalent livre, pour que tout soit sur la même échelle. Les envois sont rattachés à leur stock, donc la répartition ci-dessus est exacte, pas estimée.
+403	Depuis le stock
+404	Poids à envoyer (équivalent livre)
+405	Vendu à
+406	Référence : cours mondial (USD/once)
+407	Référence : taux USD → {0}
+408	Réinitialiser le flux en direct sur ces références
+409	Envois récents
+410	Seulement {0} d’or {1} en stock
+411	Acheteur
+413	Envoi enregistré
+414	Taux d’achat/revente de l’or mis à jour
+415	Taux enregistrés
+416	Flux en direct réinitialisé sur vos références
+417	Nombre de ventes
+418	Total fourni
+419	Total payé
+420	Nom du vendeur
+421	Téléphone (facultatif)
+422	Registre des transactions d’or
+423	Carat / équiv. blade
+424	nouvelle table
+425	Équivalent livre
+426	Peseur
+427	Taux
+428	Aucun envoi pour l’instant
+429	Coût moyen — Raffiné (par équiv. lb)
+430	Coût moyen — Box (par équiv. lb)
+431	Recettes des envois
+432	Coût de l’or vendu
+433	Marge brute
+434	Charges d’exploitation
+435	Bénéfice net
+436	Stock actuel
+437	Valeur du stock (au coût)
+438	Valeur du stock (au taux de revente)
+439	Gain latent en cas de vente aujourd’hui
+440	Catégorie
+441	Aucune dépense enregistrée
+442	Or encore en stock (pas encore vendu : compté en stock, pas en dépense)
+443	Sécurité
+444	Frais d’essai
+445	Loyer
+446	Transport
+447	Autre
+448	Dépense {0} — {1}
+449	Dépense enregistrée
+450	Acheté cette semaine
+451	{0} achat(s)
+452	Versé aux vendeurs cette semaine
+453	{0} transaction(s)
+454	Caisse restante
+455	à ce jour
+456	Or acheté — 7 derniers jours (équivalent livre)
+461	E-mail ou mot de passe incorrect.
+462	Impossible de joindre le serveur. Vérifiez votre connexion Internet et réessayez.
+463	Se connecter
+464	Chargement
+465	Impossible de charger votre tableau de bord.
+466	Photos d’identité
+467	Photos d’identité au format officiel
+468	Photos en pied
+469	Photos en pied nettes
+470	Montage vidéo
+471	Couper, découper et exporter
+472	Graphisme
+473	Affiches, publications et plus
+474	Création de beats
+475	Composez des morceaux dans le navigateur
+476	PeopleDesk RH
+477	Dossiers partagés de l’équipe
+478	Bannière animée NYANSATEK Resources
+479	La boîte à outils de votre équipe : photo, vidéo, graphisme, musique et RH au même endroit. S’ouvre dans un nouvel onglet.
+480	Ouvrir NYANSATEK Resources
+481	Contenu
+483	À partir du 1er janvier 2027, les commissions d’équipe sont versées chaque mois où vous réalisez vous-même au moins {0} de nouvelles ventes. Vos 10 % personnels sont toujours versés.
+484	Objectif du mois atteint. Vos commissions d’équipe en attente sont débloquées et prêtes à être versées.
+485	{0} en attente
+486	Vendez encore {0} ce mois-ci pour débloquer {1} de commissions d’équipe. Vos 10 % personnels sont toujours versés.
+487	{0} a expiré.
+488	Nouvelles ventes du mois
+489	{0} sur {1}
+490	en attente jusqu’au {0}
+493	Nouveau
+494	Impossible de charger ce membre.
+495	Vous
+496	Niveau {0} de votre équipe
+497	{0} niveaux en dessous de vous
+498	Contact
+499	{0} vente(s) — {1}
+500	Aucune recrue pour l’instant.
+501	C’est le niveau 5, le plus profond sur lequel vous gagnez : les recrues de ce membre ne peuvent pas être ouvertes depuis votre compte.
+502	Inscrit le
+503	Leurs ventes
+504	Valeur des ventes
+505	Recrues
+506	sur 10
+507	Qui il a recruté
+508	Code
+509	Leurs recrues
+510	Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.
+511	Vos recrues
+512	Recrues du niveau {0}
+513	({0} actifs)
+514	Personne pour l’instant : partagez votre lien de recrutement ci-dessus.
+515	Diapositive précédente
+516	Diapositive suivante
+517	Lien de recrutement
+518	Copier
+519	Les clients saisissent votre code
+520	au paiement pour que la vente vous soit attribuée. Les nouveaux commerciaux qui s’inscrivent avec votre lien rejoignent votre équipe.
+521	Formation
+522	La nouvelle structure de commissions
+523	Ce que vous vendez, vos 10 % sur vos propres ventes, comment recruter 10 personnes construit une équipe sur cinq niveaux, et les trois règles à retenir. 2 minutes commentées (en anglais) : activez le son.
+524	Formation · lundi 21 décembre
+525	Vos six premiers mois : le plan M1–M6
+526	Recrutez vos 10, vendez l’équivalent de 1 000 GH₵ au cours de votre M1 et aidez votre équipe à en faire autant, sur cinq niveaux.
+527	Ouvrir le PDF
+528	Télécharger le PDF
+529	Préc.
+530	Suiv. ›
+531	Les diapositives ne s’affichent pas ? Utilisez
+532	la version PDF
+533	Supports marketing
+534	Des affiches et une liste de prix à vos coordonnées
+535	Votre nom, votre téléphone et votre code {0} sont imprimés sur chacun, pour que les clients qui achètent saisissent votre code au paiement. Partagez-les sur WhatsApp ou imprimez-les.
+536	Vidéos pour les réseaux sociaux
+537	Vidéos pour TikTok, Instagram, Facebook et le Statut WhatsApp
+538	Chaque vidéo se termine par « Lien dans la bio ». Mettez votre propre lien dans votre bio : tous ceux qui achètent par ce lien vous sont attribués automatiquement.
+539	Votre lien pour votre bio
+540	Mettez ce lien dans votre bio TikTok, Instagram et Facebook. Pour le Statut WhatsApp, collez-le dans la légende.
+541	Publiez une vidéo tous les jours ou tous les deux jours. Sur TikTok ou Instagram, ajoutez un son tendance et gardez la voix.
+542	Chaque légende ci-dessous se termine déjà par votre lien. Appuyez sur
+543	Copier la légende
+544	et collez-la au moment de publier.
+545	Total gagné
+546	Prêt à verser
+547	Commission d’équipe en attente
+548	De vos ventes
+549	De votre équipe
+550	Taille de l’équipe
+551	Votre équipe par niveau
+552	Niveau
+553	Qui
+554	Votre part de leurs ventes
+555	Commerciaux
+556	Vous avez gagné
+557	Vous gagnez {0} % sur vos propres ventes, et la part ci-dessus sur les ventes de votre équipe, sur les premières ventes et chaque renouvellement.
+558	Historique de vos commissions
+559	Réactiver
+560	Agents
