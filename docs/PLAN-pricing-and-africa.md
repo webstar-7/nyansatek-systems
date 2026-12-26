@@ -88,7 +88,18 @@ Scale the bigger School tiers the same way as in Ghana.
 
 ---
 
-## Phase 3: country and currency inside the apps
+## Phase 3: country and currency inside the apps  ✅ DONE 26 Dec 2026
+
+Done:
+- Each business has a country and currency: `biz_orgs.country/currency` (misc), `organizations.country/currency` (POS and Gold), `institutions.country/currency` (School), all defaulting to GH/GHS. HRMS already had them.
+- The owner or admin changes them in Settings. This goes through the RPCs `biz_set_locale`, `set_org_locale` (POS, Gold) and `set_institution_locale` (School).
+- Money is shown in the business's currency. Supported: GHS, NGN, XOF, XAF, LRD and USD. CFA is shown without decimals.
+- Gold converts the world gold price into the dealership's currency. `world-gold-price` now accepts `{currency}` and returns `usdLocal`.
+- SMS is switched off outside Ghana, both in the apps and on the server (biz-send-sms).
+- HRMS only offers the Ghana SSNIT/PAYE quick setup to organizations in Ghana.
+- NYANSATEK's own plan price stays in GH₵ everywhere.
+
+**For the Phase 2 session:** when a business signs up from Nigeria (or another country), have the provisioners set these columns, e.g. `country:'NG', currency:'NGN'`. Until then, new businesses start as Ghana/cedis and the owner can change it in Settings.
 
 - Add country, currency and a number/date format to each organisation's settings: `biz_orgs` in nyansatek-misc, plus POS, School, Gold and HRMS in their own projects. A new sign-up defaults to the country it bought in.
 - Every money display uses the organisation's currency, via one shared formatter: `cloud.js` for the 8 biz apps (diagnostics is the master copy, so keep all 8 identical), and the equivalent in the older apps.
