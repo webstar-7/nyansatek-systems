@@ -168,7 +168,7 @@ window.NT_FR = {
 "Mark unpaid": "Marquer comme non payé",
 "Marketer": "Commercial",
 "Marketers": "Commerciaux",
-"Marketing materials": "Supports marketing",
+"Marketing materials": "Supports de communication",
 "Meals and laundry added to the bill": "Repas et blanchisserie ajoutés à la note",
 "Member": "Membre",
 "Members": "Membres",

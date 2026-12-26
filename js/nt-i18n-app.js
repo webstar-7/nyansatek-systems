@@ -24,6 +24,15 @@
    Same file in School, Gold, HRMS and Resources (nt-i18n.js) and the Team Portal (js/nt-i18n-app.js): keep them identical.
    ============================================================ */
 (function () {
+
+  // The page is already in French: stop the browser's own translator (Chrome's "always translate French")
+  // from turning it back into rough English on top of ours.
+  function noBrowserTranslate() {
+    document.documentElement.setAttribute("translate", "no");
+    if (!document.querySelector('meta[name="google"][content="notranslate"]')) {
+      var m = document.createElement("meta"); m.name = "google"; m.content = "notranslate"; document.head.appendChild(m);
+    }
+  }
   var KEY = "nt_lang";
   var FR_CODES = { TG: 1, CI: 1, CM: 1 };
   var FR_NAMES = { "togo": "TG", "cote d'ivoire": "CI", "côte d'ivoire": "CI", "côte d’ivoire": "CI", "cote d’ivoire": "CI", "ivory coast": "CI", "cameroon": "CM", "cameroun": "CM" };
@@ -233,7 +242,7 @@
   function translateAll() {
     patchPdf(); setTimeout(patchPdf, 1500); setTimeout(patchPdf, 6000); // jsPDF may load after us
     if (!exact) build();
-    document.documentElement.lang = "fr";
+    document.documentElement.lang = "fr"; noBrowserTranslate();
     var tt = fr(document.title); if (tt) document.title = tt;
     walk(document.body);
     observe();

@@ -12,6 +12,15 @@
    translate a new sentence, add it to js/i18n-fr.js.
    ============================================================ */
 (function () {
+
+  // The page is already in French: stop the browser's own translator (Chrome's "always translate French")
+  // from turning it back into rough English on top of ours.
+  function noBrowserTranslate() {
+    document.documentElement.setAttribute("translate", "no");
+    if (!document.querySelector('meta[name="google"][content="notranslate"]')) {
+      var m = document.createElement("meta"); m.name = "google"; m.content = "notranslate"; document.head.appendChild(m);
+    }
+  }
   var KEY = "nt_lang", FR_COUNTRIES = { TG: 1, CI: 1, CM: 1 };
   var chosen = null; try { chosen = localStorage.getItem(KEY); } catch (e) { /* private mode */ }
   var lang = "en", dict = null, observer = null;
@@ -54,7 +63,7 @@
     while ((n = w.nextNode())) textNode(n);
   }
   function translateAll() {
-    document.documentElement.lang = "fr";
+    document.documentElement.lang = "fr"; noBrowserTranslate();
     var t = fr(document.title); if (t) document.title = t;
     var md = document.querySelector('meta[name="description"]'); if (md) { var d = fr(md.content); if (d) md.content = d; }
     // headlines split over several elements carry their French as a whole in data-fr (word order differs)
