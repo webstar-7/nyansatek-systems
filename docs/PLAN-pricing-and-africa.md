@@ -8,7 +8,9 @@ Marketers report that most lost sales are because the product is "too expensive"
 
 ---
 
-## Phase 1: new Ghana prices and wording
+## Phase 1: new Ghana prices and wording  ✅ DONE 26 Dec 2026
+
+Done: catalog, products.js, every product page, links, platform, portal (flyers, price list, captions), careers, all 12 apps' in-app renewal prices, School SMS allowance, wording, the training deck + portal PDF, the 15 social reels and the 14 scheduled Facebook posts. Robert's decisions: qualification minimum **GH₵100** (not 250), M1 sales target **GH₵1,000** (deck earnings scaled ×0.2). Still showing old figures: the commission video (GH₵5,000 plan, GH₵500 rule): re-render if Robert asks.
 
 ### 1a. Prices (GH₵)
 
