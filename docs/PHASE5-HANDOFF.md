@@ -6,8 +6,8 @@ Phase 5 is split between two sessions so their work never touches the same files
 
 | Work | Session | Repos |
 |---|---|---|
-| The 8 business apps: Accounts, Hotel & Lodge, Pharmacy, Clinic, Diagnostics, Gym, Church & Association, Transport (app screens and their written How to use guides) | **Session A** (the one that wrote this) | `accounts`, `hotel`, `pharmacy`, `clinic`, `diagnostics`, `gym`, `church`, `transport` |
-| POS and Restaurant (app screens, How to use, receipts) | **Session A** | `nyansatek-pos`, `rest` |
+| The 8 business apps: Accounts, Hotel & Lodge, Pharmacy, Clinic, Diagnostics, Gym, Church & Association, Transport (app screens and their written How to use guides) | **Session A** (the one that wrote this) ✅ done | `accounts`, `hotel`, `pharmacy`, `clinic`, `diagnostics`, `gym`, `church`, `transport` |
+| POS and Restaurant (app screens, How to use, receipts) | **Session A** ✅ done | `nyansatek-pos`, `rest` |
 | **School** (app screens, the parent portal, How to use, PDFs and report cards) | **Session B** (the other session) | `nyansatek-attendance` |
 | **Gold** (app screens, How to use, receipts) | **Session B** | `gold` |
 | **HRMS** (app screens, How to use, payslips) | **Session B** | `hrsm` (repo name as it is) |
@@ -54,3 +54,7 @@ Session A doesn't touch `nyansatek-systems` for Phase 5, apart from this file.
   - Marketers there earn in CFA (Phase 4/5).
   - The flyers and price list the portal draws (`mkFlyerSVG`, `mkPriceSVG`) should use the marketer's country prices from `js/products.js` (`priceIn`), and French text.
 - When done, update `docs/PLAN-pricing-and-africa.md` (Phase 5 section).
+
+## Session A's engine, if you want it
+
+The business apps, POS and Restaurant share one engine: `diagnostics/i18n.js` (copy it as `i18n.js`). It reads `window.NT_FR` (text), `window.NT_FR_PATTERNS` (regex) and `window.NT_FR_HTML` (whole sentences with `<b>` or links inside, keyed by their English HTML, with `{btn}` for any button inside). Call `NTI18N.auto(country)` once the country is known, `NTI18N.set('fr'|'en')` from a Language button, and `NTI18N.html(html)` on a printout before printing. Shared patterns (dates, counts, "Expires in N days"…) are in `diagnostics/i18n/patterns.fr.js`.

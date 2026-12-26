@@ -122,7 +122,9 @@ Done 26 Dec:
 - **Marketers** can join from the four countries (regions, districts and counties) with codes like NTG0059, and are paid by transfer.
 - **Website in French**: `js/i18n.js` plus the dictionary `js/i18n-fr.js`. French is automatic for TG/CI/CM visitors, and there's an English · Français switch in the footer. To translate a new English sentence, add it to `js/i18n-fr.js`. Headlines split across elements carry their French in `data-fr`.
 
-Still to do: the 13 apps in French (language follows the business's country, with a switch in Settings), the How to use guides and printables in French, and the Team Portal in French for marketers there.
+- **Apps in French (Session A, done 26 Dec):** the 8 business apps (Accounts, Hotel, Pharmacy, Clinic, Diagnostics, Gym, Church, Transport), plus POS and Restaurant. Screens, receipts and prints, pop-ups and the written How to use guide. Each app has `i18n.js` (the engine, identical everywhere) and `fr.js` (built from that app's `i18n/*.fr.json`). French starts by itself for TG/CI/CM businesses, and there's a Language card in Settings (POS and Restaurant also show it on the How to use page for staff). Whole sentences with bold words are translated together (`i18n/<app>.html.fr.json`) so the French word order is right. Not translated: the narrated guide videos and the sign-in reels, and the NYANSATEK-only admin screens.
+
+Still to do (Session B): School, Gold, HRMS, the Team Portal and Resources in French. Earlier note: the 13 apps in French (language follows the business's country, with a switch in Settings), the How to use guides and printables in French, and the Team Portal in French for marketers there.
 
 - French for Togo, Côte d'Ivoire and Cameroon: website, all apps, How to use guides and printables. Add a language switcher, with French as the default for those countries.
 - Prices in XOF (Togo, Côte d'Ivoire) and XAF (Cameroon). Both are worth the same. Liberia is priced in USD.
