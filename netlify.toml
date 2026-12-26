@@ -39,3 +39,13 @@
   from = "/go"
   to = "/links.html"
   status = 301
+
+# The Tutorials page was removed (26 Dec 2026): each system has its own How to use guide inside it.
+[[redirects]]
+  from = "/tutorials"
+  to = "/platform"
+  status = 301
+[[redirects]]
+  from = "/tutorials.html"
+  to = "/platform"
+  status = 301
