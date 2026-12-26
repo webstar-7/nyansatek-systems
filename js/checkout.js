@@ -23,6 +23,11 @@ const source = ["store", "food"].includes(params.get("source")) ? params.get("so
 
 const product = NYANSATEK_CATALOG[productId];
 const plan = product ? product.plans[planId] : null;
+// The buyer's country (js/country.js: their choice, or where they are). Outside Ghana the price is in
+// their currency, Paystack charges the GH₵ equivalent at today's rate, and only cards work.
+let country = "GH";
+const abroad = () => country !== "GH";
+const payLabel = () => (abroad() ? "Pay by card" : "Pay with Mobile Money or Card");
 
 const els = {
   crumb: document.getElementById("crumb-product"),
@@ -57,7 +62,7 @@ if (!product || !plan) {
   els.sPlan.textContent = plan.label;
   els.sPrice.textContent = formatGHS(plan.price);
   els.sCycle.textContent = plan.cycleLabel;
-  els.total.textContent = formatGHS(plan.price);
+  renderPrice();
   document.title = `Checkout — ${product.name} — NYANSATEK Systems`;
   // Products you sign in to with an email (HRMS): the name is the organization's name, not a login.
   if (product.loginBy === "email") {
@@ -69,6 +74,32 @@ if (!product || !plan) {
     if (emailHint) emailHint.textContent = "You sign in with this email. Your receipt and temporary password go here too.";
   }
 }
+
+function renderPrice() {
+  if (!product || !plan) return;
+  const p = priceIn(productId, planId, country) || { amount: plan.price, symbol: "GH₵" };
+  els.sPrice.textContent = formatMoney(p.amount, p.symbol);
+  els.total.textContent = formatMoney(p.amount, p.symbol);
+  els.payBtn.textContent = payLabel();
+  document.getElementById("phone").placeholder = abroad() ? "0803 000 0000" : "0244 000 000";
+  const note = document.getElementById("fx-note");
+  note.hidden = !abroad();
+  if (!abroad()) return;
+  note.textContent = "Charged in GH₵ at today's rate.";
+  const asked = country;
+  fetch("/.netlify/functions/checkout-quote", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ product: productId, plan: planId, country, preview: true }) })
+    .then((r) => r.json()).then((q) => {
+      if (asked !== country) return;
+      note.textContent = q.ok ? "Charged in GH₵ at today's rate (about " + formatMoney(q.chargePesewas, "GH₵") + ")." : q.error || "Charged in GH₵ at today's rate.";
+    }).catch(() => {});
+}
+document.addEventListener("DOMContentLoaded", () => {
+  if (!window.NTCountry) return;
+  country = NTCountry.get();
+  NTCountry.onChange((c) => { country = c; renderPrice(); });
+  renderPrice();
+});
 
 // Can this product be delivered right now? Asked before any payment is taken (see checkout-ready.js).
 // Only a clear "no" stops the checkout: if the question itself cannot be asked (offline blip, the
@@ -105,27 +136,42 @@ els.form.addEventListener("submit", async function (e) {
   els.payBtn.textContent = "Checking…";
   if (!(await checkoutReady())) {
     els.payBtn.disabled = false;
-    els.payBtn.textContent = "Pay with Mobile Money or Card";
+    els.payBtn.textContent = payLabel();
     showError("We can't take online orders for " + product.name + " right now, so nothing has been charged. Please call or WhatsApp 0536 340 578 and we will set you up.");
     return;
   }
   els.payBtn.textContent = "Opening payment window…";
 
-  // Reference generated client-side for tracking; the backend
-  // re-verifies the actual amount/status with Paystack directly,
-  // so this value is never trusted for the charge itself.
-  const reference = `NYT-${productId}-${Date.now()}`;
+  // The server prices the order (checkout-quote.js) and hands back the reference to pay under; the
+  // backend re-verifies the actual amount with Paystack, against the catalog (Ghana) or the saved quote.
+  let quote;
+  try {
+    const r = await fetch("/.netlify/functions/checkout-quote", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ product: productId, plan: planId, country }) });
+    quote = await r.json();
+  } catch (e) { quote = { ok: false }; }
+  if (!quote.ok) {
+    // Ghana can still pay the catalog price directly if the quote service is unreachable
+    if (abroad()) {
+      els.payBtn.disabled = false; els.payBtn.textContent = payLabel();
+      showError(quote.error || "We couldn't prepare the payment. Nothing has been charged. Please try again.");
+      return;
+    }
+    quote = { reference: `NYT-${productId}-${Date.now()}`, chargePesewas: plan.price };
+  }
+  const reference = quote.reference;
 
   const handler = PaystackPop.setup({
     key: PAYSTACK_PUBLIC_KEY,
     email: email,
-    amount: plan.price, // pesewas
+    amount: quote.chargePesewas, // pesewas
     currency: "GHS",
     ref: reference,
-    channels: ["mobile_money", "card"],
+    channels: abroad() ? ["card"] : ["mobile_money", "card"],
     metadata: {
       product: productId,
       plan: planId,
+      country,
       businessName,
       ownerName,
       phone,
@@ -143,14 +189,14 @@ els.form.addEventListener("submit", async function (e) {
         reference: response.reference,
         product: productId,
         plan: planId,
-        businessName, ownerName, phone, email, location, salesCode, momoProvider, source,
+        businessName, ownerName, phone, email, location, salesCode, momoProvider: abroad() ? "" : momoProvider, source, country,
       };
       sessionStorage.setItem("nyansatek_order", JSON.stringify(payload));
       window.location.href = "success.html?ref=" + encodeURIComponent(response.reference);
     },
     onClose: function () {
       els.payBtn.disabled = false;
-      els.payBtn.textContent = "Pay with Mobile Money or Card";
+      els.payBtn.textContent = payLabel();
       showInfo("Payment window closed. No charge was made — you can try again when ready.");
     },
   });

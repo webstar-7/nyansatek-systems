@@ -63,7 +63,11 @@ Keep:
 
 ---
 
-## Phase 2: country-aware website (Nigeria first)
+## Phase 2: country-aware website (Nigeria first)  ✅ DONE 26 Dec 2026
+
+Done: visitor country from Netlify's `x-country` header (`geo.js`), "Prices for" picker in every page footer (remembered), naira prices on every product page, Platform, links and checkout (`js/country.js` + `data-price` markup), naira price list in `_catalog.js` (`LOCAL_PRICES`, School tiers ₦150,000 x old-tier ratio) mirrored in `js/products.js` (`tools/check-prices.js` checks both). Checkout outside Ghana: card only, "Charged in GH₵ at today's rate (about GH₵X)"; the server saves a quote (`checkout-quote.js`, table `checkout_quotes`) and `verify-and-provision.js` checks the payment against that quote. Daily rate in `fx_rates` (`update-fx-rates.js`, 05:15 UTC, open.er-api.com; checkout refuses to quote on a rate older than 7 days). The country each business bought in is in `tenant_billing` (POS project); MoMo auto-renewals skip foreign businesses, and until Phase 3 an in-app renewal from abroad is accepted if it covers the local price at today's rate (3% leeway). SMS outside Ghana shown as "coming soon, pay as you go"; Nigerian sign-ups get their login by email only. Tests: `node tools/test-countries.js`.
+For Phase 3: the apps should read the business's country from `tenant_billing` (or their own new country column) and renew at the local price via `checkout-quote`.
+
 
 - Detect the visitor's country with Netlify's geo data (`context.geo.country.code` in an Edge Function, or the `x-country` header). Add a manual country picker in the footer and remember the choice.
 - Add per-country price lists to the catalog. The server must check the amount for the buyer's country; the client price must never be trusted.

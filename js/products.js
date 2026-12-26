@@ -151,6 +151,37 @@ const NYANSATEK_CATALOG = {
   }
 };
 
+// Prices outside Ghana, in minor units of the local currency (kobo for NGN). Display only: the server
+// (netlify/functions/_catalog.js LOCAL_PRICES) prices every payment. Keep in sync; tools/check-prices.js checks.
+const NYANSATEK_COUNTRIES = {
+  GH: { name: "Ghana", currency: "GHS", symbol: "GH₵", smsBundled: true },
+  NG: { name: "Nigeria", currency: "NGN", symbol: "₦", smsBundled: false },
+};
+const NG_99 = { standard: 200000, yearly: 1900000 }, NG_199 = { standard: 400000, yearly: 3900000 };
+const NYANSATEK_LOCAL_PRICES = {
+  NG: {
+    pos: NG_99, rest: NG_99, gym: NG_99, church: NG_99, transport: NG_99,
+    accounts: NG_199, hotel: NG_199, pharmacy: NG_199, clinic: NG_199, diagnostics: NG_199, gold: NG_199, hrms: NG_199,
+    school: { monthly: 1500000, yearly_300: 15000000, yearly_500: 24000000, yearly_800: 36000000, yearly_1000: 45000000,
+      yearly_1500: 60000000, yearly_2000: 75000000, yearly_2500: 90000000, yearly_3000: 105000000, yearly_3500: 120000000,
+      yearly_4000: 135000000, yearly_4500: 150000000 },
+  },
+};
+
+// { amount (minor units), currency, symbol } for a product/plan in a country (Ghana if unknown)
+function priceIn(productId, planId, country) {
+  const c = NYANSATEK_COUNTRIES[country] ? country : "GH";
+  const plan = NYANSATEK_CATALOG[productId] && NYANSATEK_CATALOG[productId].plans[planId];
+  if (!plan) return null;
+  if (c === "GH") return { amount: plan.price, currency: "GHS", symbol: "GH₵" };
+  const amount = NYANSATEK_LOCAL_PRICES[c][productId] && NYANSATEK_LOCAL_PRICES[c][productId][planId];
+  return amount ? { amount, currency: NYANSATEK_COUNTRIES[c].currency, symbol: NYANSATEK_COUNTRIES[c].symbol } : null;
+}
+function formatMoney(minor, symbol) {
+  const v = minor / 100;
+  return symbol + v.toLocaleString("en-GB", { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 });
+}
+
 function formatGHS(pesewas) {
   return "GH₵" + (pesewas / 100).toLocaleString("en-GH", { minimumFractionDigits: 0 });
 }

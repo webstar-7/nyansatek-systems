@@ -11,6 +11,10 @@
 [functions."charge-momo-renewals"]
   schedule = "0 6 * * *"
 
+# Refreshes the exchange rates used for prices outside Ghana (fx_rates), once a day.
+[functions."update-fx-rates"]
+  schedule = "15 5 * * *"
+
 [[headers]]
   for = "/*"
   [headers.values]

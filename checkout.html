@@ -58,7 +58,7 @@
         <input type="text" id="ownerName" required placeholder="e.g. Ama Mensah">
       </div>
       <div class="field">
-        <label for="phone">Phone number (MoMo-registered preferred)</label>
+        <label for="phone">Phone number<span data-gh-only> (MoMo-registered preferred)</span></label>
         <input type="tel" id="phone" required placeholder="0244 000 000">
       </div>
     </div>
@@ -74,7 +74,7 @@
       <input type="text" id="location" required placeholder="e.g. Kumasi">
     </div>
 
-    <div class="field">
+    <div class="field" data-gh-only>
       <label for="momoProvider">If paying by Mobile Money — which network?</label>
       <select id="momoProvider">
         <option value="">Not paying by Mobile Money / not sure yet</option>
@@ -95,6 +95,7 @@
       <span style="color:var(--text-dim); font-size:15px;">Total due today</span>
       <span class="amt" id="total-amount">GH₵0</span>
     </div>
+    <div id="fx-note" hidden style="text-align:right;margin:-6px 0 14px;font-size:12.5px;color:var(--text-dim);"></div>
 
     <button type="submit" class="btn btn-gold btn-block" id="pay-btn">
       Pay with Mobile Money or Card
@@ -169,5 +170,6 @@
 <script src="js/products.js"></script>
 <script src="js/checkout.js"></script>
 <script src="js/ref.js"></script>
+<script src="js/country.js"></script>
 </body>
 </html>

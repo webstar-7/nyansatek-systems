@@ -40,7 +40,15 @@ async function processProduct(product, jobsDb) {
   let attempted = 0;
   let failed = 0;
 
+  // Businesses outside Ghana are never charged by Ghana Mobile Money (they pay by card, in their own currency).
+  const ids = (due || []).map((t) => t.id);
+  const { data: foreign } = ids.length
+    ? await jobsDb.from("tenant_billing").select("tenant_id").eq("product", product).neq("country", "GH").in("tenant_id", ids)
+    : { data: [] };
+  const abroad = new Set((foreign || []).map((r) => r.tenant_id));
+
   for (const tenant of due || []) {
+    if (abroad.has(tenant.id)) continue;
     const catalogPlan = CATALOG[product] && CATALOG[product].plans[tenant.plan_key];
     if (!catalogPlan) {
       console.error(`No catalog entry for ${product}/${tenant.plan_key} on tenant ${tenant.id} -- skipping`);

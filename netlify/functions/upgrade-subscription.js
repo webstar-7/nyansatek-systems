@@ -12,6 +12,7 @@
    ============================================================ */
 
 const { CATALOG, isAcceptedPrice } = require("./_catalog");
+const { tenantCountry, foreignMinimum } = require("./_lib/tenant-country");
 const { getSupabaseFor, getJobsClient } = require("./_supabase");
 const { addCycle, createCardSubscription, cancelCardSubscription, generateCommissions } = require("./_lib/billing");
 const { corsHeaders, handlePreflight } = require("./_lib/cors");
@@ -78,7 +79,11 @@ exports.handler = async (event) => {
     const verifyJson = await verifyRes.json();
     const txn = verifyJson.data;
 
-    const isValid = verifyJson.status === true && txn && txn.status === "success" && txn.currency === "GHS" && isAcceptedPrice(tenantProduct, "yearly", txn.amount);
+    const where = await tenantCountry(jobsDb, tenantProduct, tenantId);
+    const foreign = where.country !== "GH" ? await foreignMinimum(jobsDb, tenantProduct, "yearly", where.country) : null;
+    const amountOk = where.country === "GH" ? isAcceptedPrice(tenantProduct, "yearly", txn && txn.amount)
+      : !!(foreign && txn && txn.amount >= foreign.minPesewas);
+    const isValid = verifyJson.status === true && txn && txn.status === "success" && txn.currency === "GHS" && amountOk;
     const paidGHS = isValid ? txn.amount / 100 : yearlyPlan.price / 100;
 
     await jobsDb.from("subscription_renewals").insert({

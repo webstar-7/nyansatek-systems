@@ -105,11 +105,11 @@
 
       <label class="plan-option selected">
         <span class="plan-label"><input type="radio" name="plan" value="standard" checked> Monthly</span>
-        <span class="plan-price">GH₵199/mo</span>
+        <span class="plan-price" data-price="clinic:standard" data-fmt="{p}/mo">GH₵199/mo</span>
       </label>
       <label class="plan-option">
         <span class="plan-label"><input type="radio" name="plan" value="yearly"> Yearly</span>
-        <span class="plan-price">GH₵1,990/yr</span>
+        <span class="plan-price" data-price="clinic:yearly" data-fmt="{p}/yr">GH₵1,990/yr</span>
       </label>
       <p style="font-size:12.5px; color:var(--text-dim); margin:10px 0 0;">
         Every feature and every staff login is included on both plans.
@@ -117,7 +117,7 @@
 
       <a href="checkout.html?product=clinic&plan=standard" class="btn btn-gold btn-block" style="margin-top:14px;" id="clinic-checkout-link">Continue to checkout</a>
       <p style="font-size:12.5px; color:var(--text-faint); margin-top:14px;">
-        No setup fee. You sign in with your email; the login details are sent by SMS and email right after payment.
+        No setup fee. You sign in with your email; the login details are sent by <span data-gh-only>SMS and </span>email right after payment.
       </p>
     </div>
   </div>
@@ -220,5 +220,6 @@
 })();
 </script>
 <script src="js/ref.js"></script>
+<script src="js/country.js"></script>
 </body>
 </html>

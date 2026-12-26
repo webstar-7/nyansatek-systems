@@ -12,6 +12,7 @@
    ============================================================ */
 
 const { CATALOG, isAcceptedPrice } = require("./_catalog");
+const { tenantCountry, foreignMinimum } = require("./_lib/tenant-country");
 const { getSupabaseFor, getJobsClient } = require("./_supabase");
 const { addCycle, generateCommissions } = require("./_lib/billing");
 const { corsHeaders, handlePreflight } = require("./_lib/cors");
@@ -73,7 +74,11 @@ exports.handler = async (event) => {
     const txn = verifyJson.data;
 
     // the current price, or the pre-2027 price during the grace period (an app still cached on an old version)
-    const isValid = verifyJson.status === true && txn && txn.status === "success" && txn.currency === "GHS" && isAcceptedPrice(tenantProduct, tenant.plan_key, txn.amount);
+    const where = await tenantCountry(jobsDb, tenantProduct, tenantId);
+    const foreign = where.country !== "GH" ? await foreignMinimum(jobsDb, tenantProduct, tenant.plan_key, where.country) : null;
+    const amountOk = where.country === "GH" ? isAcceptedPrice(tenantProduct, tenant.plan_key, txn && txn.amount)
+      : !!(foreign && txn && txn.amount >= foreign.minPesewas);
+    const isValid = verifyJson.status === true && txn && txn.status === "success" && txn.currency === "GHS" && amountOk;
     const paidGHS = isValid ? txn.amount / 100 : catalogPlan.price / 100;
 
     await jobsDb.from("subscription_renewals").insert({

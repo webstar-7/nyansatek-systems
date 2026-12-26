@@ -127,6 +127,7 @@ exports.handler = async (event) => {
             order: {
               product: metadata.product,
               plan: metadata.plan,
+              country: metadata.country, // buyers outside Ghana: checked against their saved quote
               businessName: metadata.businessName,
               ownerName: metadata.ownerName,
               phone: metadata.phone,

@@ -203,4 +203,38 @@ function acceptedPrices(product, planKey, now = new Date()) {
 }
 const isAcceptedPrice = (product, planKey, amount) => acceptedPrices(product, planKey).includes(amount);
 
-module.exports = { CATALOG, acceptedPrices, isAcceptedPrice, LEGACY_UNTIL };
+// ---- Countries (docs/PLAN-pricing-and-africa.md, Phase 2) ----
+// Ghana pays the CATALOG prices above in GHS. Other countries see their own prices in their own currency
+// (amounts in minor units: kobo for NGN). Paystack (a Ghanaian account) can only charge GHS, so a
+// foreign price is converted at the stored daily rate when the buyer starts checkout (checkout-quote.js),
+// and the payment is checked against that saved quote.
+// smsBundled: Hubtel only texts Ghana, so outside Ghana texts are not part of the plan.
+const COUNTRIES = {
+  GH: { name: "Ghana", currency: "GHS", symbol: "GH₵", smsBundled: true },
+  NG: { name: "Nigeria", currency: "NGN", symbol: "₦", smsBundled: false },
+};
+const NG_99 = { standard: 200000, yearly: 1900000 };      // ₦2,000 / ₦19,000
+const NG_199 = { standard: 400000, yearly: 3900000 };     // ₦4,000 / ₦39,000
+const LOCAL_PRICES = {
+  NG: {
+    pos: NG_99, rest: NG_99, gym: NG_99, church: NG_99, transport: NG_99,
+    accounts: NG_199, hotel: NG_199, pharmacy: NG_199, clinic: NG_199, diagnostics: NG_199, gold: NG_199, hrms: NG_199,
+    // School: ₦15,000 a month (up to 300); yearly tiers scaled like Ghana's (old tier / old 300-student tier x ₦150,000)
+    school: { monthly: 1500000, yearly_300: 15000000, yearly_500: 24000000, yearly_800: 36000000, yearly_1000: 45000000,
+      yearly_1500: 60000000, yearly_2000: 75000000, yearly_2500: 90000000, yearly_3000: 105000000, yearly_3500: 120000000,
+      yearly_4000: 135000000, yearly_4500: 150000000 },
+  },
+};
+const countryOf = (code) => (COUNTRIES[String(code || "").toUpperCase()] ? String(code).toUpperCase() : "GH");
+
+// The price for a product/plan in a country: { country, currency, amount } (amount in minor units), or null.
+function localPrice(product, planKey, country) {
+  const c = countryOf(country);
+  const plan = CATALOG[product] && CATALOG[product].plans[planKey];
+  if (!plan) return null;
+  if (c === "GH") return { country: "GH", currency: "GHS", amount: plan.price };
+  const amount = LOCAL_PRICES[c] && LOCAL_PRICES[c][product] && LOCAL_PRICES[c][product][planKey];
+  return amount ? { country: c, currency: COUNTRIES[c].currency, amount } : null;
+}
+
+module.exports = { CATALOG, acceptedPrices, isAcceptedPrice, LEGACY_UNTIL, COUNTRIES, LOCAL_PRICES, localPrice, countryOf };

@@ -117,32 +117,32 @@
       <div id="monthly-plan-view">
         <label class="plan-option selected">
           <span class="plan-label">Up to 300 students</span>
-          <span class="plan-price">GH₵199/mo</span>
+          <span class="plan-price" data-price="school:monthly" data-fmt="{p}/mo">GH₵199/mo</span>
         </label>
-        <p style="font-size:12.5px; color:var(--text-dim); margin:10px 0 0;">Includes 3,000 SMS/month.</p>
+        <p style="font-size:12.5px; color:var(--text-dim); margin:10px 0 0;" data-sms-note>Includes 3,000 SMS/month.</p>
       </div>
 
       <div id="yearly-plan-view" style="display:none;">
         <label style="font-size:13px;color:var(--text-dim);display:block;margin-bottom:6px;">How many students?</label>
         <select id="school-tier-select" onchange="updateYearlyTier()" style="width:100%;padding:12px 14px;border-radius:8px;border:1px solid var(--text-faint);background:transparent;color:var(--text);font-size:14px;">
-          <option value="yearly_300">Up to 300 — GH₵1,990/yr</option>
-          <option value="yearly_500">Up to 500 — GH₵3,190/yr</option>
-          <option value="yearly_800">Up to 800 — GH₵4,790/yr</option>
-          <option value="yearly_1000">Up to 1,000 — GH₵5,990/yr</option>
-          <option value="yearly_1500">Up to 1,500 — GH₵7,990/yr</option>
-          <option value="yearly_2000">Up to 2,000 — GH₵9,990/yr</option>
-          <option value="yearly_2500">Up to 2,500 — GH₵11,990/yr</option>
-          <option value="yearly_3000">Up to 3,000 — GH₵13,990/yr</option>
-          <option value="yearly_3500">Up to 3,500 — GH₵15,990/yr</option>
-          <option value="yearly_4000">Up to 4,000 — GH₵17,990/yr</option>
-          <option value="yearly_4500">Up to 4,500 — GH₵19,990/yr</option>
+          <option value="yearly_300" data-price="school:yearly_300" data-fmt="Up to 300 — {p}/yr">Up to 300 — GH₵1,990/yr</option>
+          <option value="yearly_500" data-price="school:yearly_500" data-fmt="Up to 500 — {p}/yr">Up to 500 — GH₵3,190/yr</option>
+          <option value="yearly_800" data-price="school:yearly_800" data-fmt="Up to 800 — {p}/yr">Up to 800 — GH₵4,790/yr</option>
+          <option value="yearly_1000" data-price="school:yearly_1000" data-fmt="Up to 1,000 — {p}/yr">Up to 1,000 — GH₵5,990/yr</option>
+          <option value="yearly_1500" data-price="school:yearly_1500" data-fmt="Up to 1,500 — {p}/yr">Up to 1,500 — GH₵7,990/yr</option>
+          <option value="yearly_2000" data-price="school:yearly_2000" data-fmt="Up to 2,000 — {p}/yr">Up to 2,000 — GH₵9,990/yr</option>
+          <option value="yearly_2500" data-price="school:yearly_2500" data-fmt="Up to 2,500 — {p}/yr">Up to 2,500 — GH₵11,990/yr</option>
+          <option value="yearly_3000" data-price="school:yearly_3000" data-fmt="Up to 3,000 — {p}/yr">Up to 3,000 — GH₵13,990/yr</option>
+          <option value="yearly_3500" data-price="school:yearly_3500" data-fmt="Up to 3,500 — {p}/yr">Up to 3,500 — GH₵15,990/yr</option>
+          <option value="yearly_4000" data-price="school:yearly_4000" data-fmt="Up to 4,000 — {p}/yr">Up to 4,000 — GH₵17,990/yr</option>
+          <option value="yearly_4500" data-price="school:yearly_4500" data-fmt="Up to 4,500 — {p}/yr">Up to 4,500 — GH₵19,990/yr</option>
         </select>
-        <p style="font-size:12.5px; color:var(--text-dim); margin:10px 0 0;" id="yearly-sms-note">Includes 3,000 SMS/month.</p>
+        <p style="font-size:12.5px; color:var(--text-dim); margin:10px 0 0;" id="yearly-sms-note" data-sms-note>Includes 3,000 SMS/month.</p>
       </div>
 
       <a href="checkout.html?product=school&plan=monthly" class="btn btn-gold btn-block" style="margin-top:14px;" id="school-checkout-link">Continue to checkout</a>
       <p style="font-size:12.5px; color:var(--text-faint); margin-top:14px;">
-        No setup fee. Cancel anytime. Login details sent by SMS and email right after payment.
+        No setup fee. Cancel anytime. Login details sent by <span data-gh-only>SMS and </span>email right after payment.
       </p>
     </div>
   </div>
@@ -277,7 +277,9 @@
   function updateYearlyTier() {
     const key = document.getElementById('school-tier-select').value;
     const tier = SCHOOL_TIERS[key];
-    document.getElementById('yearly-sms-note').textContent = 'Includes ' + tier.sms.toLocaleString() + ' SMS/month.';
+    const note = document.getElementById('yearly-sms-note'), text = 'Includes ' + tier.sms.toLocaleString() + ' SMS/month.';
+    note.setAttribute('data-gh-text', text);   // js/country.js swaps it outside Ghana, where texts aren't bundled
+    note.textContent = window.NTCountry && NTCountry.get() !== 'GH' ? 'Text messages (SMS) outside Ghana: coming soon, pay as you go.' : text;
     document.getElementById('school-checkout-link').href = 'checkout.html?product=school&plan=' + key;
   }
 </script>
@@ -304,5 +306,6 @@
 })();
 </script>
 <script src="js/ref.js"></script>
+<script src="js/country.js"></script>
 </body>
 </html>

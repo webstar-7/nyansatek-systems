@@ -20,7 +20,7 @@
    tenant data — see getJobsClient() in _supabase.js).
    ============================================================ */
 
-const { CATALOG, isAcceptedPrice, acceptedPrices } = require("./_catalog");
+const { CATALOG, isAcceptedPrice, acceptedPrices, countryOf } = require("./_catalog");
 const { getSupabaseFor, getJobsClient, getAgentsClient } = require("./_supabase");
 const { generateBusinessSlug, generateTempPassword } = require("./_lib/credentials");
 const { sendSMS, sendEmail, welcomeEmailHTML } = require("./_lib/notify");
@@ -102,12 +102,23 @@ exports.handler = async (event) => {
     const verifyJson = await verifyRes.json();
 
     const txn = verifyJson.data;
+    // Outside Ghana the price was quoted in the buyer's currency and converted to GHS by checkout-quote.js:
+    // the payment must match THAT saved quote (same reference, product, plan and country).
+    const country = countryOf(order.country);
+    let quote = null;
+    if (country !== "GH") {
+      const { data } = await jobsDb.from("checkout_quotes").select("*").eq("reference", reference).maybeSingle();
+      quote = data && data.product === order.product && data.plan === order.plan && data.country === country ? data : null;
+    }
+    const amountOk = country === "GH"
+      ? isAcceptedPrice(order.product, order.plan, txn && txn.amount) // current price, or the pre-2027 one during the grace period
+      : !!quote && txn && txn.amount === Number(quote.ghs_pesewas);
     const isValid =
       verifyJson.status === true &&
       txn &&
       txn.status === "success" &&
       txn.currency === "GHS" &&
-      isAcceptedPrice(order.product, order.plan, txn.amount); // current price, or the pre-2027 one during the grace period
+      amountOk;
 
     if (!isValid) {
       // Build a specific, diagnosable reason instead of a generic
@@ -119,8 +130,9 @@ exports.handler = async (event) => {
       if (!txn) reasons.push("no_transaction_data_returned");
       if (txn && txn.status !== "success") reasons.push(`txn_status=${txn.status}`);
       if (txn && txn.currency !== "GHS") reasons.push(`currency=${txn.currency}`);
-      if (txn && !isAcceptedPrice(order.product, order.plan, txn.amount)) {
-        reasons.push(`amount_mismatch: paystack=${txn.amount} expected=${acceptedPrices(order.product, order.plan).join(" or ")}`);
+      if (country !== "GH" && !quote) reasons.push(`no_matching_quote_for_${country}`);
+      if (txn && !amountOk) {
+        reasons.push(`amount_mismatch: paystack=${txn.amount} expected=${country === "GH" ? acceptedPrices(order.product, order.plan).join(" or ") : quote && quote.ghs_pesewas}`);
       }
 
       await jobsDb
@@ -235,6 +247,14 @@ exports.handler = async (event) => {
       }
     }
 
+    // ---- 4b. remember which country this business bought in (prices and payment for renewals) ----
+    try {
+      await jobsDb.from("tenant_billing").upsert({
+        product: order.product === "rest" ? "pos" : order.product, tenant_id: tenant.id, country,
+        currency: country === "GH" ? "GHS" : quote.currency, reference,
+      }, { onConflict: "product,tenant_id" });
+    } catch (e) { console.error("tenant_billing write failed (non-fatal):", e); }
+
     // ---- 5. notify the customer ----
     await jobsDb.from("provisioning_jobs").update({ state: "notifying" }).eq("reference", reference);
 
@@ -258,7 +278,8 @@ exports.handler = async (event) => {
     // Businesses that signed up from their marketplace (see _provisioners/pos.js): say their listing is in review.
     if (tenant.marketListing) smsText += ` | Your ${tenant.marketListing.site} request is in review. Add your ${tenant.marketListing.vertical === "food" ? "dishes" : "products"} with photos meanwhile.`;
     await Promise.allSettled([
-      sendSMS(order.phone, smsText),
+      // texts go through Hubtel, which only reaches Ghana: elsewhere the email carries the login
+      country === "GH" ? sendSMS(order.phone, smsText) : Promise.resolve(),
       sendEmail({
         to: order.email,
         subject: `Your ${catalogProduct.name} account is ready`,
