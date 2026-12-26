@@ -32,6 +32,8 @@ const REGION_CODES = {
 
 // Nigeria (Phase 4): the 36 states and the FCT. A Nigerian marketer's code is N + NG + the
 // sequence (e.g. NNG0042): the state is kept in `region`, the country in `country`.
+// Phase 5: regions (Togo, Cameroon), districts (Côte d'Ivoire) and counties (Liberia).
+const OTHER_REGIONS = {"TG": ["Maritime", "Plateaux", "Centrale", "Kara", "Savanes"], "CI": ["Abidjan", "Yamoussoukro", "Bas-Sassandra", "Comoé", "Denguélé", "Gôh-Djiboua", "Lacs", "Lagunes", "Montagnes", "Sassandra-Marahoué", "Savanes", "Vallée du Bandama", "Woroba", "Zanzan"], "CM": ["Adamawa", "Centre", "East", "Far North", "Littoral", "North", "Northwest", "South", "Southwest", "West"], "LR": ["Bomi", "Bong", "Gbarpolu", "Grand Bassa", "Grand Cape Mount", "Grand Gedeh", "Grand Kru", "Lofa", "Margibi", "Maryland", "Montserrado", "Nimba", "River Cess", "River Gee", "Sinoe"]};
 const NG_STATES = [
   "Abia", "Adamawa", "Akwa Ibom", "Anambra", "Bauchi", "Bayelsa", "Benue", "Borno", "Cross River",
   "Delta", "Ebonyi", "Edo", "Ekiti", "Enugu", "FCT Abuja", "Gombe", "Imo", "Jigawa", "Kaduna", "Kano",
@@ -58,7 +60,7 @@ exports.handler = async (event) => {
   }
 
   const { role, fullName, email, phone, region, password, inviteCode } = body;
-  const country = body.country === "NG" ? "NG" : "GH"; // older forms send no country: Ghana
+  const country = ["NG", ...Object.keys(OTHER_REGIONS)].includes(body.country) ? body.country : "GH"; // older forms send no country: Ghana
   const sponsorCode = body.sponsorCode || body.managerCode; // managerCode: older form field name
 
   if (role !== "marketer") {
@@ -67,8 +69,9 @@ exports.handler = async (event) => {
   if (!fullName || !email || !phone || !region || !password) {
     return { statusCode: 400, body: JSON.stringify({ error: "Missing required fields" }) };
   }
-  if (country === "GH" ? !REGION_CODES[region] : !NG_STATES.includes(region)) {
-    return { statusCode: 400, body: JSON.stringify({ error: country === "GH" ? "Invalid region" : "Invalid state" }) };
+  const okRegion = country === "GH" ? !!REGION_CODES[region] : country === "NG" ? NG_STATES.includes(region) : OTHER_REGIONS[country].includes(region);
+  if (!okRegion) {
+    return { statusCode: 400, body: JSON.stringify({ error: country === "NG" ? "Invalid state" : "Invalid region" }) };
   }
   if (password.length < 8) {
     return { statusCode: 400, body: JSON.stringify({ error: "Password must be at least 8 characters" }) };
@@ -108,7 +111,7 @@ exports.handler = async (event) => {
       console.error("nextval_sales_code RPC failed", seqErr);
       return { statusCode: 500, body: JSON.stringify({ error: "Server not fully configured yet. Please try again shortly or contact support." }) };
     }
-    const code = `N${country === "GH" ? REGION_CODES[region] : "NG"}${String(seq).padStart(4, "0")}`;
+    const code = `N${country === "GH" ? REGION_CODES[region] : country}${String(seq).padStart(4, "0")}`;   // e.g. NAS0057, NNG0058, NTG0059
 
     // ---- create the actual login ----
     const { data: authUser, error: authErr } = await jobsDb.auth.admin.createUser({

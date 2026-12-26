@@ -156,8 +156,16 @@ const NYANSATEK_CATALOG = {
 const NYANSATEK_COUNTRIES = {
   GH: { name: "Ghana", currency: "GHS", symbol: "GH₵", smsBundled: true },
   NG: { name: "Nigeria", currency: "NGN", symbol: "₦", smsBundled: false },
+  TG: { name: "Togo", currency: "XOF", symbol: "CFA ", smsBundled: false },
+  CI: { name: "Côte d'Ivoire", currency: "XOF", symbol: "CFA ", smsBundled: false },
+  CM: { name: "Cameroon", currency: "XAF", symbol: "FCFA ", smsBundled: false },
+  LR: { name: "Liberia", currency: "USD", symbol: "US$", smsBundled: false },
 };
 const NG_99 = { standard: 200000, yearly: 1900000 }, NG_199 = { standard: 400000, yearly: 3900000 };
+function nyansatekPriceList(p99, p199, school) {
+  return { pos: p99, rest: p99, gym: p99, church: p99, transport: p99,
+    accounts: p199, hotel: p199, pharmacy: p199, clinic: p199, diagnostics: p199, gold: p199, hrms: p199, school };
+}
 const NYANSATEK_LOCAL_PRICES = {
   NG: {
     pos: NG_99, rest: NG_99, gym: NG_99, church: NG_99, transport: NG_99,
@@ -166,7 +174,11 @@ const NYANSATEK_LOCAL_PRICES = {
       yearly_1500: 60000000, yearly_2000: 75000000, yearly_2500: 90000000, yearly_3000: 105000000, yearly_3500: 120000000,
       yearly_4000: 135000000, yearly_4500: 150000000 },
   },
+  TG: nyansatekPriceList({ standard: 500000, yearly: 5000000 }, { standard: 1000000, yearly: 10000000 }, { monthly: 1000000, yearly_300: 10000000, yearly_500: 16000000, yearly_800: 24000000, yearly_1000: 30000000, yearly_1500: 40000000, yearly_2000: 50000000, yearly_2500: 60000000, yearly_3000: 70000000, yearly_3500: 80000000, yearly_4000: 90000000, yearly_4500: 100000000 }),
+  LR: nyansatekPriceList({ standard: 800, yearly: 8000 }, { standard: 1500, yearly: 15000 }, { monthly: 1500, yearly_300: 15000, yearly_500: 24000, yearly_800: 36000, yearly_1000: 45000, yearly_1500: 60000, yearly_2000: 75000, yearly_2500: 90000, yearly_3000: 105000, yearly_3500: 120000, yearly_4000: 135000, yearly_4500: 150000 }),
 };
+NYANSATEK_LOCAL_PRICES.CI = NYANSATEK_LOCAL_PRICES.TG;
+NYANSATEK_LOCAL_PRICES.CM = NYANSATEK_LOCAL_PRICES.TG;
 
 // { amount (minor units), currency, symbol } for a product/plan in a country (Ghana if unknown)
 function priceIn(productId, planId, country) {

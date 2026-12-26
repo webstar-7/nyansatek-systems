@@ -395,10 +395,12 @@ function stateTag(r) {
 // Phone (tap to call), WhatsApp and email for an agent; shown to the master and Accountant/HR only
 // (the server sends contacts to no one else).
 // local numbers to international: Ghana 0XX XXX XXXX (10 digits), Nigeria 0XXX XXX XXXX (11 digits)
-function waNum(p) { const d = String(p || '').replace(/\D/g, ''); return d.startsWith('0') && d.length === 10 ? '233' + d.slice(1) : d.startsWith('0') && d.length === 11 ? '234' + d.slice(1) : d; }
+// Togo, Côte d'Ivoire, Cameroon and Liberia numbers are written without a leading 0, so they need the country.
+const DIAL = { GH:'233', NG:'234', TG:'228', CI:'225', CM:'237', LR:'231' };
+function waNum(p, cc) { const d = String(p || '').replace(/\D/g, ''); if (cc && DIAL[cc] && !['GH','NG'].includes(cc)) return d.startsWith(DIAL[cc]) ? d : d.startsWith('0') && cc === 'LR' ? '231' + d.slice(1) : DIAL[cc] + d; return d.startsWith('0') && d.length === 10 ? '233' + d.slice(1) : d.startsWith('0') && d.length === 11 ? '234' + d.slice(1) : d; }
 function contactHtml(a, compact) {
   if (!a || (!a.phone && !a.email)) return '<span style="color:var(--text-faint);">\u2014</span>';
-  const ph = a.phone ? `<a href="tel:${E(a.phone)}" style="color:var(--text);white-space:nowrap;">${E(a.phone)}</a> <a href="https://wa.me/${waNum(a.phone)}" target="_blank" rel="noopener" title="WhatsApp" style="color:#25d366;font-weight:600;font-size:12px;">WhatsApp</a>` : '';
+  const ph = a.phone ? `<a href="tel:${E(a.phone)}" style="color:var(--text);white-space:nowrap;">${E(a.phone)}</a> <a href="https://wa.me/${waNum(a.phone, a.country)}" target="_blank" rel="noopener" title="WhatsApp" style="color:#25d366;font-weight:600;font-size:12px;">WhatsApp</a>` : '';
   const em = a.email ? `<a href="mailto:${E(a.email)}" style="color:var(--text-dim);font-size:12.5px;">${E(a.email)}</a>` : '';
   return compact ? [ph, em].filter(Boolean).join('<br>') : [ph, em].filter(Boolean).join(' \u00B7 ');
 }
@@ -606,7 +608,7 @@ function financeHtml(data) {
             <td style="white-space:nowrap;">${joinedHtml(a.created_at)}</td>
             <td style="text-transform:capitalize;">${E((a.role||'').replace('_',' '))}</td>
             <td style="font-family:var(--font-mono);">${E(((data.allAgents||[]).find(x => x.id === a.manager_id) || {}).code || '\u2014')}</td>
-            <td>${E(a.region||'\u2014')}${a.country === 'NG' ? ' <span style="color:var(--text-faint);">\u00B7 Nigeria</span>' : ''}</td>
+            <td>${E(a.region||'\u2014')}${a.country && a.country !== 'GH' ? ' <span style="color:var(--text-faint);">\u00B7 ' + E(({NG:'Nigeria',TG:'Togo',CI:'C\u00f4te d\u2019Ivoire',CM:'Cameroon',LR:'Liberia'})[a.country] || a.country) + '</span>' : ''}</td>
             <td><span class="tag ${a.is_active?'active':'inactive'}">${a.is_active?'Active':'Inactive'}</span></td>
             <td>${a.id === data.agent.id ? '' : `<button class="mini-btn" onclick="toggleAgentStatus('${a.id}',${!a.is_active})">${a.is_active?'Deactivate':'Reactivate'}</button>`}</td>
           </tr>`).join('')}</tbody>

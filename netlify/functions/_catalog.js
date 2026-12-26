@@ -212,9 +212,25 @@ const isAcceptedPrice = (product, planKey, amount) => acceptedPrices(product, pl
 const COUNTRIES = {
   GH: { name: "Ghana", currency: "GHS", symbol: "GH₵", smsBundled: true },
   NG: { name: "Nigeria", currency: "NGN", symbol: "₦", smsBundled: false },
+  // Phase 5. CFA francs have no coins, but amounts are still kept x100 like every other currency here.
+  TG: { name: "Togo", currency: "XOF", symbol: "CFA ", smsBundled: false },
+  CI: { name: "Côte d'Ivoire", currency: "XOF", symbol: "CFA ", smsBundled: false },
+  CM: { name: "Cameroon", currency: "XAF", symbol: "FCFA ", smsBundled: false },
+  LR: { name: "Liberia", currency: "USD", symbol: "US$", smsBundled: false },
 };
 const NG_99 = { standard: 200000, yearly: 1900000 };      // ₦2,000 / ₦19,000
 const NG_199 = { standard: 400000, yearly: 3900000 };     // ₦4,000 / ₦39,000
+// Phase 5: the CFA countries (close to Ghana's value) and Liberia (US dollars), x100 like the rest.
+const CFA_99 = { standard: 500000, yearly: 5000000 };      // 5,000 / 50,000 CFA
+const CFA_199 = { standard: 1000000, yearly: 10000000 };   // 10,000 / 100,000 CFA
+const CFA_SCHOOL = { monthly: 1000000, yearly_300: 10000000, yearly_500: 16000000, yearly_800: 24000000, yearly_1000: 30000000, yearly_1500: 40000000, yearly_2000: 50000000, yearly_2500: 60000000, yearly_3000: 70000000, yearly_3500: 80000000, yearly_4000: 90000000, yearly_4500: 100000000 };   // 10,000 a month; 100,000 a year for up to 300, scaled like Ghana's tiers
+const USD_99 = { standard: 800, yearly: 8000 };            // US$8 / US$80
+const USD_199 = { standard: 1500, yearly: 15000 };         // US$15 / US$150
+const USD_SCHOOL = { monthly: 1500, yearly_300: 15000, yearly_500: 24000, yearly_800: 36000, yearly_1000: 45000, yearly_1500: 60000, yearly_2000: 75000, yearly_2500: 90000, yearly_3000: 105000, yearly_3500: 120000, yearly_4000: 135000, yearly_4500: 150000 };
+const priceList = (p99, p199, school) => ({
+  pos: p99, rest: p99, gym: p99, church: p99, transport: p99,
+  accounts: p199, hotel: p199, pharmacy: p199, clinic: p199, diagnostics: p199, gold: p199, hrms: p199, school,
+});
 const LOCAL_PRICES = {
   NG: {
     pos: NG_99, rest: NG_99, gym: NG_99, church: NG_99, transport: NG_99,
@@ -224,6 +240,10 @@ const LOCAL_PRICES = {
       yearly_1500: 60000000, yearly_2000: 75000000, yearly_2500: 90000000, yearly_3000: 105000000, yearly_3500: 120000000,
       yearly_4000: 135000000, yearly_4500: 150000000 },
   },
+  TG: priceList(CFA_99, CFA_199, CFA_SCHOOL),
+  CI: priceList(CFA_99, CFA_199, CFA_SCHOOL),
+  CM: priceList(CFA_99, CFA_199, CFA_SCHOOL),
+  LR: priceList(USD_99, USD_199, USD_SCHOOL),
 };
 const countryOf = (code) => (COUNTRIES[String(code || "").toUpperCase()] ? String(code).toUpperCase() : "GH");
 

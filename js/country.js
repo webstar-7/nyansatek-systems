@@ -15,7 +15,7 @@
    Display only: every payment is priced on the server.
    ============================================================ */
 (function () {
-  var COUNTRIES = { GH: "Ghana", NG: "Nigeria" };
+  var COUNTRIES = { GH: "Ghana", NG: "Nigeria", TG: "Togo", CI: "C\u00F4te d\u2019Ivoire", CM: "Cameroon", LR: "Liberia" };
   var KEY = "nt_country", GEO_KEY = "nt_geo";
   var store = { get: function (s, k) { try { return s.getItem(k); } catch (e) { return null; } },
                 set: function (s, k, v) { try { s.setItem(k, v); } catch (e) { /* private mode */ } } };

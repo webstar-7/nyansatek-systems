@@ -100,7 +100,7 @@
     </table>
     <p class="goal-note">You earn on first sales and on every renewal. Example: if someone four levels below you sells a GH₵1,990 yearly plan, you earn GH₵39.80 (2%), and again each year the customer renews. Commission is paid only on real product sales, never for signing people up.</p>
     <p class="goal-note" style="margin-top:10px !important;"><strong style="color:var(--text-dim);">Keep selling to collect from your team.</strong> Your own 10% is always paid. Commission from your team is paid in any month you make at least GH₵100 of new sales yourself (renewals don't count), and is held until you do. Team commission not unlocked within 3 months goes back to NYANSATEK. The buyer must be a separate business, not you.</p>
-    <p class="goal-note" data-abroad-only hidden style="margin-top:10px !important;"><strong style="color:var(--text-dim);">Marketing in Nigeria?</strong> The same 10% and 5/4/3/2/1% apply. Commission on a Nigerian sale is earned in naira, and you're paid once a month by bank transfer. The monthly sales target is the naira value of GH₵100 at the day's rate, shown in your Team Portal.</p>
+    <p class="goal-note" data-abroad-only hidden style="margin-top:10px !important;"><strong style="color:var(--text-dim);">Marketing outside Ghana?</strong> The same 10% and 5/4/3/2/1% apply. Commission is earned in your country's currency (naira, CFA francs or US dollars), and you're paid once a month by transfer. The monthly sales target is the local value of GH₵100 at the day's rate, shown in your Team Portal.</p>
   </div>
 
   <div id="apply-form-wrap">
@@ -127,6 +127,10 @@
         <select id="agentCountry" required>
           <option value="GH">Ghana</option>
           <option value="NG">Nigeria</option>
+          <option value="TG">Togo</option>
+          <option value="CI">Côte d'Ivoire</option>
+          <option value="CM">Cameroon</option>
+          <option value="LR">Liberia</option>
         </select>
         <div class="hint" id="countryHint">You're paid your commission by mobile money in cedis.</div>
       </div>
@@ -312,21 +316,26 @@ document.getElementById('apply-form').addEventListener('submit', async (e) => {
   var sel = document.getElementById('agentCountry'), reg = document.getElementById('region');
   var ghOptions = reg.innerHTML;
   var NG_STATES = ["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","FCT Abuja","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"];
+  var OTHER = {"TG": ["Maritime", "Plateaux", "Centrale", "Kara", "Savanes"], "CI": ["Abidjan", "Yamoussoukro", "Bas-Sassandra", "Comoé", "Denguélé", "Gôh-Djiboua", "Lacs", "Lagunes", "Montagnes", "Sassandra-Marahoué", "Savanes", "Vallée du Bandama", "Woroba", "Zanzan"], "CM": ["Adamawa", "Centre", "East", "Far North", "Littoral", "North", "Northwest", "South", "Southwest", "West"], "LR": ["Bomi", "Bong", "Gbarpolu", "Grand Bassa", "Grand Cape Mount", "Grand Gedeh", "Grand Kru", "Lofa", "Margibi", "Maryland", "Montserrado", "Nimba", "River Cess", "River Gee", "Sinoe"]};
+  var LABEL = { TG: 'Region', CI: 'District', CM: 'Region', LR: 'County' };
+  var CUR = { TG: 'CFA francs', CI: 'CFA francs', CM: 'CFA francs', LR: 'US dollars' };
   function apply() {
-    var ng = sel.value === 'NG';
-    document.getElementById('regionLabel').textContent = ng ? 'State' : 'Region';
+    var c = sel.value, ng = c === 'NG', other = OTHER[c];
+    document.getElementById('regionLabel').textContent = ng ? 'State' : other ? LABEL[c] : 'Region';
     reg.innerHTML = ng
       ? '<option value="">-- Select your state --</option>' + NG_STATES.map(function (x) { return '<option>' + x + '</option>'; }).join('')
+      : other ? '<option value="">-- Select --</option>' + other.map(function (x) { return '<option>' + x + '</option>'; }).join('')
       : ghOptions;
     document.getElementById('countryHint').textContent = ng
       ? "You earn in naira on Nigerian sales, paid once a month by bank transfer."
+      : other ? "You earn in " + CUR[c] + " on sales in your country, paid once a month by transfer."
       : "You're paid your commission by mobile money in cedis.";
   }
   var touched = false; // once they pick a country themselves, the site's guess no longer changes it
   sel.addEventListener('change', function () { touched = true; apply(); });
   function fromSite() {
     var c = window.NTCountry && window.NTCountry.get();
-    if (!touched && c && c !== sel.value && (c === 'GH' || c === 'NG')) { sel.value = c; apply(); }
+    if (!touched && c && c !== sel.value && ['GH','NG','TG','CI','CM','LR'].includes(c)) { sel.value = c; apply(); }
   }
   var hooked = false;
   function hook() {

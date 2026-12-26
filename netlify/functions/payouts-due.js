@@ -20,7 +20,9 @@ const { classifyAll } = require("./_lib/payout");
 const { moneyFor, payAmount } = require("./_lib/agent-money");
 const { COUNTRIES } = require("./_catalog");
 
-const HOW_TO_PAY = { GH: "Mobile money", NG: "Transfer service (Grey, Eversend) to their Nigerian bank account" };
+const HOW_TO_PAY = { GH: "Mobile money", NG: "Transfer service (Grey, Eversend) to their Nigerian bank account",
+  TG: "Transfer service to their mobile money or bank account in Togo", CI: "Transfer service to their mobile money or bank account in C\u00f4te d'Ivoire",
+  CM: "Transfer service to their mobile money or bank account in Cameroon", LR: "Transfer service to their mobile money or bank account in Liberia" };
 
 exports.handler = async (event) => {
   const { agent, error } = await getAuthenticatedAgent(event);
