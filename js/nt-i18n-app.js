@@ -21,7 +21,7 @@
    colon or asterisk are handled here, so "📋 Report Cards" and
    "Name:" only need "Report Cards" and "Name".
    Put data-no-translate on anything that must stay as it is.
-   Same file in School, Gold and HRMS (nt-i18n.js) and the Team Portal (js/nt-i18n-app.js): keep them identical.
+   Same file in School, Gold, HRMS and Resources (nt-i18n.js) and the Team Portal (js/nt-i18n-app.js): keep them identical.
    ============================================================ */
 (function () {
   var KEY = "nt_lang";

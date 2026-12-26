@@ -114,7 +114,7 @@ Done: `sales_agents.country` (GH/NG, misc project). Careers sign-up asks for the
 - Add a `country` to `sales_agents` and record commissions in the sale's currency. Keep the same 10% and 5/4/3/2/1% levels.
 - Ghana mobile money can't pay into Nigeria. Add a monthly "payouts due" report per country for the master/Accountant, so Robert can pay Nigerian agents through a transfer service (Grey, Eversend).
 
-## Phase 5: French and the CFA countries, then Liberia  🔄 IN PROGRESS
+## Phase 5: French and the CFA countries, then Liberia  🔄 French done; payments and SMS open
 
 Done 26 Dec:
 - **Prices** for Togo, Côte d'Ivoire and Cameroon (CFA 5,000/10,000 a month; 50,000/100,000 a year; School 10,000 a month or 100,000 a year for up to 300 students) and Liberia (US$8/15 a month; US$80/150 a year; School US$15/150). They're in `_catalog.js` and `js/products.js`, and `tools/check-prices.js` checks them.
@@ -124,7 +124,9 @@ Done 26 Dec:
 
 - **Apps in French (Session A, done 26 Dec):** the 8 business apps (Accounts, Hotel, Pharmacy, Clinic, Diagnostics, Gym, Church, Transport), plus POS and Restaurant. Screens, receipts and prints, pop-ups and the written How to use guide. Each app has `i18n.js` (the engine, identical everywhere) and `fr.js` (built from that app's `i18n/*.fr.json`). French starts by itself for TG/CI/CM businesses, and there's a Language card in Settings (POS and Restaurant also show it on the How to use page for staff). Whole sentences with bold words are translated together (`i18n/<app>.html.fr.json`) so the French word order is right. Not translated: the narrated guide videos and the sign-in reels, and the NYANSATEK-only admin screens.
 
-Still to do (Session B): School, Gold, HRMS, the Team Portal and Resources in French. Earlier note: the 13 apps in French (language follows the business's country, with a switch in Settings), the How to use guides and printables in French, and the Team Portal in French for marketers there.
+- **School, Gold, HRMS, Team Portal and Resources in French (Session B, done 26 Dec):** each has `nt-i18n.js` (one engine, identical everywhere; `js/nt-i18n-app.js` in the Team Portal) and `nt-i18n-fr.js` (`js/portal-fr.js`), English text → French with `{0}` for values. Everything drawn later is translated too, plus alert/confirm messages, pages opened for printing (School receipts, Gold receipts, HRMS payslips) and School's jsPDF report cards and reports. French starts by itself for TG/CI/CM (School and Gold by country code, HRMS by country name); the English · Français switch is on each sign-in screen and in Settings (Resources: the account menu; it follows the device language, as staff have no country). CFA is written 10 000 CFA. Outside Ghana, School hides the SMS sender-name card. Team Portal: marketers in TG/CI/CM read it in French; flyers and the price list use their country's prices (`priceIn`), grouped by price, French text, no SMS promises outside Ghana; the reels (Ghana prices) are replaced by a "coming soon" note outside Ghana. How the dictionaries were built, and how to add a sentence: `tools/app-french/README.md`. Tested with each app set to Togo (and to Ghana, which is unchanged). Not translated: narrated guide videos, sign-in reels, the M1–M6 training slides and video, and NYANSATEK-only admin screens (School master console).
+
+Still open:
 
 - French for Togo, Côte d'Ivoire and Cameroon: website, all apps, How to use guides and printables. Add a language switcher, with French as the default for those countries.
 - Prices in XOF (Togo, Côte d'Ivoire) and XAF (Cameroon). Both are worth the same. Liberia is priced in USD.
