@@ -32,11 +32,27 @@ exports.handler = async (event) => {
   }
 
   const { attributionId, paid } = body;
+  const jobsDb = getAgentsClient();
+
+  // { agentId, payAll: true, ids }: the monthly payout to one marketer -- marks every commission of theirs
+  // that is ready to pay now (from the payouts-due report). Held and expired rows are left alone.
+  if (body.payAll && body.agentId && Array.isArray(body.ids)) {
+    const { data: owner } = await jobsDb.from("sales_agents").select("id, role").eq("id", body.agentId).maybeSingle();
+    if (!owner) return { statusCode: 404, body: JSON.stringify({ error: "Marketer not found" }) };
+    const { data: theirs } = await jobsDb.from("sales_attributions").select("*").eq("agent_id", owner.id);
+    const ready = classifyAll(theirs || [], () => owner.role).filter((r) => r.payout_state === "ready")
+      // only the commissions on the report they paid from (ids), never one unlocked or earned since
+      .filter((r) => body.ids.includes(r.id))
+      .map((r) => r.id);
+    if (!ready.length) return { statusCode: 200, body: JSON.stringify({ ok: true, marked: 0 }) };
+    const { error: e } = await jobsDb.from("sales_attributions").update({ status: "paid", paid_at: new Date().toISOString() }).in("id", ready);
+    if (e) return { statusCode: 500, body: JSON.stringify({ error: e.message }) };
+    return { statusCode: 200, body: JSON.stringify({ ok: true, marked: ready.length }) };
+  }
+
   if (!attributionId) {
     return { statusCode: 400, body: JSON.stringify({ error: "attributionId is required" }) };
   }
-
-  const jobsDb = getAgentsClient();
 
   // The monthly GH₵100 sales rule: a held or expired team commission cannot be marked paid.
   if (paid) {

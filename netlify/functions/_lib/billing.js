@@ -16,7 +16,7 @@
    ============================================================ */
 
 const PAYSTACK_BASE = "https://api.paystack.co";
-const { getAgentsClient } = require("../_supabase");
+const { getAgentsClient, getJobsClient } = require("../_supabase");
 
 function paystackHeaders() {
   return {
@@ -85,9 +85,33 @@ const LEVEL_RATES = [10, 5, 4, 3, 2, 1]; // index 0 = the seller, 1-5 = sponsors
 // The master is a marketer too: sells, recruits and earns like everyone else.
 const MARKETER_ROLES = ["marketer", "master", "sales_rep", "sales_manager"]; // the last two: pre-remodel rows
 
-async function generateCommissions(_jobsDb, { tenantProduct, tenantId, agentId, reference, plan, amountPaidGHS, eventType }) {
+// The sale's own currency and amount (Phase 4): a Nigerian business pays in naira (charged in GH₵ at the
+// day's rate), so its marketers' commissions are recorded in naira too. Callers that know it pass it
+// (verify-and-provision, from the saved quote); otherwise it is looked up from tenant_billing, using the
+// naira price list, or converting what was paid at today's rate if the plan isn't in it.
+async function saleCurrency({ tenantProduct, tenantId, plan, amountPaidGHS }) {
+  try {
+    const { tenantCountry } = require("./tenant-country");
+    const { localPrice } = require("../_catalog");
+    const { ghsPerUnit } = require("./fx");
+    const pos = getJobsClient();
+    const where = await tenantCountry(pos, tenantProduct, tenantId);
+    if (!where || where.country === "GH") return { currency: "GHS", localAmount: amountPaidGHS };
+    const listed = localPrice(tenantProduct, plan, where.country);
+    if (listed && listed.currency === where.currency) return { currency: where.currency, localAmount: listed.amount / 100 };
+    const rate = await ghsPerUnit(pos, where.currency);
+    if (rate) return { currency: where.currency, localAmount: Math.round(amountPaidGHS / rate) };
+  } catch (e) {
+    console.error("saleCurrency lookup failed, recording in GHS:", e.message);
+  }
+  return { currency: "GHS", localAmount: amountPaidGHS };
+}
+
+async function generateCommissions(_jobsDb, { tenantProduct, tenantId, agentId, reference, plan, amountPaidGHS, eventType, currency, localAmount }) {
   if (!agentId) return; // no sales code was ever linked to this tenant -- nothing to attribute
   const jobsDb = getAgentsClient(); // agents + commissions live in nyansatek-misc (first arg kept for callers)
+  if (!currency || localAmount == null) ({ currency, localAmount } = await saleCurrency({ tenantProduct, tenantId, plan, amountPaidGHS }));
+  const round2 = (x) => Math.round(x * 100) / 100;
 
   const fetchAgent = async (id) => (await jobsDb.from("sales_agents").select("*").eq("id", id).maybeSingle()).data;
 
@@ -102,7 +126,8 @@ async function generateCommissions(_jobsDb, { tenantProduct, tenantId, agentId, 
 
     // An inactive sponsor is skipped (their share stays with NYANSATEK), but still counts as a level.
     if (current.is_active && MARKETER_ROLES.includes(current.role)) {
-      const commission = Math.round(amountPaidGHS * (LEVEL_RATES[level] / 100) * 100) / 100;
+      const commission = round2(amountPaidGHS * (LEVEL_RATES[level] / 100)); // GH₵, at the day's rate
+      const localCommission = round2(localAmount * (LEVEL_RATES[level] / 100)); // in the sale's currency
       const { error } = await jobsDb.from("sales_attributions").insert({
         agent_id: current.id,
         reference,
@@ -110,6 +135,9 @@ async function generateCommissions(_jobsDb, { tenantProduct, tenantId, agentId, 
         plan,
         amount_paid: amountPaidGHS,
         commission_amount: commission,
+        currency,
+        local_amount_paid: localAmount,
+        local_commission: localCommission,
         event_type: eventType,
         tenant_product: tenantProduct,
         tenant_id: tenantId,

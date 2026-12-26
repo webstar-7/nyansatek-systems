@@ -106,7 +106,10 @@ Done:
 - Make Ghana-specific things configurable or hidden outside Ghana: VAT/NHIL/GETFund tax lines, Ghana phone formats, the Ghana school terms and grading, and Hubtel SMS.
 - Keep the demo logins (`role@app.demo` / `Nyansatek`) working.
 
-## Phase 4: Nigerian marketers
+## Phase 4: Nigerian marketers  ✅ DONE 26 Dec 2026
+
+Done: `sales_agents.country` (GH/NG, misc project). Careers sign-up asks for the country; Nigerians pick a state and get an `NNG####` code. Every commission row now also keeps the sale's own currency (`currency`, `local_amount_paid`, `local_commission`); `amount_paid` / `commission_amount` stay in GH₵ at the day's rate, so company totals and the monthly GH₵100 rule work as before. Same 10% and 5/4/3/2/1% levels. Each marketer sees their dashboard in their own currency (`_lib/agent-money.js`): same-currency rows at their recorded amount, others converted (to GH₵ at the sale-day rate, to ₦ at today's). Team Portal for the master and Accountant has **Payouts due**, grouped by country (Ghana: mobile money; Nigeria: Grey/Eversend transfer), with a CSV per country and **Mark paid** per marketer, which marks exactly the commissions in the report (`payouts-due.js`, `mark-commission-paid` with `payAll` + `ids`). Tests: `node tools/test-agents.js`.
+
 
 - Add a `country` to `sales_agents` and record commissions in the sale's currency. Keep the same 10% and 5/4/3/2/1% levels.
 - Ghana mobile money can't pay into Nigeria. Add a monthly "payouts due" report per country for the master/Accountant, so Robert can pay Nigerian agents through a transfer service (Grey, Eversend).

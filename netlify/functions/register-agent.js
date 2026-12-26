@@ -30,6 +30,15 @@ const REGION_CODES = {
   Volta: "VO", Western: "WE", "Western North": "WN",
 };
 
+// Nigeria (Phase 4): the 36 states and the FCT. A Nigerian marketer's code is N + NG + the
+// sequence (e.g. NNG0042): the state is kept in `region`, the country in `country`.
+const NG_STATES = [
+  "Abia", "Adamawa", "Akwa Ibom", "Anambra", "Bauchi", "Bayelsa", "Benue", "Borno", "Cross River",
+  "Delta", "Ebonyi", "Edo", "Ekiti", "Enugu", "FCT Abuja", "Gombe", "Imo", "Jigawa", "Kaduna", "Kano",
+  "Katsina", "Kebbi", "Kogi", "Kwara", "Lagos", "Nasarawa", "Niger", "Ogun", "Ondo", "Osun", "Oyo",
+  "Plateau", "Rivers", "Sokoto", "Taraba", "Yobe", "Zamfara",
+];
+
 // A marketer's own-sale rate; the sponsor shares (5/4/3/2/1%) live in _lib/billing.js.
 const COMMISSION_RATES = { marketer: 10 };
 // "master" too: Robert recruits marketers directly under himself with his own link.
@@ -49,6 +58,7 @@ exports.handler = async (event) => {
   }
 
   const { role, fullName, email, phone, region, password, inviteCode } = body;
+  const country = body.country === "NG" ? "NG" : "GH"; // older forms send no country: Ghana
   const sponsorCode = body.sponsorCode || body.managerCode; // managerCode: older form field name
 
   if (role !== "marketer") {
@@ -57,8 +67,8 @@ exports.handler = async (event) => {
   if (!fullName || !email || !phone || !region || !password) {
     return { statusCode: 400, body: JSON.stringify({ error: "Missing required fields" }) };
   }
-  if (!REGION_CODES[region]) {
-    return { statusCode: 400, body: JSON.stringify({ error: "Invalid region" }) };
+  if (country === "GH" ? !REGION_CODES[region] : !NG_STATES.includes(region)) {
+    return { statusCode: 400, body: JSON.stringify({ error: country === "GH" ? "Invalid region" : "Invalid state" }) };
   }
   if (password.length < 8) {
     return { statusCode: 400, body: JSON.stringify({ error: "Password must be at least 8 characters" }) };
@@ -98,7 +108,7 @@ exports.handler = async (event) => {
       console.error("nextval_sales_code RPC failed", seqErr);
       return { statusCode: 500, body: JSON.stringify({ error: "Server not fully configured yet. Please try again shortly or contact support." }) };
     }
-    const code = `N${REGION_CODES[region]}${String(seq).padStart(4, "0")}`;
+    const code = `N${country === "GH" ? REGION_CODES[region] : "NG"}${String(seq).padStart(4, "0")}`;
 
     // ---- create the actual login ----
     const { data: authUser, error: authErr } = await jobsDb.auth.admin.createUser({
@@ -121,6 +131,7 @@ exports.handler = async (event) => {
       role,
       code,
       region,
+      country,
       manager_id: managerId,
       commission_rate: COMMISSION_RATES[role],
       is_active: true,

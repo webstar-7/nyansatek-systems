@@ -76,9 +76,11 @@ function thisMonth(rows, now = new Date()) {
   return { sales, minimum: MONTHLY_MINIMUM, qualified: sales >= MONTHLY_MINIMUM, ruleStarted: now >= new Date(RULE_START) };
 }
 
-function totalsByState(rows) {
+// amountOf: which figure to add up (default GH₵; a marketer's dashboard passes their own currency's)
+function totalsByState(rows, amountOf = (r) => Number(r.commission_amount || 0)) {
   const t = { paid: 0, ready: 0, held: 0, expired: 0 };
-  for (const r of rows || []) t[r.payout_state] = (t[r.payout_state] || 0) + Number(r.commission_amount || 0);
+  for (const r of rows || []) t[r.payout_state] = (t[r.payout_state] || 0) + amountOf(r);
+  for (const k in t) t[k] = Math.round(t[k] * 100) / 100;
   return t;
 }
 

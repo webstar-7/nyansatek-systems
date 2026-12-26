@@ -10,6 +10,7 @@
 const { getAgentsClient } = require("./_supabase");
 const { getAuthenticatedAgent } = require("./_lib/agent-auth");
 const { classifyAll, thisMonth, totalsByState } = require("./_lib/payout");
+const { moneyFor, fromGHS, payAmount, saleAmount } = require("./_lib/agent-money");
 
 // A marketer's own sales, earnings from each of the 5 levels below them, and
 // their team by level. Used for marketers and for the master, who is a marketer too.
@@ -20,11 +21,16 @@ async function marketerData(jobsDb, agent) {
     .eq("agent_id", agent.id)
     .order("created_at", { ascending: false });
   // payout_state: paid | ready | held | expired (the monthly GH₵100 sales rule, _lib/payout.js)
-  const rows = classifyAll(commissions || [], () => agent.role);
-  const byState = totalsByState(rows);
-  const month = thisMonth(rows);
+  // Money is shown in the marketer's own currency (Phase 4): pay_amount / sale_amount on each row.
+  const money = await moneyFor(agent.country);
+  const rows = classifyAll(commissions || [], () => agent.role).map((r) => ({ ...r, pay_amount: payAmount(r, money), sale_amount: saleAmount(r, money) }));
+  const byState = totalsByState(rows, (r) => r.pay_amount);
+  const ghsMonth = thisMonth(rows); // the rule is counted in GH₵; shown converted
+  const now = new Date(), sameMonth = (d) => { d = new Date(d); return d.getUTCFullYear() === now.getUTCFullYear() && d.getUTCMonth() === now.getUTCMonth(); };
+  const salesHere = rows.filter((r) => !r.level && ["initial_sale", "upgrade"].includes(r.event_type) && sameMonth(r.created_at)).reduce((t, r) => t + r.sale_amount, 0);
+  const month = { ...ghsMonth, sales: Math.round(salesHere * 100) / 100, minimum: money.currency === "GHS" ? ghsMonth.minimum : Math.ceil(fromGHS(ghsMonth.minimum, money) / 100) * 100 }; // e.g. about ₦11,900
 
-  const sum = (list) => list.reduce((s, c) => s + Number(c.commission_amount || 0), 0);
+  const sum = (list) => Math.round(list.reduce((s, c) => s + Number(c.pay_amount || 0), 0) * 100) / 100;
   const total = sum(rows.filter((c) => c.payout_state !== "expired"));
   const unpaid = byState.ready + byState.held; // owed or still to be unlocked (expired not included)
   const ownSalesEarned = sum(rows.filter((c) => !c.level));
@@ -55,7 +61,7 @@ async function marketerData(jobsDb, agent) {
   if (direct.length) {
     const ids = direct.map((d) => d.id);
     const [{ data: theirSales }, { data: theirRecruits }] = await Promise.all([
-      jobsDb.from("sales_attributions").select("agent_id, amount_paid").in("agent_id", ids).eq("level", 0),
+      jobsDb.from("sales_attributions").select("agent_id, amount_paid, currency, local_amount_paid").in("agent_id", ids).eq("level", 0),
       jobsDb.from("sales_agents").select("manager_id").in("manager_id", ids),
     ]);
     directRecruits = direct.map((d) => {
@@ -69,7 +75,7 @@ async function marketerData(jobsDb, agent) {
         phone: d.phone || null, // their own recruits only: so they can support them
         email: d.email || null,
         saleCount: sales.length,
-        totalSales: sales.reduce((s, x) => s + Number(x.amount_paid || 0), 0),
+        totalSales: sales.reduce((s, x) => s + saleAmount(x, money), 0),
         recruits: (theirRecruits || []).filter((x) => x.manager_id === d.id).length,
       };
     });
@@ -78,6 +84,7 @@ async function marketerData(jobsDb, agent) {
   return {
     commissions: rows, total, unpaid, ownSalesEarned, teamEarned, levels, teamSize, directRecruits,
     readyToPay: byState.ready, held: byState.held, expired: byState.expired, month,
+    currency: money.currency, symbol: money.symbol,
   };
 }
 

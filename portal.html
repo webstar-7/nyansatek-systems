@@ -202,7 +202,13 @@ const SUPABASE_ANON_KEY = "sb_publishable_Qdy6DDmex9k62up4G-PoOw_HJox3e6p";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const E = s => !s ? '' : String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const GH = n => 'GH\u20B5' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// Money in the currency of whoever is being shown: a marketer sees their own (GH₵ or ₦, Phase 4);
+// the company-wide figures for the master and Accountant are in GH₵. MONEY_SYM is set before each view is drawn.
+let MONEY_SYM = 'GH\u20B5';
+const money = (n, sym) => (sym || MONEY_SYM) + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const GH = n => money(n);
+const CEDIS = n => money(n, 'GH\u20B5');
+const CUR_SYM = { GHS: 'GH\u20B5', NGN: '\u20A6' };
 let accessToken = null;
 let dashData = null;
 
@@ -279,10 +285,12 @@ async function loadDashboard() {
   else if (data.agent.role === 'master') {
     // The master is a marketer too: their own earnings and team first, then everything.
     renderMarketerDashboard(data);
+    MONEY_SYM = 'GH\u20B5';
     document.getElementById('dash-content').insertAdjacentHTML('beforeend',
       '<h2 style="font-size:19px;margin:44px 0 16px;padding-top:28px;border-top:1px solid var(--line);">Master view: everyone</h2>' + financeHtml(data));
   }
-  else document.getElementById('dash-content').innerHTML = financeHtml(data); // accountant_hr
+  else { MONEY_SYM = 'GH\u20B5'; document.getElementById('dash-content').innerHTML = financeHtml(data); } // accountant_hr
+  if (data.agent.role === 'master' || data.agent.role === 'accountant_hr') loadPayouts();
 
   loadResourcesTab();
 }
@@ -386,7 +394,8 @@ function stateTag(r) {
 
 // Phone (tap to call), WhatsApp and email for an agent; shown to the master and Accountant/HR only
 // (the server sends contacts to no one else).
-function waNum(p) { const d = String(p || '').replace(/\D/g, ''); return d.startsWith('0') && d.length === 10 ? '233' + d.slice(1) : d; }
+// local numbers to international: Ghana 0XX XXX XXXX (10 digits), Nigeria 0XXX XXX XXXX (11 digits)
+function waNum(p) { const d = String(p || '').replace(/\D/g, ''); return d.startsWith('0') && d.length === 10 ? '233' + d.slice(1) : d.startsWith('0') && d.length === 11 ? '234' + d.slice(1) : d; }
 function contactHtml(a, compact) {
   if (!a || (!a.phone && !a.email)) return '<span style="color:var(--text-faint);">\u2014</span>';
   const ph = a.phone ? `<a href="tel:${E(a.phone)}" style="color:var(--text);white-space:nowrap;">${E(a.phone)}</a> <a href="https://wa.me/${waNum(a.phone)}" target="_blank" rel="noopener" title="WhatsApp" style="color:#25d366;font-weight:600;font-size:12px;">WhatsApp</a>` : '';
@@ -417,6 +426,7 @@ async function openMember(code) {
     const d = await res.json();
     if (!res.ok || !d.ok) { body.innerHTML = `<p class="status-msg error show" style="margin-top:40px;">${E(d.error || 'Could not load this member.')}</p>`; return; }
     const m = d.member;
+    if (d.symbol) MONEY_SYM = d.symbol; // sales values come in the viewer's own currency
     const crumbs = d.path.map((p, i) => i === d.path.length - 1
       ? `<span style="color:var(--text);">${E(p.full_name)}</span>`
       : memberLink(p)).join(' <span>\u203A</span> ');
@@ -433,7 +443,7 @@ async function openMember(code) {
       ${(m.phone || m.email) ? `<p style="font-size:14px;margin:-12px 0 20px;">${contactHtml(m)}</p>` : ''}
       <div class="stat-cards" style="margin-bottom:22px;">
         <div class="stat-card"><div class="label">Their sales</div><div class="value">${m.saleCount}</div></div>
-        <div class="stat-card"><div class="label">Sales value</div><div class="value">GH\u20B5${Math.round(m.totalSales).toLocaleString('en-US')}</div></div>
+        <div class="stat-card"><div class="label">Sales value</div><div class="value">${MONEY_SYM}${Math.round(m.totalSales).toLocaleString('en-US')}</div></div>
         <div class="stat-card"><div class="label">Recruited</div><div class="value">${d.recruits.length} <span style="font-size:14px;color:var(--text-faint);">of 10</span></div></div>
       </div>
       <div class="section-title" style="margin-top:0;">Who they recruited</div>
@@ -464,6 +474,7 @@ function closeTeamPanel() {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTeamPanel(); });
 
 function renderMarketerDashboard(data) {
+  MONEY_SYM = data.symbol || 'GH\u20B5'; // their own currency
   const c = document.getElementById('dash-content');
   const link = window.location.origin + '/careers.html?ref=' + encodeURIComponent(data.agent.code);
   const levels = data.levels || [];
@@ -595,15 +606,24 @@ function financeHtml(data) {
             <td style="white-space:nowrap;">${joinedHtml(a.created_at)}</td>
             <td style="text-transform:capitalize;">${E((a.role||'').replace('_',' '))}</td>
             <td style="font-family:var(--font-mono);">${E(((data.allAgents||[]).find(x => x.id === a.manager_id) || {}).code || '\u2014')}</td>
-            <td>${E(a.region||'\u2014')}</td>
+            <td>${E(a.region||'\u2014')}${a.country === 'NG' ? ' <span style="color:var(--text-faint);">\u00B7 Nigeria</span>' : ''}</td>
             <td><span class="tag ${a.is_active?'active':'inactive'}">${a.is_active?'Active':'Inactive'}</span></td>
             <td>${a.id === data.agent.id ? '' : `<button class="mini-btn" onclick="toggleAgentStatus('${a.id}',${!a.is_active})">${a.is_active?'Deactivate':'Reactivate'}</button>`}</td>
           </tr>`).join('')}</tbody>
       </table>
     ` : ''}
+    <div class="section-title">Payouts due</div>
+    <p style="color:var(--text-dim);font-size:13.5px;margin:-6px 0 14px;">Everything ready to pay now, by country, in the currency each marketer is paid in. Pay once a month, then tap <b>Mark paid</b> for each marketer you paid.</p>
+    <div id="payouts"><div class="es">Loading\u2026</div></div>
     <div class="section-title">All commissions</div>
     ${commissionTable(data.allCommissions, true)}
   `;
+}
+
+// A sale made in another currency (a Nigerian business pays in naira): its own amount, under the GH₵ figure.
+function foreign(r, key) {
+  if (!r.currency || r.currency === 'GHS' || r[key] == null) return '';
+  return `<div style="color:var(--text-faint);font-size:12px;">${money(r[key], CUR_SYM[r.currency] || r.currency + ' ')}</div>`;
 }
 
 function commissionTable(rows, showMarkPaid) {
@@ -621,13 +641,73 @@ function commissionTable(rows, showMarkPaid) {
           <td style="text-transform:uppercase;">${E(r.product)}</td>
           <td style="text-transform:capitalize;">${E((r.event_type||'').replace('_',' '))}</td>
           <td>${r.level ? 'Level ' + r.level + ' team' : 'Own sale'}</td>
-          <td>${GH(r.amount_paid)}</td>
-          <td>${GH(r.commission_amount)}</td>
+          ${showMarkPaid ? `<td>${CEDIS(r.amount_paid)}${foreign(r, 'local_amount_paid')}</td>
+          <td>${CEDIS(r.commission_amount)}${foreign(r, 'local_commission')}</td>` : `<td>${GH(r.sale_amount != null ? r.sale_amount : r.amount_paid)}</td>
+          <td>${GH(r.pay_amount != null ? r.pay_amount : r.commission_amount)}</td>`}
           <td>${stateTag(r)}</td>
           ${showMarkPaid ? `<td>${(r.payout_state === 'held' || r.payout_state === 'expired') ? '' : `<button class="mini-btn" onclick="toggleCommissionPaid('${r.id}',${r.status!=='paid'})">${r.status==='paid'?'Mark unpaid':'Mark paid'}</button>`}</td>` : ''}
         </tr>`).join('')}</tbody>
     </table>
   `;
+}
+
+/* ---------- Payouts due (Phase 4) ----------
+   Ghana: mobile money in cedis. Nigeria: Ghana mobile money can't pay into Nigeria, so they are paid
+   in naira through a transfer service (Grey, Eversend). netlify/functions/payouts-due.js. */
+let payoutsData = null;
+async function loadPayouts() {
+  const box = document.getElementById('payouts');
+  if (!box) return;
+  const { ok, data } = await callDash('payouts-due');
+  if (!ok || !data.ok) { box.innerHTML = `<div class="es">${E(data.error || 'Could not load payouts.')}</div>`; return; }
+  payoutsData = data;
+  if (!data.countries.length) { box.innerHTML = '<div class="es">Nothing to pay right now.</div>'; return; }
+  box.innerHTML = data.countries.map(c => `
+    <div class="payout-country" style="margin-bottom:26px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+        <div><strong style="font-size:16px;">${E(c.name)}</strong>
+          <span style="color:var(--text-dim);font-size:13px;"> \u00B7 ${c.agents.length} marketer(s) \u00B7 ${E(c.howToPay)}</span></div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <strong style="font-family:var(--font-mono);color:var(--gold);">${money(c.total, c.symbol)}</strong>
+          <button class="mini-btn" onclick="payoutsCSV('${c.country}')">Download CSV</button>
+        </div>
+      </div>
+      <table class="dash-table">
+        <thead><tr><th>Marketer</th><th>Code</th><th>Contact</th><th>${c.country === 'GH' ? 'Region' : 'State'}</th><th>Commissions</th><th>To pay</th><th></th></tr></thead>
+        <tbody>${c.agents.map(a => `
+          <tr>
+            <td>${E(a.full_name)}${a.is_active ? '' : ' <span class="tag inactive">Inactive</span>'}</td>
+            <td style="font-family:var(--font-mono);">${E(a.code)}</td>
+            <td>${contactHtml(a, true)}</td>
+            <td>${E(a.region || '\u2014')}</td>
+            <td>${a.count}</td>
+            <td style="font-family:var(--font-mono);white-space:nowrap;">${money(a.amount, c.symbol)}${a.converted ? `<div style="color:var(--text-faint);font-size:11.5px;font-family:var(--font-body,inherit);">includes sales in another currency, converted</div>` : ''}</td>
+            <td><button class="mini-btn" onclick="payOut('${c.country}','${a.id}')">Mark paid</button></td>
+          </tr>`).join('')}</tbody>
+      </table>
+    </div>`).join('');
+}
+
+async function payOut(country, agentId) {
+  const c = payoutsData.countries.find(x => x.country === country);
+  const a = c && c.agents.find(x => x.id === agentId);
+  if (!a) return;
+  if (!confirm(`Mark ${money(a.amount, c.symbol)} to ${a.full_name} (${a.code}) as paid?`)) return;
+  const { ok, data } = await callDash('mark-commission-paid', { body: { agentId, payAll: true, ids: a.ids } });
+  if (!ok || !data.ok) { alert(data.error || 'Could not update.'); return; }
+  await loadDashboard();
+}
+
+function payoutsCSV(country) {
+  const c = payoutsData.countries.find(x => x.country === country);
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const lines = [['Name', 'Code', 'Phone', 'Email', c.country === 'GH' ? 'Region' : 'State', 'Commissions', 'Amount (' + c.currency + ')', 'Includes converted amounts'].map(q).join(',')]
+    .concat(c.agents.map(a => [a.full_name, a.code, a.phone, a.email, a.region, a.count, a.amount.toFixed(2), a.converted ? 'yes' : ''].map(q).join(',')));
+  const blob = new Blob([lines.join('\r\n')], { type: 'text/csv' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `NYANSATEK payouts ${c.name} ${payoutsData.asOf.slice(0, 10)}.csv`;
+  link.click();
 }
 
 function copyRecruitLink() {

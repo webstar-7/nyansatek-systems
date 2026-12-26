@@ -240,6 +240,9 @@ exports.handler = async (event) => {
           plan: order.plan,
           amountPaidGHS: txn.amount / 100, // what was actually paid
           eventType: "initial_sale",
+          // the sale's own currency: naira from the saved quote outside Ghana
+          currency: country === "GH" ? "GHS" : quote.currency,
+          localAmount: country === "GH" ? txn.amount / 100 : Number(quote.local_amount) / 100,
         });
       } catch (commissionErr) {
         // Never let a commission-bookkeeping problem fail the customer's purchase.

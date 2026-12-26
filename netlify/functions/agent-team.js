@@ -19,6 +19,7 @@
 
 const { getAgentsClient } = require("./_supabase");
 const { getAuthenticatedAgent } = require("./_lib/agent-auth");
+const { moneyFor, saleAmount } = require("./_lib/agent-money");
 
 const MAX_DEPTH = 5;
 const PUBLIC_FIELDS = "id, full_name, code, region, is_active, created_at, manager_id, role";
@@ -74,7 +75,7 @@ exports.handler = async (event) => {
     let grand = [];
     if (ids.length) {
       const [s, g] = await Promise.all([
-        db.from("sales_attributions").select("agent_id, amount_paid").in("agent_id", ids).eq("level", 0),
+        db.from("sales_attributions").select("agent_id, amount_paid, currency, local_amount_paid").in("agent_id", ids).eq("level", 0),
         db.from("sales_agents").select("manager_id").in("manager_id", ids),
       ]);
       sales = s.data || [];
@@ -84,10 +85,11 @@ exports.handler = async (event) => {
     // Own sales of the member themselves, for the heading.
     const { data: memberSales } = await db
       .from("sales_attributions")
-      .select("amount_paid")
+      .select("amount_paid, currency, local_amount_paid")
       .eq("agent_id", member.id)
       .eq("level", 0);
 
+    const money = await moneyFor(viewer.country); // sales values in the viewer's own currency
     const depth = viewerAt === -1 ? null : viewerAt; // how many levels below the viewer
     const canSee = (a) => seesContacts || a.manager_id === viewer.id; // own recruits only
     const contact = (a) => (canSee(a) ? { phone: a.phone || null, email: a.email || null } : {});
@@ -104,9 +106,10 @@ exports.handler = async (event) => {
           ...contact(member),
           depth,
           saleCount: (memberSales || []).length,
-          totalSales: (memberSales || []).reduce((t, x) => t + Number(x.amount_paid || 0), 0),
+          totalSales: (memberSales || []).reduce((t, x) => t + saleAmount(x, money), 0),
         },
         path,
+        currency: money.currency, symbol: money.symbol,
         // Their recruits are one level further down; a marketer can open them while within 5 levels.
         canOpenRecruits: seesEveryone || depth + 1 <= MAX_DEPTH,
         recruits: (recruits || []).map((r) => {
@@ -119,7 +122,7 @@ exports.handler = async (event) => {
             joined: r.created_at,
             ...contact(r),
             saleCount: mine.length,
-            totalSales: mine.reduce((t, x) => t + Number(x.amount_paid || 0), 0),
+            totalSales: mine.reduce((t, x) => t + saleAmount(x, money), 0),
             recruits: grand.filter((x) => x.manager_id === r.id).length,
           };
         }),
