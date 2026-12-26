@@ -99,7 +99,7 @@ Done:
 - HRMS only offers the Ghana SSNIT/PAYE quick setup to organizations in Ghana.
 - NYANSATEK's own plan price stays in GH₵ everywhere.
 
-**For the Phase 2 session:** when a business signs up from Nigeria (or another country), have the provisioners set these columns, e.g. `country:'NG', currency:'NGN'`. Until then, new businesses start as Ghana/cedis and the owner can change it in Settings.
+**For the Phase 2 session:** when a business signs up from Nigeria (or another country), have the provisioners set these columns, e.g. `country:'NG', currency:'NGN'`. Until then, new businesses start as Ghana/cedis and the owner can change it in Settings. **Done 26 Dec:** `verify-and-provision.js` step 4c sets them for every sign-up outside Ghana (HRMS gets the full country name, as it already uses).
 
 - Add country, currency and a number/date format to each organisation's settings: `biz_orgs` in nyansatek-misc, plus POS, School, Gold and HRMS in their own projects. A new sign-up defaults to the country it bought in.
 - Every money display uses the organisation's currency, via one shared formatter: `cloud.js` for the 8 biz apps (diagnostics is the master copy, so keep all 8 identical), and the equivalent in the older apps.

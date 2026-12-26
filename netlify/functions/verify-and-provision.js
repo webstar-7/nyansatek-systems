@@ -20,7 +20,7 @@
    tenant data — see getJobsClient() in _supabase.js).
    ============================================================ */
 
-const { CATALOG, isAcceptedPrice, acceptedPrices, countryOf } = require("./_catalog");
+const { CATALOG, isAcceptedPrice, acceptedPrices, countryOf, COUNTRIES } = require("./_catalog");
 const { getSupabaseFor, getJobsClient, getAgentsClient } = require("./_supabase");
 const { generateBusinessSlug, generateTempPassword } = require("./_lib/credentials");
 const { sendSMS, sendEmail, welcomeEmailHTML } = require("./_lib/notify");
@@ -257,6 +257,18 @@ exports.handler = async (event) => {
         currency: country === "GH" ? "GHS" : quote.currency, reference,
       }, { onConflict: "product,tenant_id" });
     } catch (e) { console.error("tenant_billing write failed (non-fatal):", e); }
+
+    // ---- 4c. outside Ghana: the app itself shows money in the business's currency (Phase 3 columns) ----
+    // New businesses default to Ghana/cedis; HRMS keeps the country's full name, the others its code.
+    if (country !== "GH") {
+      try {
+        const cur = quote.currency;
+        const where = BIZ_APPS.includes(order.product) ? "biz_orgs" : tenantTable;
+        const value = order.product === "hrms" ? { country: COUNTRIES[country].name, currency: cur } : { country, currency: cur };
+        const { error: locErr } = await tenantDb.from(where).update(value).eq("id", tenant.id);
+        if (locErr) throw locErr;
+      } catch (e) { console.error("setting the business's country failed (non-fatal; the owner can change it in Settings):", e); }
+    }
 
     // ---- 5. notify the customer ----
     await jobsDb.from("provisioning_jobs").update({ state: "notifying" }).eq("reference", reference);

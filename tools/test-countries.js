@@ -35,7 +35,8 @@ function fakeDb(tables) {
   }
   return { from: q, tables };
 }
-const db = fakeDb({ fx_rates: [{ currency: "NGN", ghs_per_unit: 1 / 118.275, fetched_at: new Date().toISOString() }] });
+const db = fakeDb({ fx_rates: [{ currency: "NGN", ghs_per_unit: 1 / 118.275, fetched_at: new Date().toISOString() }],
+  organizations: [{ id: "11111111-1111-1111-1111-111111111111", country: "GH", currency: "GHS" }, { id: "44444444-4444-4444-4444-444444444444", country: "GH", currency: "GHS" }] });
 require.cache[require.resolve(F + "_supabase.js")] = { exports: {
   getJobsClient: () => db, getAgentsClient: () => db, getSupabaseFor: () => db, isConfigured: () => true } };
 // notifications and provisioners: record calls instead of sending
@@ -98,12 +99,15 @@ global.fetch = async (url) => {
   const tb = (db.tables.tenant_billing || []).find((t) => t.reference === q3.reference);
   ok(tb && tb.country === "NG" && tb.currency === "NGN" && tb.product === "pos", "country recorded for renewals: " + JSON.stringify(tb && { country: tb.country, currency: tb.currency }));
   ok(!sent.some((s) => s[0] === "sms") && sent.some((s) => s[0] === "email"), "login sent by email only (no Ghana SMS to a Nigerian number)");
+  const org = db.tables.organizations.find((o) => o.id === "11111111-1111-1111-1111-111111111111");
+  ok(org.country === "NG" && org.currency === "NGN", "the shop's own app is set to Nigeria / naira");
   console.log("verify-and-provision (Ghana unchanged)");
   paystack = { status: "success", currency: "GHS", amount: 9900, channel: "mobile_money" };
   sent.length = 0;
   r = await call(verify, { reference: "NYT-pos-gh1", order: { ...order, country: "GH", phone: "0244000000" } });
   ok(r.code === 200, "Ghana GH₵99 accepted without any quote");
   ok(sent.some((s) => s[0] === "sms"), "Ghana still gets the SMS");
+  ok(db.tables.organizations.find((o) => o.id === "44444444-4444-4444-4444-444444444444").country === "GH", "a Ghana shop's app stays on Ghana / cedis");
   paystack = { status: "success", currency: "GHS", amount: 20000, channel: "mobile_money" };
   r = await call(verify, { reference: "NYT-pos-gh2", order: { ...order, country: undefined, phone: "0244000000" } });
   ok(r.code === 200, "old page (no country, old GH₵200 price) still served during the grace period");
