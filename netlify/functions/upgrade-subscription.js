@@ -127,7 +127,7 @@ exports.handler = async (event) => {
       update.paystack_authorization_code = txn.authorization.authorization_code;
       update.paystack_subscription_code = await createCardSubscription({
         email: tenant.contact_email || tenant.email,
-        planCode: yearlyPlan.paystackPlanCode,
+        planCode: where.country === "GH" ? yearlyPlan.paystackPlanCode : null,   // Plans are Ghana cedi prices only (see verify-and-provision.js)
         authorizationCode: txn.authorization.authorization_code,
       });
     } else {

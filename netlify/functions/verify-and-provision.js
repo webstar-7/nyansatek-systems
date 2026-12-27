@@ -181,7 +181,10 @@ exports.handler = async (event) => {
       billingUpdate.paystack_authorization_code = txn.authorization.authorization_code;
       billingUpdate.paystack_subscription_code = await createCardSubscription({
         email: order.email,
-        planCode: catalogPlan.paystackPlanCode,
+        // Paystack Plans hold one fixed cedi amount (the Ghana price). Customers outside Ghana pay
+        // their own local price converted at the day's rate, so they are never put on a Plan:
+        // with no plan code they renew from inside the app at that day's rate.
+        planCode: country === "GH" ? catalogPlan.paystackPlanCode : null,
         authorizationCode: txn.authorization.authorization_code,
       });
     } else {
