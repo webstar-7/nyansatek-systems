@@ -108,6 +108,11 @@
     <div id="apply-error" class="status-msg error"></div>
 
     <form id="apply-form">
+      <!-- Robot trap: hidden from people and screen readers; robots that fill every box fill this one. -->
+      <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+        <label for="nt-hp">Leave this empty</label>
+        <input type="text" id="nt-hp" name="nt-hp" tabindex="-1" autocomplete="off">
+      </div>
       <div class="field">
         <label for="fullName">Full name</label>
         <input type="text" id="fullName" required>
@@ -252,6 +257,7 @@
 // pre-fills and locks their code as the new marketer's sponsor.
 const params = new URLSearchParams(window.location.search);
 const refCode = params.get('ref');
+const formOpenedAt = Date.now();   // sent as fillMs: real people take more than a few seconds
 if (refCode) {
   document.getElementById('sponsorCode').value = refCode;
   document.getElementById('sponsorCode').readOnly = true;
@@ -284,6 +290,8 @@ document.getElementById('apply-form').addEventListener('submit', async (e) => {
     password,
   };
   payload.sponsorCode = document.getElementById('sponsorCode').value.trim();
+  payload.website = document.getElementById('nt-hp').value;   // a name browsers never autofill
+  payload.fillMs = Date.now() - formOpenedAt;
 
   try {
     const res = await fetch('/.netlify/functions/register-agent', {

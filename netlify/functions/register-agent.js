@@ -47,6 +47,60 @@ const COMMISSION_RATES = { marketer: 10 };
 // The master is a marketer too, and earns on his team like any sponsor (see _lib/billing.js).
 const SPONSOR_ROLES = ["marketer", "master", "sales_rep", "sales_manager"]; // the last two: pre-remodel rows
 
+// ---- Who is signing up, and keeping robots out (27 Dec 2026) ----
+// An automated test ("qa-test-…") signed up two fake marketers on 27 Dec, and nothing showed
+// who sent it. So every attempt now (1) writes one line to the Netlify function log and
+// (2) is saved in agent_signup_log (nyansatek-misc) with its address, country, browser and outcome.
+// Robot checks that a real recruit never sees: a hidden "website" box people can't see (robots
+// fill it), a form filled in under 4 seconds, too many signups from one address, and test names.
+// The sponsor example NAS0001 stays on purpose, so real recruits get in without friction.
+const MIN_FILL_MS = 4000;
+const MAX_SIGNUPS_PER_HOUR = 10;  // per address: generous, mobile networks share addresses
+const MAX_ATTEMPTS_PER_HOUR = 30;
+const TEST_NAME = /\bqa[-_ ]?test\b/i;
+
+function visitor(event) {
+  const h = event.headers || {};
+  let country = h["x-country"] || "";
+  if (!country && h["x-nf-geo"]) {
+    try { country = JSON.parse(Buffer.from(h["x-nf-geo"], "base64").toString("utf8")).country.code || ""; } catch (e) { /* ignore */ }
+  }
+  return {
+    ip: h["x-nf-client-connection-ip"] || (h["x-forwarded-for"] || "").split(",")[0].trim() || "",
+    country,
+    ua: (h["user-agent"] || "").slice(0, 300),
+    referer: (h["referer"] || "").slice(0, 300),
+  };
+}
+
+function safeDb() { try { return getAgentsClient(); } catch (e) { return null; } }
+
+async function record(db, who, body, outcome, detail, code) {
+  const row = {
+    ip: who.ip || null, geo_country: who.country || null, user_agent: who.ua || null, referer: who.referer || null,
+    email: (body && typeof body.email === "string" ? body.email.slice(0, 200) : null),
+    full_name: (body && typeof body.fullName === "string" ? body.fullName.slice(0, 200) : null),
+    sponsor_code: (body && typeof (body.sponsorCode || body.managerCode) === "string" ? String(body.sponsorCode || body.managerCode).slice(0, 60) : null),
+    outcome, detail: detail ? String(detail).slice(0, 300) : null, agent_code: code || null,
+  };
+  console.log("signup-attempt " + JSON.stringify(row));
+  try { if (db) await db.from("agent_signup_log").insert(row); } catch (e) { /* logging must never block a signup */ }
+}
+
+async function recentCount(db, ip, onlyOk) {
+  if (!db || !ip) return 0;
+  try {
+    let q = db.from("agent_signup_log").select("id", { count: "exact", head: true })
+      .eq("ip", ip).gte("created_at", new Date(Date.now() - 3600e3).toISOString());
+    if (onlyOk) q = q.eq("outcome", "ok");
+    const { count, error } = await q;
+    return error ? 0 : (count || 0);
+  } catch (e) { return 0; }
+}
+
+// A robot is told the same thing as a person with a slow connection, so it learns nothing.
+const ROBOT_REPLY = { statusCode: 400, body: JSON.stringify({ error: "We couldn't submit your application. Please wait a moment and try again." }) };
+
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method not allowed" };
@@ -56,7 +110,24 @@ exports.handler = async (event) => {
   try {
     body = JSON.parse(event.body);
   } catch {
+    await record(safeDb(), visitor(event), null, "rejected", "invalid JSON");
     return { statusCode: 400, body: JSON.stringify({ error: "Invalid JSON" }) };
+  }
+  const who = visitor(event);
+  const logDb = safeDb();
+
+  // ---- robot checks (invisible to real recruits) ----
+  if (body.website) { await record(logDb, who, body, "robot", "hidden box filled"); return ROBOT_REPLY; }
+  const fillMs = Number(body.fillMs);
+  if (!Number.isFinite(fillMs) || fillMs < MIN_FILL_MS) {   // the careers page always sends it; a script posting straight here does not
+    await record(logDb, who, body, "robot", (Number.isFinite(fillMs) ? "filled in " + Math.round(fillMs) + " ms" : "not sent from the careers page")); return ROBOT_REPLY;
+  }
+  if (TEST_NAME.test(String(body.fullName || "")) || TEST_NAME.test(String(body.email || ""))) {
+    await record(logDb, who, body, "robot", "test name"); return ROBOT_REPLY;
+  }
+  if (await recentCount(logDb, who.ip, false) >= MAX_ATTEMPTS_PER_HOUR || await recentCount(logDb, who.ip, true) >= MAX_SIGNUPS_PER_HOUR) {
+    await record(logDb, who, body, "limited", "too many from this address this hour");
+    return { statusCode: 429, body: JSON.stringify({ error: "Too many applications from this connection. Please try again in an hour." }) };
   }
 
   const { role, fullName, email, phone, region, password, inviteCode } = body;
@@ -64,16 +135,20 @@ exports.handler = async (event) => {
   const sponsorCode = body.sponsorCode || body.managerCode; // managerCode: older form field name
 
   if (role !== "marketer") {
+    await record(logDb, who, body, "rejected", "invalid role");
     return { statusCode: 400, body: JSON.stringify({ error: "Invalid role" }) };
   }
   if (!fullName || !email || !phone || !region || !password) {
+    await record(logDb, who, body, "rejected", "missing fields");
     return { statusCode: 400, body: JSON.stringify({ error: "Missing required fields" }) };
   }
   const okRegion = country === "GH" ? !!REGION_CODES[region] : country === "NG" ? NG_STATES.includes(region) : OTHER_REGIONS[country].includes(region);
   if (!okRegion) {
+    await record(logDb, who, body, "rejected", "invalid region");
     return { statusCode: 400, body: JSON.stringify({ error: country === "NG" ? "Invalid state" : "Invalid region" }) };
   }
   if (password.length < 8) {
+    await record(logDb, who, body, "rejected", "short password");
     return { statusCode: 400, body: JSON.stringify({ error: "Password must be at least 8 characters" }) };
   }
 
@@ -83,6 +158,7 @@ exports.handler = async (event) => {
     let managerId = null;
 
     if (!sponsorCode || !sponsorCode.trim()) {
+      await record(logDb, who, body, "rejected", "no sponsor code");
       return { statusCode: 400, body: JSON.stringify({ error: "Your sponsor's code is required" }) };
     }
     const given = sponsorCode.trim();
@@ -97,6 +173,7 @@ exports.handler = async (event) => {
         .eq("is_active", true)
         .maybeSingle();
       if (!sponsor) {
+        await record(logDb, who, body, "rejected", "sponsor not found: " + given);
         return { statusCode: 404, body: JSON.stringify({ error: "That sponsor code wasn't found or is inactive" }) };
       }
       managerId = sponsor.id; // manager_id holds the sponsor
@@ -124,6 +201,7 @@ exports.handler = async (event) => {
       const msg = /already.*registered|already exists/i.test(authErr.message || "")
         ? "An account with this email already exists."
         : `Could not create account: ${authErr.message}`;
+      await record(logDb, who, body, "rejected", msg);
       return { statusCode: 400, body: JSON.stringify({ error: msg }) };
     }
 
@@ -148,9 +226,11 @@ exports.handler = async (event) => {
       return { statusCode: 500, body: JSON.stringify({ error: `Could not save your record: ${insertErr.message}` }) };
     }
 
+    await record(logDb, who, body, "ok", null, code);
     return { statusCode: 200, body: JSON.stringify({ ok: true, code }) };
   } catch (err) {
     console.error("register-agent error:", err);
+    await record(logDb, who, body, "error", err && err.message);
     return { statusCode: 500, body: JSON.stringify({ error: "Internal error" }) };
   }
 };
