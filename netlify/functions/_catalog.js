@@ -49,7 +49,8 @@
    ================================================================ */
 
 /* ---- 2027 PRICE CHANGE: two safety rules (added with Phase 1) ----
-   1. paystackPlanCode is null everywhere. When set, a CARD payment at
+   1. (29 Dec 2026: new Plans at the 2027 prices are now set in PAYSTACK_PLAN_CODES below.)
+      Before that, paystackPlanCode was null everywhere. When set, a CARD payment at
       checkout (or a card monthly->yearly upgrade) subscribes the card to
       that Paystack Plan, and Paystack then charges the PLAN's stored
       amount on every renewal. The POS and School Plans in the Paystack
@@ -183,6 +184,40 @@ const CATALOG = {
 };
 
 // ---- Pre-2027 prices, still accepted (never charged) until LEGACY_UNTIL. See the note above POS_PLANS. ----
+/* ---- Paystack Plan codes (added 29 Dec 2026, read from Robert's Paystack dashboard) ----
+   Each product has its own Plans, so each gets its own copy of its plan objects here (the
+   shared POS_PLANS / BIZ_99 / BIZ_199 objects are never changed). Plans are cedi prices,
+   so only Ghana card customers are put on them (verify-and-provision.js, upgrade-subscription.js).
+   A code Paystack doesn't recognise only means that customer renews from inside the app;
+   /.netlify/functions/check-plans compares every code below with Paystack. */
+const PAYSTACK_PLAN_CODES = {
+  pos:         { standard: "PLN_ez02qfzpibedqdc", yearly: "PLN_dkear4a4gtcs51o" },
+  rest:        { standard: "PLN_8qnoqw2e1264cl6", yearly: "PLN_e3n1fxpbm9hzyr8" },
+  gym:         { standard: "PLN_2w3ijrwwb1a40rg", yearly: "PLN_ukxh4hwo3g16ytg" },
+  church:      { standard: "PLN_lx0yhdya6ftwv15", yearly: "PLN_7pyyh6p7o5uzuab" },
+  transport:   { standard: "PLN_ror7ytflh7vdpu3", yearly: "PLN_tltwxyaaxaw82yb" },
+  accounts:    { standard: "PLN_c9lm3k3kpspty2p", yearly: "PLN_08m2wwqlwexosyi" },
+  hotel:       { standard: "PLN_jwjeebu1gxld6a7", yearly: "PLN_ot6pf9oj09c8rmz" },
+  pharmacy:    { standard: "PLN_77yf32voyrroctp", yearly: "PLN_0e3sk90uhoo3rlr" },
+  clinic:      { standard: "PLN_h4fa87i1jkxmviq", yearly: "PLN_zcht5dkwg9850ca" },
+  diagnostics: { standard: "PLN_clwy9a8smd9hou4", yearly: "PLN_zfvi0q2c1aptqm0" },
+  gold:        { standard: "PLN_fwpn5qqcd826rmp", yearly: "PLN_qbyxsfolhtucvux" },
+  hrms:        { standard: "PLN_wnk1d36bu2q12wt", yearly: "PLN_n5qlwfjyfpsb00i" },
+  school: {
+    monthly: "PLN_bcjf15xnpn0gi1k",
+    yearly_300: "PLN_rxdsv75rd07wbtf", yearly_500: "PLN_oozs5ekdldbpwtq", yearly_800: "PLN_eitxxlbe4rnfnn8",
+    yearly_1000: "PLN_v4axcsjww832hnb", yearly_1500: "PLN_uo91nehe3ntpbk8", yearly_2000: "PLN_f2dglqfekpe1zl8",
+    yearly_2500: "PLN_t7drk8ju82p9hv0", yearly_3000: "PLN_vjsyequiazhtxj2", yearly_3500: "PLN_jaacxu7w3isr0mo",
+    yearly_4000: "PLN_3to649nkq1zjrfz", yearly_4500: "PLN_k6gnd0l7yi8e25z",
+  },
+};
+for (const [product, byPlan] of Object.entries(PAYSTACK_PLAN_CODES)) {
+  const entry = CATALOG[product];
+  const plans = {};
+  for (const [key, plan] of Object.entries(entry.plans)) plans[key] = { ...plan, paystackPlanCode: byPlan[key] || null };
+  entry.plans = plans;
+}
+
 const LEGACY_UNTIL = "2027-03-31";
 const OLD_200 = { standard: 20000, yearly: 200000 }, OLD_500 = { standard: 50000, yearly: 500000 };
 const LEGACY = {
@@ -257,4 +292,4 @@ function localPrice(product, planKey, country) {
   return amount ? { country: c, currency: COUNTRIES[c].currency, amount } : null;
 }
 
-module.exports = { CATALOG, acceptedPrices, isAcceptedPrice, LEGACY_UNTIL, COUNTRIES, LOCAL_PRICES, localPrice, countryOf };
+module.exports = { PAYSTACK_PLAN_CODES, CATALOG, acceptedPrices, isAcceptedPrice, LEGACY_UNTIL, COUNTRIES, LOCAL_PRICES, localPrice, countryOf };

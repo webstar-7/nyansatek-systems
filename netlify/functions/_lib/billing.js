@@ -37,7 +37,26 @@ function addCycle(fromDate, cycle) {
 }
 
 // ---- Card: create a real Paystack Subscription so future charges are silent ----
-async function createCardSubscription({ email, planCode, authorizationCode }) {
+async function createCardSubscription({ email, planCode, authorizationCode, expectedAmount, expectedCycle }) {
+  if (planCode && (expectedAmount || expectedCycle)) {
+    // Never subscribe a card to a Plan whose price or interval differs from the catalog
+    // (e.g. a Plan saved as "annually" by mistake): Paystack would charge the Plan's terms.
+    try {
+      const pr = await fetch(`${PAYSTACK_BASE}/plan/${encodeURIComponent(planCode)}`, { headers: paystackHeaders() });
+      const pj = await pr.json();
+      const wantInterval = expectedCycle === "yearly" ? "annually" : expectedCycle === "monthly" ? "monthly" : null;
+      const bad = !pr.ok || !pj.status || !pj.data
+        || (expectedAmount && pj.data.amount !== expectedAmount)
+        || (wantInterval && pj.data.interval !== wantInterval);
+      if (bad) {
+        console.error("Paystack Plan does not match the catalog -- not subscribing this card", { planCode, expectedAmount, expectedCycle, plan: pj && pj.data && { amount: pj.data.amount, interval: pj.data.interval } });
+        return null;
+      }
+    } catch (e) {
+      console.error("Could not check the Paystack Plan -- not subscribing this card", planCode, e && e.message);
+      return null;
+    }
+  }
   if (!planCode) {
     // No Paystack Plan configured yet for this catalog entry -- the
     // initial payment still succeeded, it just won't auto-renew until

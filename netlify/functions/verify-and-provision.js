@@ -185,6 +185,8 @@ exports.handler = async (event) => {
         // their own local price converted at the day's rate, so they are never put on a Plan:
         // with no plan code they renew from inside the app at that day's rate.
         planCode: country === "GH" ? catalogPlan.paystackPlanCode : null,
+        expectedAmount: catalogPlan.price,
+        expectedCycle: catalogPlan.cycle,
         authorizationCode: txn.authorization.authorization_code,
       });
     } else {
