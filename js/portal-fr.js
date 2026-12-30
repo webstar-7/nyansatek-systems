@@ -5,6 +5,8 @@ window.NT_FR = {
   "Call cards to hand out when you recruit": "Des cartes à distribuer quand vous recrutez",
   "The front has your name, phone and email, and a QR code that opens your own recruiting link. The back shows the M1–M6 plan and what it pays. 10 cards fit on each A4 sheet.": "Au recto : votre nom, votre téléphone, votre email et un QR code qui ouvre votre propre lien de recrutement. Au verso : le plan M1–M6 et ce qu’il rapporte. 10 cartes tiennent sur chaque feuille A4.",
   "Print my cards": "Imprimer mes cartes",
+  "Phone on your cards": "Téléphone sur vos cartes",
+  "Email on your cards": "Email sur vos cartes",
   "Print on thick card, two-sided (flip on the long edge), at “Actual size”, not “Fit to page”. Then cut along the marks. To keep a copy, choose “Save as PDF” in the print window.": "Imprimez sur du papier cartonné, recto verso (retournement sur le bord long), en « Taille réelle », pas « Ajuster à la page ». Puis découpez le long des repères. Pour garder une copie, choisissez « Enregistrer en PDF » dans la fenêtre d’impression.",
 
 "(max {0})": "(max. {0})",

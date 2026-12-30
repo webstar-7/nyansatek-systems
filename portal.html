@@ -108,6 +108,9 @@ table.dash-table tr:last-child td { border-bottom: none; }
 .mk-item .mk-acts { display: flex; gap: 6px; }
 .cc-prev { display: flex; gap: 14px; flex-wrap: wrap; padding: 14px; background: #e9e9e9; border-radius: var(--radius-sm); overflow-x: auto; }
 .cc-prev .ncc { box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+.cc-edit { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.cc-edit label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-faint); flex: 1 1 220px; }
+.cc-edit input { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--text); padding: 8px 10px; font-size: 14px; }
 .sr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
 .sr-item { background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px; display: flex; flex-direction: column; gap: 8px; }
 .sr-item video { width: 100%; aspect-ratio: 9 / 16; border-radius: 6px; display: block; background: #0D1320; object-fit: cover; }
@@ -546,6 +549,10 @@ function renderMarketerDashboard(data) {
         <h3>Call cards to hand out when you recruit</h3>
         <p>The front has your name, phone and email, and a QR code that opens your own recruiting link. The back shows the M1–M6 plan and what it pays. 10 cards fit on each A4 sheet.</p>
       </div></div>
+      <div class="cc-edit">
+        <label>Phone on your cards<input type="tel" id="cc-phone" autocomplete="tel"></label>
+        <label>Email on your cards<input type="email" id="cc-email" autocomplete="email"></label>
+      </div>
       <div class="cc-prev" id="cc-prev"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
         <button class="btn btn-gold" id="cc-print" type="button">Print my cards</button>
@@ -1110,9 +1117,28 @@ function ccPrint(a) {
     '<script>(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(function(){window.print()},300)})<\/script></body></html>');
   w.document.close();
 }
+// The phone and email on the cards can differ from the account's (a personal line, say): each marketer can change them
+// in the boxes above the preview, and the choice is kept on that device. Robert's card details are set here.
+var CC_DEFAULTS = { NAS0001: { phone: '0241621169', email: 'robert@nyansatek.systems' } };
+function ccContact(agent) {
+  var d = CC_DEFAULTS[agent.code] || {}, saved = {};
+  try { saved = JSON.parse(localStorage.getItem('nt_cc_' + agent.code) || '{}'); } catch (e) { /* private mode */ }
+  return { phone: saved.phone != null ? saved.phone : (d.phone || agent.phone || ''), email: saved.email != null ? saved.email : (d.email || agent.email || '') };
+}
 function drawCallCards(agent) {
   var box = document.getElementById('cc-prev'); if (!box || typeof qrcode !== 'function') return;
   ccAgent = agent;
+  var c = ccContact(agent), card = Object.assign({}, agent, c);
+  var ph = document.getElementById('cc-phone'), em = document.getElementById('cc-email');
+  if (ph && em && !ph.dataset.bound) {
+    ph.value = c.phone; em.value = c.email; ph.dataset.bound = '1';
+    var save = function () {
+      try { localStorage.setItem('nt_cc_' + agent.code, JSON.stringify({ phone: ph.value.trim(), email: em.value.trim() })); } catch (e) { /* private mode */ }
+      drawCallCards(agent);
+    };
+    ph.addEventListener('input', save); em.addEventListener('input', save);
+  }
+  agent = card;
   if (!document.getElementById('cc-css')) { var st = document.createElement('style'); st.id = 'cc-css'; st.textContent = CC_CSS; document.head.appendChild(st); }
   box.setAttribute('data-no-translate', '');   // the cards carry their own French, and the page translator must not touch names or numbers
   box.innerHTML = ccFront(agent) + ccBack(agent);
