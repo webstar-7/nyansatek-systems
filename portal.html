@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/styles.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <!-- Prices per country (flyers and price list), then French for marketers in Togo, Côte d'Ivoire and Cameroon (Phase 5) -->
+<script src="js/qrcode.js"></script>
 <script src="js/products.js"></script>
 <script src="js/portal-fr.js"></script>
 <script src="js/nt-i18n-app.js"></script>
@@ -105,6 +106,8 @@ table.dash-table tr:last-child td { border-bottom: none; }
 .mk-item img { width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; display: block; background: #0D1320; }
 .mk-item b { font-size: 12.5px; }
 .mk-item .mk-acts { display: flex; gap: 6px; }
+.cc-prev { display: flex; gap: 14px; flex-wrap: wrap; padding: 14px; background: #e9e9e9; border-radius: var(--radius-sm); overflow-x: auto; }
+.cc-prev .ncc { box-shadow: 0 2px 10px rgba(0,0,0,.25); }
 .sr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
 .sr-item { background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px; display: flex; flex-direction: column; gap: 8px; }
 .sr-item video { width: 100%; aspect-ratio: 9 / 16; border-radius: 6px; display: block; background: #0D1320; object-fit: cover; }
@@ -537,6 +540,18 @@ function renderMarketerDashboard(data) {
       </div></div>
       <div class="mk-grid" id="mk-grid"></div>
     </div>
+    <div class="deck" id="cc">
+      <div class="deck-head"><div>
+        <div class="eyebrow" style="font-size:11px;">Call cards</div>
+        <h3>Call cards to hand out when you recruit</h3>
+        <p>The front has your name, phone and email, and a QR code that opens your own recruiting link. The back shows the M1–M6 plan and what it pays. 10 cards fit on each A4 sheet.</p>
+      </div></div>
+      <div class="cc-prev" id="cc-prev"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn btn-gold" id="cc-print" type="button">Print my cards</button>
+      </div>
+      <p style="color:var(--text-faint);font-size:12px;margin:10px 0 0;">Print on thick card, two-sided (flip on the long edge), at “Actual size”, not “Fit to page”. Then cut along the marks. To keep a copy, choose “Save as PDF” in the print window.</p>
+    </div>
     <div class="deck" id="sr">
       <div class="deck-head"><div>
         <div class="eyebrow" style="font-size:11px;">Social media reels</div>
@@ -596,6 +611,7 @@ function renderMarketerDashboard(data) {
     ${commissionTable(data.commissions, false)}
   `;
   try { drawMaterials(data.agent); } catch (e) { console.error(e); }
+  try { drawCallCards(data.agent); } catch (e) { console.error(e); }
   try { drawReels(data.agent); } catch (e) { console.error(e); }
 }
 
@@ -1014,6 +1030,97 @@ function mkPNG(svg) {
   });
 }
 function mkFileName(id) { return 'NYANSATEK ' + (id === 'pricelist' ? 'price list' : MK_APPS.filter(function (x) { return x[0] === id; })[0][1].replace('NYANSATEK ', '').replace('&', 'and')) + '.png'; }
+// ---- call cards: 85 × 55 mm, the marketer's details and recruiting QR on the front, the M1–M6 plan on the back ----
+// The plan's money is shown in the marketer's currency, at the same ratio as our prices (GH₵99 POS = the local POS price),
+// rounded to one figure: GH₵1,000 a person → 50,000 CFA, ₦20,000, US$80. The rule itself stays the GH₵ equivalent.
+var CC_CSS = '.ncc{width:85mm;height:55mm;position:relative;overflow:hidden;background:#fff;color:#111;font-family:Inter,Arial,sans-serif;box-sizing:border-box;flex:none}' +
+  '.ncc *{box-sizing:border-box;margin:0;padding:0}.ncc b,.ncc .sg{font-family:"Space Grotesk",Arial,sans-serif}' +
+  '.ncc.f{display:flex;padding:5mm 4.5mm 4.5mm 5.5mm;gap:3mm}.ncc .l{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-width:0}' +
+  '.ncc .br{display:flex;align-items:center;gap:1.8mm}.ncc .br svg{width:6.2mm;height:6.2mm}.ncc .br span{font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;font-size:8.6pt;letter-spacing:.06em;line-height:1}.ncc .br small{display:block;font-weight:500;font-size:4.6pt;letter-spacing:.32em;color:#555;margin-top:.6mm}' +
+  '.ncc .nm{font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em}.ncc .ro{font-size:6.6pt;color:#444;margin-top:1mm}' +
+  '.ncc .ct{font-size:7pt;line-height:1.6;white-space:nowrap}.ncc .ct i{font-style:normal;display:inline-block;width:8mm;color:#777;font-size:5.4pt;letter-spacing:.06em;text-transform:uppercase}' +
+  '.ncc .r{width:25mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8mm}.ncc .qr{width:23mm;height:23mm}.ncc .qr svg{width:100%;height:100%;display:block}.ncc .sc{font-size:5.9pt;text-align:center;line-height:1.35}' +
+  '.ncc.b{padding:4mm 5mm 3.5mm}.ncc .h{font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;font-size:9pt;letter-spacing:-.01em}' +
+  '.ncc .tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1mm;margin-top:2mm}.ncc .t{border:.25mm solid #111;border-radius:1mm;padding:1.1mm 1.3mm 1.2mm;min-height:11.5mm}' +
+  '.ncc .t .tp{display:flex;justify-content:space-between;align-items:baseline;gap:1mm}.ncc .t b{font-weight:700;font-size:7.4pt}.ncc .t span{font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;font-size:6.3pt;white-space:nowrap}' +
+  '.ncc .t p{font-size:4.4pt;color:#444;line-height:1.3;margin-top:.6mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ncc .t.on{background:#111;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ncc .t.on p{color:#ddd}' +
+  '.ncc .to{display:flex;justify-content:space-between;align-items:baseline;gap:2mm;margin-top:1.8mm;padding-top:1.2mm;border-top:.3mm solid #111;font-size:6pt;font-weight:600}.ncc .to b{font-size:8.4pt;white-space:nowrap}' +
+  '.ncc .no{font-size:4.5pt;color:#666;margin-top:1mm;line-height:1.35}';
+var CC_LOGO = '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111"/><g fill="none" stroke="#fff" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 32C32 21 24 15 18 20C12 25 15 34 24 34C29 34 32 31 32 32C32 40 40 47 46 43"/><path d="M32 32C32 21 40 15 46 20C52 25 49 34 40 34C36.4 34 33.6 32.6 32.4 30.8M30.2 33.6C27 39 20 45 18 43"/></g></svg>';
+function ccFr() { return !!(window.NTI18N && NTI18N.get() === 'fr'); }
+function ccQR(text) {
+  var q = qrcode(0, 'M'); q.addData(text); q.make();
+  var n = q.getModuleCount(), d = '';
+  for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (q.isDark(y, x)) d += 'M' + x + ',' + y + 'h1v1h-1z';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges"><path d="' + d + '" fill="#111"/></svg>';
+}
+// the plan's money in the marketer's currency
+function ccMoney(a) {
+  var c = mkCountry(a), pos = typeof priceIn === 'function' ? priceIn('pos', 'standard', c) : null;
+  var ratio = c === 'GH' || !pos ? 1 : (pos.amount / 100) / 99;
+  var two = function (x) { var p = Math.pow(10, Math.floor(Math.log10(x))); return Math.round(x / p) * p; };   // one figure: 50,505 → 50,000
+  var sym = c === 'GH' || !pos ? 'GH\u20B5' : pos.symbol.trim(), cfa = pos && (pos.currency === 'XOF' || pos.currency === 'XAF');
+  var sale = c === 'GH' ? 1000 : two(1000 * ratio), min = c === 'GH' ? 100 : two(100 * ratio);
+  var big = function (v) { var u = v >= 1e9 ? [1e9, ccFr() ? ' Md' : 'B'] : v >= 1e6 ? [1e6, 'M'] : v >= 1e3 ? [1e3, 'K'] : [1, '']; var n = Math.round(v / u[0] * 10) / 10; return (ccFr() ? String(n).replace('.', ',') : n) + u[1]; };
+  var fmt = function (v) { var t = Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ccFr() || cfa ? '\u202f' : ','); return cfa ? t + '\u00a0' + sym : sym + t; };
+  var fmtBig = function (v) { return cfa ? big(v) + '\u00a0' + sym : sym + big(v); };
+  return { sale: sale, min: min, fmt: fmt, fmtBig: fmtBig, total: sale * 1234.6 };
+}
+function ccFront(a) {
+  var fr = ccFr(), link = window.location.origin + '/careers.html?ref=' + encodeURIComponent(a.code), name = a.full_name || '';
+  var size = name.length > 26 ? 9.2 : name.length > 21 ? 10.2 : 11.2;
+  return '<div class="ncc f"><div class="l">' +
+    '<div class="br">' + CC_LOGO + '<span>NYANSATEK<small>SYSTEMS</small></span></div>' +
+    '<div><div class="nm" style="font-size:' + size + 'pt">' + mkEsc(name) + '</div><div class="ro">' + (fr ? 'Marketeur NYANSATEK' : 'NYANSATEK Marketer') + '</div></div>' +
+    '<div class="ct">' + (a.phone ? '<div><i>' + (fr ? 'Tél' : 'Tel') + '</i>' + mkEsc(a.phone) + '</div>' : '') + (a.email ? '<div><i>Email</i>' + mkEsc(a.email) + '</div>' : '') + '<div><i>Web</i>nyansatek.systems</div></div>' +
+    '</div><div class="r"><div class="qr">' + ccQR(link) + '</div><div class="sc">' + (fr ? 'Scannez pour rejoindre<br>mon équipe. <b>C’est gratuit.</b>' : 'Scan to join my team.<br><b>It’s free.</b>') + '</div></div></div>';
+}
+function ccBack(a) {
+  var fr = ccFr(), m = ccMoney(a), s = m.sale;
+  var rows = fr
+    ? [['M1', s * .1, 'Vous : 10 recrues + ' + m.fmtBig(s), '10 % pour vous'], ['M2', s * .5, 'Vos 10 : ' + m.fmtBig(s * 10), '5 % pour vous'], ['M3', s * 4, 'Niveau 2 (100) : ' + m.fmtBig(s * 100), '4 % pour vous'],
+       ['M4', s * 30, 'Niveau 3 (1 000) : ' + m.fmtBig(s * 1000), '3 % pour vous'], ['M5', s * 200, 'Niveau 4 (10K) : ' + m.fmtBig(s * 1e4), '2 % pour vous'], ['M6', s * 1000, 'Niveau 5 (100K) : ' + m.fmtBig(s * 1e5), '1 % pour vous']]
+    : [['M1', s * .1, 'You: 10 recruits + ' + m.fmtBig(s), '10% to you'], ['M2', s * .5, 'Your 10: ' + m.fmtBig(s * 10), '5% to you'], ['M3', s * 4, 'Level 2 (100): ' + m.fmtBig(s * 100), '4% to you'],
+       ['M4', s * 30, 'Level 3 (1,000): ' + m.fmtBig(s * 1000), '3% to you'], ['M5', s * 200, 'Level 4 (10K): ' + m.fmtBig(s * 1e4), '2% to you'], ['M6', s * 1000, 'Level 5 (100K): ' + m.fmtBig(s * 1e5), '1% to you']];
+  return '<div class="ncc b"><div class="h">' + (fr ? 'Le plan M1–M6 : ce que vous gagnez' : 'The M1–M6 plan: what you earn') + '</div><div class="tl">' +
+    rows.map(function (r, i) { return '<div class="t' + (i ? '' : ' on') + '"><div class="tp"><b>' + r[0] + '</b><span>' + m.fmt(r[1]) + '</span></div><p>' + mkEsc(r[2]) + '<br>' + r[3] + '</p></div>'; }).join('') +
+    '</div><div class="to"><span>' + (fr ? 'Six mois, si chacun vend ' : 'Six months, if everyone sells ') + m.fmt(s) + (fr ? ' une fois' : ' once') + '</span><b>' + m.fmt(m.total) + '</b></div>' +
+    '<div class="no">' + (fr ? 'Une illustration. Les commissions sont payées uniquement sur de vraies ventes, jamais pour des inscriptions. Vendez environ ' + m.fmt(m.min) + ' par mois pour débloquer la commission d’équipe.'
+      : 'An illustration. Commission is paid only on real product sales, never for sign-ups. Keep selling ' + (mkCountry(a) === 'GH' ? '' : 'about ') + m.fmt(m.min) + ' a month to unlock team commission.') + '</div></div>';
+}
+// an A4 page of 10 cards, cut marks in the margin; backs line up with fronts when printed two-sided (flip on the long edge)
+function ccSheet(card) {
+  var L = 20, T = 11, W = 85, H = 55, marks = '', i;
+  for (i = 0; i < 3; i++) { var x = L + i * W; marks += '<i style="left:' + (x - .1) + 'mm;top:' + (T - 8) + 'mm;width:.2mm;height:6mm"></i><i style="left:' + (x - .1) + 'mm;top:' + (T + 5 * H + 2) + 'mm;width:.2mm;height:6mm"></i>'; }
+  for (i = 0; i < 6; i++) { var y = T + i * H; marks += '<i style="top:' + (y - .1) + 'mm;left:' + (L - 17) + 'mm;height:.2mm;width:15mm"></i><i style="top:' + (y - .1) + 'mm;left:' + (L + 2 * W + 2) + 'mm;height:.2mm;width:15mm"></i>'; }
+  marks += '<i style="left:' + (L + W - .05) + 'mm;top:' + T + 'mm;width:.1mm;height:' + 5 * H + 'mm;background:#e6e6e6"></i>';
+  for (i = 1; i < 5; i++) marks += '<i style="top:' + (T + i * H - .05) + 'mm;left:' + L + 'mm;height:.1mm;width:' + 2 * W + 'mm;background:#e6e6e6"></i>';
+  return '<div class="sheet"><div class="grid">' + new Array(11).join(card) + '</div>' + marks + '</div>';
+}
+function ccPrint(a) {
+  var w = window.open('', '_blank');
+  if (!w) { alert(ccFr() ? 'Autorisez les fenêtres pop-up pour ce site, puis réessayez.' : 'Allow pop-ups for this site, then try again.'); return; }
+  var title = 'NYANSATEK ' + (ccFr() ? 'cartes' : 'call cards') + ' ' + (a.full_name || '');
+  w.document.write('<!DOCTYPE html><html lang="' + (ccFr() ? 'fr' : 'en') + '" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><title>' + mkEsc(title) + '</title>' +
+    '<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">' +
+    '<style>@page{size:A4;margin:0}html,body{margin:0;padding:0;background:#fff}' + CC_CSS +
+    '.sheet{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;break-after:page}.grid{position:absolute;left:20mm;top:11mm;display:grid;grid-template-columns:85mm 85mm;grid-auto-rows:55mm}' +
+    '.sheet>i{position:absolute;background:#999}@media screen{body{background:#888}.sheet{margin:10px auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.3)}}</style></head><body>' +
+    ccSheet(ccFront(a)) + ccSheet(ccBack(a)) +
+    '<script>(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(function(){window.print()},300)})<\/script></body></html>');
+  w.document.close();
+}
+function drawCallCards(agent) {
+  var box = document.getElementById('cc-prev'); if (!box || typeof qrcode !== 'function') return;
+  ccAgent = agent;
+  if (!document.getElementById('cc-css')) { var st = document.createElement('style'); st.id = 'cc-css'; st.textContent = CC_CSS; document.head.appendChild(st); }
+  box.setAttribute('data-no-translate', '');   // the cards carry their own French, and the page translator must not touch names or numbers
+  box.innerHTML = ccFront(agent) + ccBack(agent);
+  var b = document.getElementById('cc-print'); if (b) b.onclick = function () { ccPrint(agent); };
+}
+var ccAgent = null;
+if (window.NTI18N && NTI18N.onChange) NTI18N.onChange(function () { if (ccAgent) drawCallCards(ccAgent); });
+
 function drawMaterials(agent) {
   var g = document.getElementById('mk-grid'); if (!g) return;
   g.innerHTML = MK_APPS.map(function (x) {
