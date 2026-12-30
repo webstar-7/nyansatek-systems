@@ -189,7 +189,7 @@ const CATALOG = {
    shared POS_PLANS / BIZ_99 / BIZ_199 objects are never changed). Plans are cedi prices,
    so only Ghana card customers are put on them (verify-and-provision.js, upgrade-subscription.js).
    A code Paystack doesn't recognise only means that customer renews from inside the app;
-   /.netlify/functions/check-plans compares every code below with Paystack. */
+   tools/check-plans.js compares every code below with Paystack (run it with PAYSTACK_SECRET_KEY set). */
 const PAYSTACK_PLAN_CODES = {
   pos:         { standard: "PLN_ez02qfzpibedqdc", yearly: "PLN_dkear4a4gtcs51o" },
   rest:        { standard: "PLN_8qnoqw2e1264cl6", yearly: "PLN_e3n1fxpbm9hzyr8" },

@@ -157,7 +157,7 @@ els.form.addEventListener("submit", async function (e) {
       showError(quote.error || "We couldn't prepare the payment. Nothing has been charged. Please try again.");
       return;
     }
-    quote = { reference: `NYT-${productId}-${Date.now()}`, chargePesewas: plan.price };
+    quote = { reference: `NYT-${productId}-${Date.now()}-${randomPart()}`, chargePesewas: plan.price };
   }
   const reference = quote.reference;
 
@@ -203,3 +203,9 @@ els.form.addEventListener("submit", async function (e) {
 
   handler.openIframe();
 });
+
+// Unguessable part of a payment reference (30 Dec 2026): references were only a timestamp.
+function randomPart() {
+  try { const a = new Uint32Array(2); crypto.getRandomValues(a); return a[0].toString(36) + a[1].toString(36); }
+  catch (e) { return Math.random().toString(36).slice(2, 10); }
+}

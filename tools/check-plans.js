@@ -1,10 +1,12 @@
 /* ============================================================
-   GET /.netlify/functions/check-plans
+   node tools/check-plans.js   (with PAYSTACK_SECRET_KEY set in the shell)
+   Moved out of netlify/functions on 30 Dec 2026 so the public can't call it:
+   it made 36 Paystack calls per request. All 36 codes were confirmed on 29 Dec.
    Compares every Paystack Plan code in _catalog.js with Paystack itself:
    does the code exist, and does it have the catalog's cedi price and
    interval? Read-only; shows plan codes and prices only (nothing secret).
    ============================================================ */
-const { CATALOG } = require("./_catalog");
+const { CATALOG } = require("../netlify/functions/_catalog");
 
 const reply = (statusCode, body) => ({ statusCode, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }, body: JSON.stringify(body, null, 2) });
 
@@ -37,3 +39,7 @@ exports.handler = async () => {
   const bad = rows.filter((r) => r.status !== "ok");
   return reply(200, { ok: bad.length === 0, checked: rows.length, problems: bad, all: rows });
 };
+
+if (require.main === module) {
+  exports.handler().then((r) => { console.log(r.body); process.exit(JSON.parse(r.body).ok ? 0 : 1); });
+}

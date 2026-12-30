@@ -18,14 +18,19 @@ function generateBusinessSlug(businessName) {
   return `${base}-${suffix}`;
 }
 
-// Human-typeable temp password: word-number-word style,
-// easier to read over SMS than a random hex string.
-const WORDS = ["kente", "asante", "adom", "nkosuo", "sanko", "nyame", "obaa", "kwame", "amma", "yaa"];
+// Human-typeable temp password: word-word-number, easy to read over SMS.
+// 30 Dec 2026: was 10 words and a 4-digit number from Math.random (900,000
+// possibilities). Now 24 words and a 6-digit number from crypto.randomInt
+// (over 500 million), and every user must change it at first login anyway.
+const crypto = require("crypto");
+const WORDS = ["kente", "asante", "adom", "nkosuo", "sanko", "nyame", "obaa", "kwame", "amma", "yaa",
+  "akwaaba", "sika", "nsuo", "dwom", "abusua", "nhyira", "kokoo", "aburo", "bayere", "ntoma",
+  "afua", "kofi", "esi", "kojo"];
 
 function generateTempPassword() {
-  const w1 = WORDS[Math.floor(Math.random() * WORDS.length)];
-  const w2 = WORDS[Math.floor(Math.random() * WORDS.length)];
-  const num = Math.floor(1000 + Math.random() * 9000);
+  const w1 = WORDS[crypto.randomInt(WORDS.length)];
+  const w2 = WORDS[crypto.randomInt(WORDS.length)];
+  const num = crypto.randomInt(100000, 1000000);
   return `${w1}-${w2}-${num}`;
 }
 
