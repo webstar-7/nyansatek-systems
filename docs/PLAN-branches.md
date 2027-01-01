@@ -148,6 +148,30 @@ There are no server-side stock columns; stock lives inside each app's own rows.
   Only apps listed in `BRANCH_APPS` can sell a branch (now: pharmacy): add an app there when its own lists and reports
   follow the branch. Business-app payments must carry their own reference (`MAN-BR-<app>-<business>-...`), a payment that
   can't be logged delivers nothing, and the same payment sent twice at once makes one branch.
+- 1 Jan 2027: **B3 done** (`cloud.js`, identical in all 8 repos; the copy in `accounts` is the original). Switched on per app by
+  `branchTables` in its APP_CONFIG (the tables each branch keeps to itself); only Pharmacy has it, the other 7 apps behave as before.
+  - **Owners** pick the branch at the top (remembered per device); **staff** see their branch's name and only work there. With one
+    branch there is no picker and nothing is tagged. **A row without `branch_id` belongs to Main**, so old records need no change.
+  - `NTC.branchRows(tbl[, branch])`, `NTC.branchOf(row)`, `NTC.multi()`, `NTC.branches()`, `NTC.branchId()`, `NTC.branchName(id)`. New rows are
+    tagged with the branch they were entered at; call `NTC.stamp()` before reading a per-branch table directly.
+  - **Settings > Branches**: list with paid-until date, Rename, Renew, Add a branch (Paystack; a slow confirmation is retried).
+    Users get a Branch. Ended over 7 days ago: staff see "paused", the owner a red notice. Demo businesses can't buy a branch.
+  - New branches, renewals and staff moves reach open devices within about 5 minutes. `APP_CONFIG.onData` runs after other devices' changes
+    arrive; `K.hold()` stops the redraw that emptied a half-filled cart when another till made a sale (used by Pharmacy's till).
+  - Shown to staff by the app, like POS: every branch's records are still on each staff device. Limiting that on the server is not done.
+- 1 Jan 2027: **B4 Pharmacy done.** Stock is no longer a number on the medicine: it is worked out per branch and batch from opening stock
+  (`moves`), deliveries, sales (each line keeps the batches it took), write-offs and `transfers`. This also **fixes the two-till
+  stock bug in Pharmacy**, online and offline. If two offline tills sell the same last units, the count settles on another batch.
+  - Medicines, customers and suppliers are shared; sales, deliveries, write-offs and activity are per branch. Price per branch: Edit
+    while working at that branch. Receipts show the branch and number per branch (D-0001, D2-0001). With 2+ branches only
+    the owner can delete a medicine.
+  - **Branch transfers** screen: owners move stock (first to expire first; batch and expiry go with it); staff see their branch's.
+  - **Reports:** Overview and Sales history show each branch, then the total. Guide section "More than one branch" (English, French).
+  - Tested in a browser with a stand-in backend (`tools/test-biz-branches`): two tills, offline, two branches, paying, French, phone.
+    The demo pharmacy's stock was converted. **Not yet tried:** a real Paystack payment for a branch.
+  - Not built for Pharmacy: closing count and low-stock notifications (POS has them from A5).
+- **Next: B5 Diagnostics** (then the order of the table below). For each app: set `branchTables`, read lists and reports with
+  `NTC.branchRows`, add the per-branch table then total, add the app to `BRANCH_APPS` in `add-branch.js`, French, guide.
 - 1 Jan 2027: **payment log fixed** (migration `subscription_renewals_accept_branches_and_all_apps`, nyansatek-pos).
   `subscription_renewals` only accepted 'renewal'/'upgrade' and 'pos'/'school', so POS and Restaurant **branch payments**
   (A4) and every **HRMS and business-app renewal** would have been left out of the log without an error, and that log is what
