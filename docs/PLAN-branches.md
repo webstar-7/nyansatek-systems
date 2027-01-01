@@ -181,12 +181,20 @@ There are no server-side stock columns; stock lives inside each app's own rows.
   for POS, Restaurant, School, Gold, HRMS and the 8 business apps, once per payment. A new subscription's first charge is set to
   the paid-until date, so nobody is charged twice at sign-up. If our database fails, Paystack is asked to send the notice again.
   In Paystack's dashboard the webhook must be on for live mode. Not yet seen with a real card subscription.
-- **Next: B5 Diagnostics** (then the order of the table below). For each app: set `branchTables`, read lists and reports with
-  `NTC.branchRows`, add the per-branch table then total, add the app to `BRANCH_APPS` in `add-branch.js`, French, guide.
-- 1 Jan 2027: **payment log fixed** (migration `subscription_renewals_accept_branches_and_all_apps`, nyansatek-pos).
-  `subscription_renewals` only accepted 'renewal'/'upgrade' and 'pos'/'school', so POS and Restaurant **branch payments**
-  (A4) and every **HRMS and business-app renewal** would have been left out of the log without an error, and that log is what
-  stops one payment being used twice. Nobody was affected: no renewals and no extra branches had been bought yet.
+- 1 Jan 2027: **B5 Diagnostics done.** Branches are collection centres feeding the main lab.
+  - A request, its payments and its release belong to the centre. Once samples are taken they appear in Main's worklist marked
+    "From <centre>"; the lab enters and approves results, the centre gives out the report. Scans and ECGs stay at the centre until they need
+    approval. Lab setup > Centres: tick a branch that tests its own samples.
+  - Patients, tests, referring doctors, commission and insurers are shared. Request and patient numbers differ per branch (DX2-0001, P2-0001);
+    a number used twice is flagged, and scanning it never guesses. Test prices can differ per branch. Receipts, reports and texts name the branch.
+  - Reagents are worked out per branch from `moves` and `transfers` ("Send to branch"), like Pharmacy.
+  - **Shared core, `mergeTables`:** when two people change one record, both changes are kept (a centre takes the payment while the lab types
+    results), online or offline. Before, the later save replaced the whole record, and results typed while another change arrived were lost.
+    Only Diagnostics' requests use it. Worth switching on for Clinic visits and Hotel bookings when their turn comes.
+  - Tested: `test_diagnostics.py`. Not built: recording when samples leave the centre and reach the lab.
+- **Next: B6 Clinic**, then the order of the table below. For each app: set `branchTables`, read lists and reports with
+  `NTC.branchRows`, add `NTC.branchTable` (each branch, then the total), `NTC.prefix` for numbers, add the app to `BRANCH_APPS` in
+  `add-branch.js`, French, guide.
 
 **Design:**
 1. `biz_branches` (org, name, main, active, plan cycle, paid-through) with a Main branch for every org, and
