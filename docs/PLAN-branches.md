@@ -192,9 +192,22 @@ There are no server-side stock columns; stock lives inside each app's own rows.
     results), online or offline. Before, the later save replaced the whole record, and results typed while another change arrived were lost.
     Only Diagnostics' requests use it. Worth switching on for Clinic visits and Hotel bookings when their turn comes.
   - Tested: `test_diagnostics.py`. Not built: recording when samples leave the centre and reach the lab.
-- **Next: B6 Clinic**, then the order of the table below. For each app: set `branchTables`, read lists and reports with
-  `NTC.branchRows`, add `NTC.branchTable` (each branch, then the total), `NTC.prefix` for numbers, add the app to `BRANCH_APPS` in
-  `add-branch.js`, French, guide.
+- 1 Jan 2027: **B6 to B11 done: every business app now has branches.** In each: branch picker, own numbers (M2-0001, BK2-0001...), receipts and
+  texts that name the branch, a table of each branch then the total on the Overview and the main report (owners), French, a guide section.
+  - **Clinic (B6):** queue, appointments, visits and payments per branch; patients shared, with history from every branch; practitioners can be
+    placed at one branch. Also fixed: the front desk could see and search diagnoses through Edit visit; an open form wrote back old values.
+  - **Church (B7):** members, giving, services, attendance and pledges per assembly. Owners move a member; past giving stays. Also fixed: the text
+    group "absent last Sunday" looked at a sample service, so it would have texted every member of a real church.
+  - **Gym (B8):** members and cards work at every branch; payments, check-ins and plan prices per branch.
+  - **Hotel (B9):** rooms, bookings and payments per property; guests shared. Also fixed: changing a room's rate changed old bills (a booking now
+    keeps its rate); payments taken at once both count; a room booked twice by two offline devices is flagged.
+  - **Transport (B10):** trips and takings per station; routes and vehicles shared; a station can sell seats on another station's trips and
+    keeps that money in its own takings.
+  - **Accounts (B11):** every journal entry belongs to a branch; ledger, trial balance and statements for this branch or the whole business;
+    "Send money to another branch" posts a balanced entry at each. Also fixed: Add line wiped the memo; an entry could be reversed twice.
+  - Tests: `tools/test-biz-branches`, one file per app. Not yet tried with real logins or a real payment.
+- **Left in Stage B:** limiting on the server which branches' records a staff device receives (today the app hides them); a closing count for
+  Pharmacy; sample dispatch for Diagnostics; fares per station; an accountant login that sees the whole business (today owners only).
 
 **Design:**
 1. `biz_branches` (org, name, main, active, plan cycle, paid-through) with a Main branch for every org, and
