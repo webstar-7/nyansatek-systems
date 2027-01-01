@@ -56,6 +56,20 @@ stock, staff and sales; the owner sees every branch from anywhere.
     on/off (Restaurant) is per branch. Offline edits at a non-Main branch are refused with a message.
   - **Staff:** a Branch column on each cashier/kitchen login (`set_staff_branch`).
   - Tested with a stand-in database in a browser (both apps) and in the real database (owner at a test branch).
+- 1 Jan 2027: **A4 done** (function `add-branch.js`; migration `branches_a4_rename`; repos `nyansatek-pos`, `rest`).
+  - **Settings > Branches** (owners): each branch with its paid-until date ("due" 3 days before, "ended" 7 days
+    after), Rename, Renew; "Add a branch" with a name and Monthly/Yearly.
+  - `add-branch` `mode: quote` gives the amount (Ghana GH₵79 / GH₵790; abroad 80% of the local price at today's
+    rate, e.g. 8,000 CFA a month in Togo); `mode: pay` checks the Paystack payment (GHS, at least the quote; 3%
+    allowed for rate movement abroad), records it in `subscription_renewals` (event_type `branch`, once per
+    reference), then creates the branch (paid one cycle from today; every item starts at 0 stock there, "made to
+    order" dishes copy Main's on/off) or renews it (from its paid-until date, or from today if it ended over a
+    week ago). Commission: `upgrade` for a new branch, `renewal` for a branch renewal.
+  - A branch more than 7 days past its paid-until date: its cashier/kitchen tills show a "paused" screen; the
+    owner sees a red notice while working there. Main is covered by the normal subscription.
+  - Tested: the function with stand-in services (quotes, new branch, repeat payment, short payment, renewal,
+    refusing to "renew" Main), and the Settings card in a browser.
+  - **Not yet:** branch renewals are manual (Renew button); automatic renewal with the main subscription could come later.
 
 ## Stage A: POS and Restaurant (nyansatek-pos database, repos `nyansatek-pos` and `rest`)
 
