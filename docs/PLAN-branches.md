@@ -84,6 +84,27 @@ stock, staff and sales; the owner sees every branch from anywhere.
     when a closing count finds items short.
   - The owner's Overview refreshes itself every minute while open.
   - Tested in the real database (move, refusal, count at a test branch, then cleaned up) and in a browser (both apps).
+- 1 Jan 2027: **A6 done** (migrations `branches_a6_recipes`, `branches_a6_recipe_available`; repos `nyansatek-pos`, `rest`).
+  - `product_recipes` (item -> ingredient, amount per one sold) and `products.is_ingredient`. `adjust_stock`
+    expands a recipe: selling the item takes its ingredients from the branch's stock (a void puts them back); one
+    level only (an ingredient can't have a recipe). Works for online, offline-synced and voided sales unchanged.
+  - `set_recipe` (owners) replaces an item's recipe and makes the item "made to order" and available (stock flag
+    100000) at every branch, so it is never refused for "no stock" and is left out of counts and low-stock alerts.
+  - Edit item (both apps): "This is an ingredient" (hidden from the till) and "Made from": add ingredients with
+    an amount per sale, or the tot helper (pick the bottle, type how many tots a bottle gives: amount = 1/N).
+    Shows the ingredient cost of one.
+  - Tested in the real database (gin tot from a bottle, jollof from rice; voids; refusal of nested recipes; test
+    items deleted afterwards) and in a browser (both apps).
+  - Small gaps: "This is an ingredient" is only in Edit (not the Create form); POS shows recipe items with the
+    stock flag (100000) as their stock.
+
+## Later: WhatsApp instead of SMS (Robert, 1 Jan 2027)
+
+SMS costs Robert money. Alerts to owners (low stock, closing-count shortages, later more) should move to
+WhatsApp. Options to weigh: the WhatsApp Business Platform (Meta's official API, directly or through a provider;
+needs a verified business and approved message templates; business-started messages are charged per message
+by Meta, usually less than SMS but not free), or free **in-app push notifications** to the owner's phone
+(the apps are already installable web apps). Until then, alerts go by SMS, Ghana only.
 
 ## Stage A: POS and Restaurant (nyansatek-pos database, repos `nyansatek-pos` and `rest`)
 
