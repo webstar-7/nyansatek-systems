@@ -103,7 +103,7 @@ stock, staff and sales; the owner sees every branch from anywhere.
 SMS costs Robert money. Alerts to owners (low stock, closing-count shortages, later more) should move to
 WhatsApp. Options to weigh: the WhatsApp Business Platform (Meta's official API, directly or through a provider;
 needs a verified business and approved message templates; business-started messages are charged per message
-by Meta, usually less than SMS but not free), or free **in-app push notifications** to the owner's phone
+by Meta, so the price per message needs comparing with the SMS rate), or free **in-app push notifications** to the owner's phone
 (the apps are already installable web apps). Until then, alerts go by SMS, Ghana only.
 
 ## Stage A: POS and Restaurant (nyansatek-pos database, repos `nyansatek-pos` and `rest`)
