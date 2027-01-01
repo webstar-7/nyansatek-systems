@@ -142,6 +142,12 @@ There are no server-side stock columns; stock lives inside each app's own rows.
   they are on the device offline. Owners rename a branch (`biz_rename_branch`) and place staff (`biz_set_member_branch`);
   only the server can create a branch or change its paid-until date. Tested in the real database as owner and as
   staff, then rolled back.
+- 1 Jan 2027: **B2 done** (`add-branch.js`; test: `node tools/test-branches.js`). `add-branch` takes `product` for the business
+  apps (POS and Restaurant send nothing, as before). Price: 80% of the app's price rounded down like POS: **GH₵159 a
+  month / GH₵1,590 a year** for the GH₵199 apps, GH₵79 / GH₵790 for the GH₵99 apps; abroad 80% of the local price.
+  Only apps listed in `BRANCH_APPS` can sell a branch (now: pharmacy): add an app there when its own lists and reports
+  follow the branch. Business-app payments must carry their own reference (`MAN-BR-<app>-<business>-...`), a payment that
+  can't be logged delivers nothing, and the same payment sent twice at once makes one branch.
 - 1 Jan 2027: **payment log fixed** (migration `subscription_renewals_accept_branches_and_all_apps`, nyansatek-pos).
   `subscription_renewals` only accepted 'renewal'/'upgrade' and 'pos'/'school', so POS and Restaurant **branch payments**
   (A4) and every **HRMS and business-app renewal** would have been left out of the log without an error, and that log is what
