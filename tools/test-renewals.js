@@ -32,17 +32,19 @@ function fakeDb(tables) {
     return api;
   } };
 }
-let pos, school, misc, charges, verify, chargeReply, forwarded;
+let pos, school, misc, gold, hrms, subs, charges, verify, chargeReply, forwarded;
 function reset(orgs) {
   pos = fakeDb({ organizations: orgs.map((o) => ({ payment_channel: "momo", subscription_status: "active", plan_key: "standard", momo_phone: "0240000000", momo_provider: "mtn", contact_email: "a@b.gh", ...o })) });
-  school = fakeDb({ institutions: [] }); misc = fakeDb({ sales_agents: [{ id: "a1", role: "marketer", is_active: true, manager_id: null }] });
+  school = fakeDb({ institutions: [] }); gold = fakeDb({}); hrms = fakeDb({}); subs = []; misc = fakeDb({ sales_agents: [{ id: "a1", role: "marketer", is_active: true, manager_id: null }] });
   charges = []; verify = {}; forwarded = []; chargeReply = () => ({ ok: true, body: { status: true, data: { status: "pay_offline" } } });
 }
-require.cache[require.resolve(F + "_supabase.js")] = { exports: { getSupabaseFor: (p) => (p === "pos" || p === "rest" ? pos : p === "school" ? school : misc), getJobsClient: () => pos, getAgentsClient: () => misc } };
+require.cache[require.resolve(F + "_supabase.js")] = { exports: { getSupabaseFor: (p) => (p === "pos" || p === "rest" ? pos : p === "school" ? school : p === "gold" ? gold : p === "hrms" ? hrms : misc), isConfigured: () => true, getJobsClient: () => pos, getAgentsClient: () => misc } };
 global.fetch = async (url, opt) => {
   if (/\/charge$/.test(url)) { const b = JSON.parse(opt.body); charges.push(b); const r = chargeReply(b); if (r.throw) throw new Error("network"); return { ok: r.ok, status: r.code || 200, json: async () => r.body }; }
   if (/\/transaction\/verify\//.test(url)) { const v = verify[decodeURIComponent(url.split("/").pop())]; if (v === "down") throw new Error("network");
     return { ok: !!v, status: v ? 200 : 404, json: async () => (v ? { status: true, data: v } : { status: false, message: "Transaction reference not found." }) }; }
+  if (/\/plan\//.test(url)) return { ok: true, status: 200, json: async () => ({ status: true, data: { amount: 19900, interval: "monthly" } }) };
+  if (/\/subscription$/.test(url)) { subs.push(JSON.parse(opt.body)); return { ok: true, status: 200, json: async () => ({ status: true, data: { subscription_code: "SUB_x" } }) }; }
   forwarded.push(JSON.parse(opt.body)); return { ok: true, status: 200, json: async () => ({}) };
 };
 const job = require(F + "charge-momo-renewals.js"), hook = require(F + "paystack-webhook.js");
@@ -93,6 +95,27 @@ const nextMonth = (d) => { const x = new Date(d); x.setMonth(x.getMonth() + 1); 
   ok(pos.tables.organizations.every((o) => o.subscription_status === "active"), "a wrong Paystack key doesn't suspend every customer");
   const { momoNetwork } = require(F + "_lib/renewals.js"); const net = (bank) => momoNetwork({ authorization: { bank } });
   ok(net("MTN Mobile Money") === "mtn" && net("Telecel Cash") === "vod" && net("Vodafone Cash") === "vod" && net("AirtelTigo") === "atl" && net("") === null && momoNetwork({}) === null, "network not chosen at checkout: read from the payment");
+
+  // ---- cards: Paystack charges them itself and sends the invoice ----
+  const inv = (code, reference, amount, paid = true) => event("invoice.update", { paid, amount, subscription: { subscription_code: code }, transaction: { reference, amount } });
+  reset([{ id: uuid(1), payment_channel: "card", paystack_subscription_code: "SUB_pos", paid_through_date: day(0) }]);
+  misc.tables.biz_orgs = [{ id: uuid(2), app: "pharmacy", plan_key: "standard", status: "active", paid_through_date: day(0) }]; misc.tables.biz_billing = [{ org_id: uuid(2), paystack_subscription_code: "SUB_ph", sales_agent_id: "a1" }];
+  gold.tables.organizations = [{ id: uuid(3), plan_key: "standard", paystack_subscription_code: "SUB_g", paid_through_date: day(0) }];
+  hrms.tables.organizations = [{ id: uuid(4), plan_key: "standard", status: "active", paid_through_date: day(0) }]; hrms.tables.org_billing = [{ org_id: uuid(4), paystack_subscription_code: "SUB_h" }];
+  await event("charge.success", { reference: "T1", amount: 9900, plan: { plan_code: "PLN_x" } }); await inv("SUB_pos", "T1", 9900); await inv("SUB_pos", "T1", 9900);
+  ok(org().paid_through_date === nextMonth(day(0)) && log().length === 1 && log()[0].channel === "card", "POS card renewal: one month, once, logged", [org(), log()]);
+  await inv("SUB_ph", "T2", 19900); ok(misc.tables.biz_orgs[0].paid_through_date === nextMonth(day(0)) && log()[1].tenant_product === "pharmacy" && misc.tables.sales_attributions[0].commission_amount === 19.9, "Pharmacy card renewal: credited, with the marketer's 10%", [misc.tables, log()]);
+  await inv("SUB_g", "T3", 19900); ok(gold.tables.organizations[0].paid_through_date === nextMonth(day(0)), "Gold card renewal: credited");
+  await inv("SUB_h", "T4", 19900); ok(hrms.tables.organizations[0].paid_through_date === nextMonth(day(0)) && hrms.tables.organizations[0].status === "active", "HRMS card renewal: credited");
+  await inv("SUB_g", "T5", 19900, false); ok(gold.tables.organizations[0].paid_through_date === nextMonth(day(0)), "an invoice not paid yet adds nothing");
+  await event("invoice.payment_failed", { subscription: { subscription_code: "SUB_pos" } }); ok(org().subscription_status === "active", "a failed card doesn't pause a business that is paid up");
+  org().paid_through_date = day(0); await event("invoice.payment_failed", { subscription: { subscription_code: "SUB_pos" } }); ok(org().subscription_status === "suspended", "a failed card on the due date pauses POS, as before");
+  await event("invoice.payment_failed", { subscription: { subscription_code: "SUB_ph" } }); ok(misc.tables.biz_orgs[0].status === "active", "a business app keeps its 7 days' grace");
+  breakOrgUpdate = true; const rr = await inv("SUB_pos", "T6", 9900); breakOrgUpdate = false; await inv("SUB_pos", "T6", 9900);
+  ok(rr.statusCode === 500 && org().paid_through_date === nextMonth(day(0)) && org().subscription_status === "active", "our database fails: Paystack is asked to send it again, and then it is credited", [rr, org()]);
+  const { createCardSubscription } = require(F + "_lib/billing.js"); const sub = { email: "a@b.gh", planCode: "PLN_x", authorizationCode: "AUTH", expectedAmount: 19900, expectedCycle: "monthly" };
+  await createCardSubscription({ ...sub, startDate: "2027-02-01" }); ok(subs[0].start_date === "2027-02-01T06:00:00.000Z", "a new card's first automatic charge is on the paid-until date, not at sign-up", subs);
+  console.error = () => {}; const none = await createCardSubscription(sub); console.error = quiet.error; ok(none === null && subs.length === 1, "no date, no subscription");
 
   reset([]); await event("charge.success", { reference: "NYT-pos-1", amount: 9900, customer: { email: "a@b.gh" }, metadata: { product: "pos", plan: "standard", momoProvider: "vod", salesCode: "NGH0001" } });
   ok(forwarded[0] && forwarded[0].order.momoProvider === "vod" && forwarded[0].order.salesCode === "NGH0001", "a sign-up keeps its MoMo network and sales code when Paystack's notice arrives first", forwarded[0]);

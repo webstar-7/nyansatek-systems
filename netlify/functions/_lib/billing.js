@@ -37,7 +37,13 @@ function addCycle(fromDate, cycle) {
 }
 
 // ---- Card: create a real Paystack Subscription so future charges are silent ----
-async function createCardSubscription({ email, planCode, authorizationCode, expectedAmount, expectedCycle }) {
+// startDate: the day of the FIRST automatic charge (the paid-until date). Always needed: the customer has just
+// paid for the time up to then, and without a date it is up to Paystack when to charge first.
+async function createCardSubscription({ email, planCode, authorizationCode, expectedAmount, expectedCycle, startDate }) {
+  if (planCode && !startDate) {
+    console.error("No first charge date -- not subscribing this card");
+    return null;
+  }
   if (planCode && (expectedAmount || expectedCycle)) {
     // Never subscribe a card to a Plan whose price or interval differs from the catalog
     // (e.g. a Plan saved as "annually" by mistake): Paystack would charge the Plan's terms.
@@ -67,7 +73,7 @@ async function createCardSubscription({ email, planCode, authorizationCode, expe
   const res = await fetch(`${PAYSTACK_BASE}/subscription`, {
     method: "POST",
     headers: paystackHeaders(),
-    body: JSON.stringify({ customer: email, plan: planCode, authorization: authorizationCode }),
+    body: JSON.stringify({ customer: email, plan: planCode, authorization: authorizationCode, start_date: `${startDate}T06:00:00.000Z` }),
   });
   const json = await res.json();
   if (!res.ok || !json.status) {

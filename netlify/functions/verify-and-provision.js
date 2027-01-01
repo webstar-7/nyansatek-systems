@@ -188,6 +188,7 @@ exports.handler = async (event) => {
         planCode: country === "GH" ? catalogPlan.paystackPlanCode : null,
         expectedAmount: catalogPlan.price,
         expectedCycle: catalogPlan.cycle,
+        startDate: paidThroughDate,
         authorizationCode: txn.authorization.authorization_code,
       });
     } else {

@@ -3,42 +3,26 @@
    Configure this URL in your Paystack dashboard under
    Settings → API Keys & Webhooks -- for BOTH Test and Live mode.
 
-   Handles four distinct cases, all arriving as charge.success
-   (or, for failures, invoice.payment_failed / charge.failed):
+   Handles four cases:
 
-   1. Initial signup -- reference starts "NYT-" (set by checkout.js).
-      Forwarded to verify-and-provision.js exactly as before.
+   1. Initial signup (charge.success) -- reference starts "NYT-" (set by checkout.js).
+      Forwarded to verify-and-provision.js.
 
-   2. Our own MoMo renewal charge succeeding -- reference starts
-      "RNW-" (set by charge-momo-renewals.js). Update paid_through_date,
-      mark the renewal row success, generate commissions.
+   2. Our own MoMo renewal charge succeeding (charge.success) -- reference starts
+      "RNW-" (set by charge-momo-renewals.js).
 
-   3. A Paystack-subscription-driven CARD renewal succeeding --
-      identified by a `plan` object in the payload (Paystack's own
-      docs warn charge.success fires for these too, not just one-time
-      charges). We match it to a tenant via paystack_subscription_code,
-      since we don't control this reference format.
+   3. A card renewal Paystack charged by itself (invoice.update with paid: true). The
+      invoice names the subscription; charge.success for the same payment may not, so
+      it is ignored. Every app that sells card subscriptions is searched.
 
-   4. A renewal failing -- invoice.payment_failed (card) or
-      charge.failed (momo). Suspends that tenant's access immediately.
+   4. A renewal failing -- invoice.payment_failed (card) or charge.failed (momo).
+
+   Renewals are credited in _lib/renewals.js, once per payment.
    ============================================================ */
 
 const crypto = require("crypto");
 const { getSupabaseFor } = require("./_supabase");
-const { TENANT_TABLES, parseRenewalReference, creditRenewal, failRenewal } = require("./_lib/renewals");
-
-// Paystack's own subscription references aren't ours to parse -- find the
-// tenant by the subscription_code we stored at signup, checking both
-// projects since the webhook doesn't tell us which product it's for.
-async function findTenantBySubscriptionCode(subscriptionCode) {
-  for (const product of ["pos", "school"]) {
-    const db = getSupabaseFor(product);
-    const table = TENANT_TABLES[product];
-    const { data } = await db.from(table).select("*").eq("paystack_subscription_code", subscriptionCode).maybeSingle();
-    if (data) return { product, tenant: data };
-  }
-  return null;
-}
+const { TENANT_TABLES, parseRenewalReference, findCardSubscriber, creditRenewal, failRenewal } = require("./_lib/renewals");
 
 exports.handler = async (event) => {
   const signature = event.headers["x-paystack-signature"];
@@ -53,7 +37,7 @@ exports.handler = async (event) => {
 
   try {
     if (payload.event === "charge.success") {
-      const { reference, metadata, plan } = payload.data;
+      const { reference, metadata } = payload.data;
 
       const ownRef = parseRenewalReference(reference);
 
@@ -83,24 +67,26 @@ exports.handler = async (event) => {
       } else if (ownRef) {
         // ---- Case 2: our own MoMo renewal charge succeeded ----
         await creditRenewal({ ...ownRef, channel: "momo", reference, amountPesewas: payload.data.amount });
-      } else if (plan) {
-        // ---- Case 3: Paystack-subscription-driven card renewal ----
-        const subscriptionCode = plan.subscription_code || (payload.data.subscription && payload.data.subscription.subscription_code);
-        const found = subscriptionCode ? await findTenantBySubscriptionCode(subscriptionCode) : null;
-        if (found) {
-          await creditRenewal({ product: found.product, tenantId: found.tenant.id, channel: "card", reference, amountPesewas: payload.data.amount });
-        } else {
-          console.error("charge.success had a plan object but no matching tenant found for subscription:", subscriptionCode);
-        }
       }
       // Any other charge.success (e.g. a one-off test charge) is ignored.
+    } else if (payload.event === "invoice.update") {
+      // ---- Case 3: Paystack charged a card subscription ----
+      const d = payload.data, txn = d.transaction || {};
+      if ((d.paid === true || d.paid === 1) && txn.reference) {
+        const code = d.subscription && d.subscription.subscription_code;
+        const found = await findCardSubscriber(code);
+        if (found) await creditRenewal({ ...found, channel: "card", reference: txn.reference, amountPesewas: txn.amount || d.amount });
+        else console.error("A card renewal was paid but no business has that subscription:", code, txn.reference);
+      }
     } else if (payload.event === "invoice.payment_failed") {
-      // ---- Case 4a: card renewal failed ----
-      const subscriptionCode = payload.data.subscription && payload.data.subscription.subscription_code;
-      const found = subscriptionCode ? await findTenantBySubscriptionCode(subscriptionCode) : null;
-      if (found) {
-        // a card charge Paystack made itself: there is no row of ours to close, so the business is paused directly
-        await getSupabaseFor(found.product).from(TENANT_TABLES[found.product]).update({ subscription_status: "suspended" }).eq("id", found.tenant.id);
+      // ---- Case 4a: a card renewal failed ----
+      // POS and School pause at once, as for Mobile Money, unless the owner has paid another way. The other apps
+      // lock by themselves 7 days after the paid-until date, so there is nothing to do for them.
+      const found = await findCardSubscriber(payload.data.subscription && payload.data.subscription.subscription_code);
+      if (found && TENANT_TABLES[found.product]) {
+        const { error } = await getSupabaseFor(found.product).from(TENANT_TABLES[found.product]).update({ subscription_status: "suspended" })
+          .eq("id", found.tenantId).lte("paid_through_date", new Date().toISOString().slice(0, 10));
+        if (error) throw error;
       }
     } else if (payload.event === "charge.failed") {
       // ---- Case 4b: our own MoMo renewal charge failed / was declined ----
@@ -114,11 +100,10 @@ exports.handler = async (event) => {
       }
     }
   } catch (err) {
-    // Log but still return 200. A MoMo renewal that could not be credited stays "pending" and
-    // charge-momo-renewals.js asks Paystack about it on its next run.
+    // Ask Paystack to send it again. That is safe: every payment is credited once, by its reference.
     console.error("Webhook handling error:", err);
+    return { statusCode: 500, body: "try again" };
   }
 
-  // Always 200 quickly so Paystack doesn't retry unnecessarily.
   return { statusCode: 200, body: "ok" };
 };

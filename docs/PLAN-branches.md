@@ -175,10 +175,12 @@ There are no server-side stock columns; stock lives inside each app's own rows.
   Now the payment log decides: one payment adds the time once; no second prompt while one is waiting; each morning Paystack is asked
   about any charge we never heard back on before anyone is paused or charged; our own or Paystack's faults never suspend a customer.
   **Sign-ups** now keep the **sales agent code** and MoMo network: Paystack's notice, which has created every online account so far, did not carry them.
-  - Two customers have no MoMo network saved, so they are not asked to renew automatically: Pretty Palace Restaurant (due 19 Dec 2026)
-    and Greenwood Community School (due 13 Oct 2027). Setting `momo_provider` (mtn / vod / atl) makes the next 06:00 run charge whoever is due.
-  - **Still to check: automatic card renewals.** The webhook looks for a subscription code that Paystack may not send with a renewal, and only
-    searches POS and School, not the other apps. No customer is on a card subscription yet.
+  - Pretty Palace Restaurant (due 19 Dec 2026) and Greenwood Community School (due 13 Oct 2027) are now on MTN, so the next 06:00 run asks
+    Pretty Palace for GH₵99. Pretty Palace is linked to Dorothy (NAS0010) for its renewals.
+- 1 Jan 2027: **automatic card renewals fixed for every app.** They are credited from Paystack's `invoice.update` (which names the subscription),
+  for POS, Restaurant, School, Gold, HRMS and the 8 business apps, once per payment. A new subscription's first charge is set to
+  the paid-until date, so nobody is charged twice at sign-up. If our database fails, Paystack is asked to send the notice again.
+  In Paystack's dashboard the webhook must be on for live mode. Not yet seen with a real card subscription.
 - **Next: B5 Diagnostics** (then the order of the table below). For each app: set `branchTables`, read lists and reports with
   `NTC.branchRows`, add the per-branch table then total, add the app to `BRANCH_APPS` in `add-branch.js`, French, guide.
 - 1 Jan 2027: **payment log fixed** (migration `subscription_renewals_accept_branches_and_all_apps`, nyansatek-pos).

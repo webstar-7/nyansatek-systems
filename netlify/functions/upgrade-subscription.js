@@ -130,6 +130,7 @@ exports.handler = async (event) => {
         planCode: where.country === "GH" ? yearlyPlan.paystackPlanCode : null,   // Plans are Ghana cedi prices only (see verify-and-provision.js)
         expectedAmount: yearlyPlan.price,
         expectedCycle: yearlyPlan.cycle,
+        startDate: newPaidThrough,
         authorizationCode: txn.authorization.authorization_code,
       });
     } else {
