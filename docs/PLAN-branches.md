@@ -41,6 +41,21 @@ stock, staff and sales; the owner sees every branch from anywhere.
     "made to order" on/off (`toggleSoldOut`) and the starting stock of a new product must go to the chosen
     branch, not `products.stock`; a per-branch price field is needed in Edit; a new branch must copy Main's
     "made to order" availability.
+- 1 Jan 2027: **A3 done** (migrations `branches_a3_owner_view`, `branches_a3_staff_branch`; repos `nyansatek-pos`, `rest`).
+  Shows only when a business has more than one active branch; single-branch businesses see no change.
+  - **Branch picker** at the top (owners choose; cashiers and kitchen see their branch name). `set_active_branch`
+    stores the owner's choice in `profiles.active_branch_id`, so the server tags their sales and stock there.
+  - **Every list and report follows the branch being worked in:** the apps wrap `sb.from(...).select` for sales,
+    credit, credit payments, expenses, cash ledger, inventory log, supplies, supplier invoices, stores, transfers and
+    releases with `branch_id = current branch` (`BRANCH_TABLES` / `branchFilterId`). Checked with supabase-js itself.
+  - **Overview "Branches" table** (`branch_report(from, to)`, owners only): per branch sales and profit today,
+    last 7 and 30 days, expenses today, low stock, stock value, then an "All branches" total row.
+  - **Edit at a branch other than Main:** prices typed there are saved as that branch's prices (`set_branch_prices`,
+    left empty when equal to the normal price) and the count as that branch's stock (`set_branch_stock`); name,
+    cost, section and photo stay shared. New items created at another branch start at 0 at Main. "Sold out"
+    on/off (Restaurant) is per branch. Offline edits at a non-Main branch are refused with a message.
+  - **Staff:** a Branch column on each cashier/kitchen login (`set_staff_branch`).
+  - Tested with a stand-in database in a browser (both apps) and in the real database (owner at a test branch).
 
 ## Stage A: POS and Restaurant (nyansatek-pos database, repos `nyansatek-pos` and `rest`)
 
