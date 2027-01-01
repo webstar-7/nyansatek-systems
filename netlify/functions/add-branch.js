@@ -24,7 +24,7 @@ const BRANCH_SHARE = 0.8;
 const CYCLES = ["monthly", "yearly"];
 // The business apps that can already work with more than one branch. Add an app here only when its own
 // lists and reports follow the branch (docs/PLAN-branches.md, Stage B): nobody may pay for a branch before that.
-const BRANCH_APPS = ["pharmacy", "diagnostics"];
+const BRANCH_APPS = ["pharmacy", "diagnostics", "clinic", "church", "gym"];
 const PLAN_KEY = { monthly: "standard", yearly: "yearly" };   // the app's own plan keys in _catalog.js
 function ghanaPesewas(product, cycle) {
   const step = cycle === "yearly" ? 1000 : 100;

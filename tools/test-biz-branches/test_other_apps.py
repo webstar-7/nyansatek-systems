@@ -1,7 +1,7 @@
 from fake import *
 with sync_playwright() as pw:
     br=pw.chromium.launch(executable_path='/usr/bin/google-chrome')
-    for i,a in enumerate('accounts hotel church clinic gym transport'.split()):
+    for i,a in enumerate('accounts hotel transport'.split()):
         serve('/home/claude/'+a,8110+i); B=Back(a,branches=2,demo=True); o=Dev(br,B,'u-own',port=8110+i); n=len(B.rec)
         ids=o.p.evaluate("()=>[...document.querySelectorAll('[data-nav]')].map(b=>b.dataset.nav)"); bad=[]
         for v in ids:
