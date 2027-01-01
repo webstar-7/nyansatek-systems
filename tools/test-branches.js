@@ -5,7 +5,7 @@ let failures = 0;
 const ok = (cond, msg) => { console.log((cond ? "  ok   " : "  FAIL ") + msg); if (!cond) failures++; };
 const ORG = "11111111-1111-1111-1111-111111111111", NG = "22222222-2222-2222-2222-222222222222", POS = "33333333-3333-3333-3333-333333333333", TG = "44444444-4444-4444-4444-444444444444";
 const UNIQUE = { subscription_renewals: ["reference"] };
-let breakLog = false, seq = 0;
+let breakLog = false, breakBranch = false, seq = 0;
 function fakeDb(tables) {
   const T = (n) => (tables[n] = tables[n] || []);
   return { tables, from(name) {
@@ -13,6 +13,7 @@ function fakeDb(tables) {
     const run = () => {
       if (op === "insert") {
         if (name === "subscription_renewals" && breakLog) return { data: null, error: { code: "23514", message: "check constraint" } };
+        if (name === "biz_branches" && breakBranch) return { data: null, error: { message: "database down" } };
         const rows = [].concat(payload);
         for (const x of rows) for (const k of UNIQUE[name] || []) if (T(name).some((y) => y[k] === x[k])) return { data: null, error: { code: "23505", message: "duplicate" } };
         const made = rows.map((x) => ({ id: "new-" + ++seq, ...x })); T(name).push(...made);
@@ -73,6 +74,13 @@ const err = console.error; console.error = () => {};
   r = await call({ mode: "pay", ...P, cycle: "monthly", branchId: "main", reference: mn }); ok(r.code === 404, "Main can't be renewed as a branch");
   breakLog = true; const bl = `MAN-BR-pharmacy-${ORG}-7`; paid[bl] = 15900; const n = misc.tables.biz_branches.length;
   r = await call({ mode: "pay", ...P, cycle: "monthly", branchName: "Unlogged", reference: bl }); ok(r.code === 500 && misc.tables.biz_branches.length === n, "a payment that can't be logged delivers nothing (and can be retried)"); breakLog = false;
+  const late = `MAN-BR-pharmacy-${ORG}-8`; let k = misc.tables.biz_branches.length;
+  r = await call({ mode: "pay", ...P, cycle: "monthly", branchName: "Late", reference: late }); ok(r.code === 400, "not settled at Paystack yet: refused for now");
+  paid[late] = 15900; r = await call({ mode: "pay", ...P, cycle: "monthly", branchName: "Late", reference: late }); ok(r.created && misc.tables.biz_branches.length === k + 1, "...and accepted on the next try");
+  r = await call({ mode: "pay", ...P, cycle: "monthly", branchName: "Late 2", reference: late }); ok(r.alreadyHandled, "...but only once");
+  const down = `MAN-BR-pharmacy-${ORG}-9`; paid[down] = 15900; breakBranch = true;
+  r = await call({ mode: "pay", ...P, cycle: "monthly", branchName: "Down", reference: down }); ok(r.code === 500, "paid, but the database failed"); breakBranch = false;
+  r = await call({ mode: "pay", ...P, cycle: "monthly", branchName: "Down", reference: down }); ok(r.created, "...the same payment delivers the branch on the next try");
   paid["MAN-pos-1"] = 7900;
   r = await call({ mode: "pay", tenantId: POS, cycle: "monthly", branchName: "Airport", reference: "MAN-pos-1" }); ok(r.created && pos.tables.branches.length === 1 && pos.tables.branch_products.map((x) => x.stock).join() === "0,100000", "POS still works as before (stock 0, made-to-order copied)");
   console.error = err; console.log(failures ? failures + " FAILED" : "All good"); process.exit(failures ? 1 : 0);

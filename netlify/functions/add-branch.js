@@ -95,9 +95,9 @@ exports.handler = async (event) => {
       return reply(400, { error: "Give the branch a name" });
     }
 
-    // ---- once per payment ----
+    // ---- once per payment (one that failed its check, or whose branch could not be saved, may be tried again) ----
     const { data: seen } = await jobsDb.from("subscription_renewals").select("id, status").eq("reference", reference).maybeSingle();
-    if (seen) return reply(200, { ok: true, alreadyHandled: true });
+    if (seen && seen.status === "success") return reply(200, { ok: true, alreadyHandled: true });
 
     // ---- check the payment with Paystack ----
     const vr = await fetch(`https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`, {
@@ -106,43 +106,57 @@ exports.handler = async (event) => {
     const vj = await vr.json();
     const txn = vj.data;
     const ok = vj.status === true && txn && txn.status === "success" && txn.currency === "GHS" && txn.amount >= price.minPesewas;
-    const { error: logErr } = await jobsDb.from("subscription_renewals").insert({
+    const log = {
       tenant_product: product, tenant_id: tenantId, reference, event_type: "branch",
       channel: txn && txn.channel === "card" ? "card" : "momo",
       amount: txn && txn.amount ? txn.amount / 100 : 0,
       status: ok ? "success" : "failed",
       error: ok ? null : `branch payment not accepted: paystack_amount=${txn && txn.amount} expected>=${price.minPesewas}`,
-    });
-    if (logErr && logErr.code === "23505") return reply(200, { ok: true, alreadyHandled: true });   // the same payment, sent twice at once
-    if (logErr) throw new Error(`could not record the payment: ${logErr.message}`);   // never deliver a payment that could be used again
+    };
+    if (seen) {
+      // only one of two retries can turn the failed row into a success
+      const { data: won, error: wonErr } = await jobsDb.from("subscription_renewals").update(log).eq("reference", reference).eq("status", "failed").select("id");
+      if (wonErr) throw new Error(`could not record the payment: ${wonErr.message}`);
+      if (!won || !won.length) return reply(200, { ok: true, alreadyHandled: true });
+    } else {
+      const { error: logErr } = await jobsDb.from("subscription_renewals").insert(log);
+      if (logErr && logErr.code === "23505") return reply(200, { ok: true, alreadyHandled: true });   // the same payment, sent twice at once
+      if (logErr) throw new Error(`could not record the payment: ${logErr.message}`);   // never deliver a payment that could be used again
+    }
     if (!ok) return reply(400, { error: "Payment verification failed" });
 
     let result;
-    if (branch) {
-      // renewing: extend from the current paid-through date, or from today if it had run out over a week ago
-      let from = branch.paid_through_date ? new Date(branch.paid_through_date) : new Date();
-      if (from < new Date(Date.now() - 7 * 864e5)) from = new Date();
-      const paidThrough = addCycle(from, cycle);
-      const { error: ue } = await db.from(BRANCHES).update({ paid_through_date: paidThrough, plan_cycle: cycle, is_active: true }).eq("id", branch.id);
-      if (ue) throw ue;
-      result = { branchId: branch.id, paidThroughDate: paidThrough, renewed: true };
-    } else {
-      const paidThrough = addCycle(new Date(), cycle);
-      // the payment is already taken: a name used twice gets a number instead of an error
-      const { data: named } = await db.from(BRANCHES).select("name").eq("org_id", tenantId);
-      const taken = new Set((named || []).map((b) => b.name.toLowerCase()));
-      let name = branchName;
-      for (let i = 2; taken.has(name.toLowerCase()); i++) name = `${branchName.slice(0, 56)} ${i}`;
-      const { data: nb, error: be } = await db.from(BRANCHES)
-        .insert({ org_id: tenantId, name, plan_cycle: cycle, paid_through_date: paidThrough })
-        .select().single();
-      if (be) throw be;
-      // the menu is shared: every item starts at 0 here, except "made to order" dishes, which copy Main's on/off
-      // (the business apps work out stock from each branch's own records, so there is nothing to create)
-      const { data: prods } = biz ? { data: [] } : await db.from("products").select("id, stock, made_to_order").eq("org_id", tenantId);
-      const rows = (prods || []).map((p) => ({ branch_id: nb.id, product_id: p.id, stock: p.made_to_order ? Number(p.stock) || 0 : 0 }));
-      for (let i = 0; i < rows.length; i += 500) await db.from("branch_products").insert(rows.slice(i, i + 500));
-      result = { branchId: nb.id, paidThroughDate: paidThrough, created: true };
+    try {
+      if (branch) {
+        // renewing: extend from the current paid-through date, or from today if it had run out over a week ago
+        let from = branch.paid_through_date ? new Date(branch.paid_through_date) : new Date();
+        if (from < new Date(Date.now() - 7 * 864e5)) from = new Date();
+        const paidThrough = addCycle(from, cycle);
+        const { error: ue } = await db.from(BRANCHES).update({ paid_through_date: paidThrough, plan_cycle: cycle, is_active: true }).eq("id", branch.id);
+        if (ue) throw ue;
+        result = { branchId: branch.id, paidThroughDate: paidThrough, renewed: true };
+      } else {
+        const paidThrough = addCycle(new Date(), cycle);
+        // the payment is already taken: a name used twice gets a number instead of an error
+        const { data: named } = await db.from(BRANCHES).select("name").eq("org_id", tenantId);
+        const taken = new Set((named || []).map((b) => b.name.toLowerCase()));
+        let name = branchName;
+        for (let i = 2; taken.has(name.toLowerCase()); i++) name = `${branchName.slice(0, 56)} ${i}`;
+        const { data: nb, error: be } = await db.from(BRANCHES)
+          .insert({ org_id: tenantId, name, plan_cycle: cycle, paid_through_date: paidThrough })
+          .select().single();
+        if (be) throw be;
+        // the menu is shared: every item starts at 0 here, except "made to order" dishes, which copy Main's on/off
+        // (the business apps work out stock from each branch's own records, so there is nothing to create)
+        const { data: prods } = biz ? { data: [] } : await db.from("products").select("id, stock, made_to_order").eq("org_id", tenantId);
+        const rows = (prods || []).map((p) => ({ branch_id: nb.id, product_id: p.id, stock: p.made_to_order ? Number(p.stock) || 0 : 0 }));
+        for (let i = 0; i < rows.length; i += 500) await db.from("branch_products").insert(rows.slice(i, i + 500));
+        result = { branchId: nb.id, paidThroughDate: paidThrough, created: true };
+      }
+    } catch (e) {
+      // paid but not delivered: let the same payment be tried again
+      await jobsDb.from("subscription_renewals").update({ status: "failed", error: `paid, but the branch was not saved: ${e.message}`.slice(0, 500) }).eq("reference", reference);
+      throw e;
     }
 
     if (org.sales_agent_id) {
