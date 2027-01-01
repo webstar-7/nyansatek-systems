@@ -70,6 +70,20 @@ stock, staff and sales; the owner sees every branch from anywhere.
   - Tested: the function with stand-in services (quotes, new branch, repeat payment, short payment, renewal,
     refusing to "renew" Main), and the Settings card in a browser.
   - **Not yet:** branch renewals are manual (Renew button); automatic renewal with the main subscription could come later.
+- 1 Jan 2027: **A5 done** (migration `branches_a5_control`; repos `nyansatek-pos`, `rest`).
+  - **Closing count** (menu item for owners and cashiers): a blind count; staff type what is on the shelf, never
+    seeing the book figure. `submit_stock_count` compares with the branch's stock, records `stock_counts` /
+    `stock_count_items`, sets the branch's stock to what was counted, and returns how many items were short/over.
+  - **Owner's "Closing counts" card** on the Overview (7 days; 30 days on the count page): per branch, who counted,
+    items short with names, value missing at cost, then the total for all branches.
+  - **Move stock between branches** (Settings > Branches, owners, 2+ branches): `transfer_stock` refuses to move
+    more than the sending branch has and logs every line in `branch_transfers`.
+  - **Text alerts** (Ghana): the owner sets a number (`organizations.alert_phone`, `set_alert_phone`). Texts go
+    through the existing `_send_order_sms` (so the global SMS switch in market_settings applies) when an item falls
+    to 5 or fewer at a branch (trigger `low_stock_alert`, once per item per branch per day, `stock_alerts_sent`) and
+    when a closing count finds items short.
+  - The owner's Overview refreshes itself every minute while open.
+  - Tested in the real database (move, refusal, count at a test branch, then cleaned up) and in a browser (both apps).
 
 ## Stage A: POS and Restaurant (nyansatek-pos database, repos `nyansatek-pos` and `rest`)
 
