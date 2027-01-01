@@ -104,7 +104,15 @@ SMS costs Robert money. Alerts to owners (low stock, closing-count shortages, la
 WhatsApp. Options to weigh: the WhatsApp Business Platform (Meta's official API, directly or through a provider;
 needs a verified business and approved message templates; business-started messages are charged per message
 by Meta, so the price per message needs comparing with the SMS rate), or free **in-app push notifications** to the owner's phone
-(the apps are already installable web apps). Until then, alerts go by SMS, Ghana only.
+(the apps are already installable web apps).
+
+**1 Jan 2027: push notifications done for POS and Restaurant** (migration `owner_push_notifications`, edge function
+`owner-push` in nyansatek-pos, `sw.js` push handlers). Owners turn them on per phone in Settings > Branches.
+`_notify_owner(org, title, body)` sends a phone notification when the business has any phone turned on, and only
+otherwise a text (Ghana, alert number set). The signing keys were made by `owner-push` on the server (`push_config`,
+no access from the apps) and the database-to-function secret is in the Vault (`owner_push_secret`). Checked: the
+function signs and sends to the push service, and deletes subscriptions the service reports as gone. iPhones need
+the app added to the Home Screen first. WhatsApp can still come later for messages to customers.
 
 ## Stage A: POS and Restaurant (nyansatek-pos database, repos `nyansatek-pos` and `rest`)
 
