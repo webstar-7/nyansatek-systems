@@ -1,0 +1,5 @@
+-- nyansatek-misc, applied 1 Jan 2027 (migration "portal_events").
+-- portal_events: what team members do in the Team Portal. Written only through
+-- portal_log() (signed-in, active team members; allowed event names only; at most
+-- 300 per hour each). Read only by the master through portal_activity(p_days).
+-- Full definitions live in the database; this file records what exists and why.

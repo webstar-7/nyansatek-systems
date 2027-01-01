@@ -304,12 +304,15 @@ async function loadDashboard() {
     renderMarketerDashboard(data);
     MONEY_SYM = 'GH\u20B5';
     document.getElementById('dash-content').insertAdjacentHTML('beforeend',
-      '<h2 style="font-size:19px;margin:44px 0 16px;padding-top:28px;border-top:1px solid var(--line);">Master view: everyone</h2>' + financeHtml(data));
+      '<h2 style="font-size:19px;margin:44px 0 16px;padding-top:28px;border-top:1px solid var(--line);">Master view: everyone</h2>' + financeHtml(data) +
+      '<div class="section-title" id="activity-title">Team activity in the portal</div><div id="activity"><div class="es">Loading\u2026</div></div>');
+    loadActivity(30);
   }
   else { MONEY_SYM = 'GH\u20B5'; document.getElementById('dash-content').innerHTML = financeHtml(data); } // accountant_hr
   if (data.agent.role === 'master' || data.agent.role === 'accountant_hr') loadPayouts();
 
   loadResourcesTab();
+  ptLog('portal_open');
 }
 
 /* ---------- NYANSATEK RESOURCES tab ----------
@@ -1248,6 +1251,100 @@ document.addEventListener('keydown', e => {
 let deckX = null;
 document.addEventListener('touchstart', e => { if (e.target.closest && e.target.closest('#deck-stage')) deckX = e.touches[0].clientX; }, { passive: true });
 document.addEventListener('touchend', e => { if (deckX === null) return; const dx = e.changedTouches[0].clientX - deckX; deckX = null; if (Math.abs(dx) > 40) deckGo(dx < 0 ? 1 : -1); }, { passive: true });
+
+/* ---------- Team activity (1 Jan 2027) ----------
+   What each team member does in the portal is saved through the portal_log function
+   (nyansatek-misc): opening the portal and Resources, saving or sharing flyers and reels,
+   copying links and captions, printing call cards, and training progress. Only the
+   master can read it back (portal_activity). Logging never gets in the way: if it
+   fails, nothing changes for the marketer. */
+var ptLast = {};
+function ptLog(event, detail) {
+  try {
+    var key = event + '|' + (detail || ''), now = Date.now();
+    if (ptLast[key] && now - ptLast[key] < 10000) return;   // one click, one entry
+    ptLast[key] = now;
+    sb.rpc('portal_log', { p_event: event, p_detail: detail == null ? null : String(detail) }).then(function () {}, function () {});
+  } catch (e) { /* never block the portal */ }
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('button, a') : null; if (!t) return;
+  var oc = t.getAttribute('onclick') || '';
+  if (t.dataset.mk) return ptLog(t.dataset.mk === 'share' ? 'flyer_share' : 'flyer_save', t.dataset.id);
+  if (t.dataset.sr) return ptLog(t.dataset.sr === 'cap' ? 'caption_copy' : 'reel_share', t.dataset.id);
+  if (t.closest('#sr-grid') && t.hasAttribute('download')) return ptLog('reel_save', (t.getAttribute('href') || '').replace(/^.*nyansatek-|(-fr)?\.mp4$/g, ''));
+  if (t.id === 'cc-print') return ptLog('cards_print');
+  if (oc.indexOf('copyRecruitLink') >= 0) return ptLog('recruit_link_copy');
+  if (oc.indexOf('bio-link') >= 0) return ptLog('bio_link_copy');
+  if (t.closest('.deck-pdf')) return ptLog('training_pdf');
+  if (t.id === 'tab-resources') return ptLog('resources_open');
+  if (t.classList.contains('member-link')) { var m = oc.match(/openMember\('([^']+)'/); return ptLog('member_view', m && m[1]); }
+}, true);
+document.addEventListener('play', function (e) {
+  var v = e.target; if (!v || v.tagName !== 'VIDEO') return;
+  if (v.closest('.training')) return ptLog('training_video');
+  var item = v.closest('.sr-item'); if (!item) return;
+  var src = (v.querySelector('source') || v).getAttribute('src') || '';
+  ptLog('reel_watch', src.replace(/^.*nyansatek-|(-fr)?\.mp4$/g, ''));
+}, true);
+// training slides: note each new furthest slide reached in this visit
+var ptDeckMax = 1;
+(function () {
+  var go = deckGo;
+  deckGo = function (d) { go(d); if (deckIdx > ptDeckMax) { ptDeckMax = deckIdx; ptLog('training_slide', deckIdx); } };
+})();
+
+var PT_LABEL = {
+  portal_open: 'Opened the portal', resources_open: 'Opened NYANSATEK Resources',
+  recruit_link_copy: 'Copied their recruiting link', bio_link_copy: 'Copied their bio link',
+  flyer_save: 'Saved a flyer', flyer_share: 'Shared a flyer', reel_save: 'Saved a reel', reel_share: 'Shared a reel',
+  reel_watch: 'Watched a reel', caption_copy: 'Copied a reel caption', cards_print: 'Printed call cards',
+  training_video: 'Played the commission video', training_slide: 'Reached training slide', training_pdf: 'Opened the M1\u2013M6 PDF',
+  member_view: 'Looked at a team member'
+};
+function ptWhen(iso) {
+  if (!iso) return '\u2014';
+  var d = new Date(iso), mins = Math.round((Date.now() - d) / 60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return mins + ' min ago';
+  if (mins < 24 * 60) return Math.round(mins / 60) + ' h ago';
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+}
+function ptThing(ev, detail) {
+  if (!detail) return '';
+  if (ev === 'training_slide') return ' ' + detail + ' of ' + DECK_N;
+  if (ev === 'member_view') return ': ' + detail;
+  if (/^flyer_/.test(ev)) { var app = (typeof MK_APPS !== 'undefined' ? MK_APPS : []).filter(function (x) { return x[0] === detail; })[0]; return ': ' + (detail === 'pricelist' ? 'price list' : app ? app[1].replace('NYANSATEK ', '') : detail); }
+  var r = (typeof SR_REELS !== 'undefined' ? SR_REELS : []).filter(function (x) { return x.id === detail; })[0];
+  return ': ' + (r ? r.title : detail);
+}
+async function loadActivity(days) {
+  var box = document.getElementById('activity'); if (!box) return;
+  var res = await sb.rpc('portal_activity', { p_days: days });
+  if (res.error) { box.innerHTML = '<div class="es">Could not load team activity: ' + E(res.error.message) + '</div>'; return; }
+  var d = res.data || {}, agents = (d.agents || []).filter(function (a) { return a.role !== 'master'; }), recent = d.recent || [];
+  var n = function (v) { return v ? '<strong style="color:var(--text);">' + v + '</strong>' : '<span style="color:var(--text-faint);">0</span>'; };
+  box.innerHTML =
+    '<p style="color:var(--text-dim);font-size:13.5px;margin:-6px 0 14px;">Recorded from 1 January 2027. Showing the last ' +
+      '<select id="activity-days" style="background:var(--bg-card);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:2px 6px;">' +
+      [7, 30, 90].map(function (x) { return '<option value="' + x + '"' + (x === days ? ' selected' : '') + '>' + x + ' days</option>'; }).join('') + '</select></p>' +
+    '<div style="overflow-x:auto;"><table class="dash-table"><thead><tr><th>Marketer</th><th>Last active</th><th>Portal visits</th><th>Flyers saved / shared</th><th>Reels watched / out</th><th>Captions</th><th>Links copied</th><th>Call cards</th><th>Training</th><th>Resources</th></tr></thead><tbody>' +
+    (agents.length ? agents.map(function (a) {
+      var training = [a.video_plays ? 'video \u00d7' + a.video_plays : '', a.deck_max > 1 ? 'slide ' + a.deck_max + '/' + DECK_N : '', a.pdfs ? 'PDF' : ''].filter(Boolean).join(', ');
+      return '<tr' + (a.is_active ? '' : ' style="opacity:.55;"') + '><td>' + memberLink(a) + '<div style="font-size:12px;color:var(--text-faint);font-family:var(--font-mono);">' + E(a.code) + (a.region ? ' \u00b7 ' + E(a.region) : '') + '</div></td>' +
+        '<td style="white-space:nowrap;">' + ptWhen(a.last_active) + '</td><td>' + n(a.visits) + '</td>' +
+        '<td>' + n(a.flyers_saved) + ' / ' + n(a.flyers_shared) + '</td><td>' + n(a.reels_watched) + ' / ' + n(a.reels_out) + '</td>' +
+        '<td>' + n(a.captions) + '</td><td>' + n(a.link_copies) + '</td><td>' + (a.cards_printed ? n(a.cards_printed) : n(0)) + '</td>' +
+        '<td>' + (training ? E(training) : '<span style="color:var(--text-faint);">\u2014</span>') + '</td><td>' + n(a.resources_opens) + '</td></tr>';
+    }).join('') : '<tr><td colspan="10" style="text-align:center;color:var(--text-faint);">No team members yet.</td></tr>') +
+    '</tbody></table></div>' +
+    '<div class="section-title" style="margin-top:26px;">Latest actions</div>' +
+    (recent.length ? '<table class="dash-table"><tbody>' + recent.slice(0, 60).map(function (r) {
+      return '<tr><td style="white-space:nowrap;width:1%;">' + ptWhen(r.at) + '</td><td style="white-space:nowrap;">' + E(r.full_name) + '</td><td>' + E((PT_LABEL[r.event] || r.event) + ptThing(r.event, r.detail)) + '</td></tr>';
+    }).join('') + '</tbody></table>' : '<div class="es">Nothing yet. Actions will show here as your team uses the portal.</div>');
+  var sel = document.getElementById('activity-days');
+  if (sel) sel.onchange = function () { loadActivity(Number(sel.value)); };
+}
 </script>
 </body>
 </html>
