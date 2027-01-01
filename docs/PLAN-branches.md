@@ -134,6 +134,19 @@ built without any migration risk. They are local-first: each app keeps its table
 `cloud.js` (identical in all 8 repos) syncs every row to `biz_records (org_id, tbl, id, data jsonb, rev)`.
 There are no server-side stock columns; stock lives inside each app's own rows.
 
+**Progress:**
+
+- 1 Jan 2027: **B1 done** (migration `biz_branches`, nyansatek-misc; kept in `accounts/supabase/migrations`).
+  `biz_branches` with a Main branch for all 8 businesses and, by trigger, every new one; `biz_members.branch_id` (empty =
+  Main; owners work at any branch); `biz_my_orgs` also returns the person's branch and the business's branches, so
+  they are on the device offline. Owners rename a branch (`biz_rename_branch`) and place staff (`biz_set_member_branch`);
+  only the server can create a branch or change its paid-until date. Tested in the real database as owner and as
+  staff, then rolled back.
+- 1 Jan 2027: **payment log fixed** (migration `subscription_renewals_accept_branches_and_all_apps`, nyansatek-pos).
+  `subscription_renewals` only accepted 'renewal'/'upgrade' and 'pos'/'school', so POS and Restaurant **branch payments**
+  (A4) and every **HRMS and business-app renewal** would have been left out of the log without an error, and that log is what
+  stops one payment being used twice. Nobody was affected: no renewals and no extra branches had been bought yet.
+
 **Design:**
 1. `biz_branches` (org, name, main, active, plan cycle, paid-through) with a Main branch for every org, and
    `biz_members.branch_id` (staff belong to a branch; owners = all branches).
