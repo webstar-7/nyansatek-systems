@@ -51,7 +51,7 @@ const err = console.error; console.error = () => {};
   r = await call({ mode: "quote", tenantId: POS, cycle: "yearly" }); ok(r.amountPesewas === 79000, "POS, a year: still GH₵790");
   r = await call({ mode: "quote", tenantId: TG, cycle: "monthly" }); ok(r.local.amount === 4000 && r.local.currency === "XOF", "POS in Togo: 80% of 5,000 CFA (got " + JSON.stringify(r.local) + ")");
   r = await call({ mode: "quote", product: "pharmacy", tenantId: NG, cycle: "monthly" }); ok(r.local.amount === 3200 && r.local.currency === "NGN", "Pharmacy in Nigeria: 80% of ₦4,000");
-  r = await call({ mode: "quote", product: "hotel", tenantId: ORG, cycle: "monthly" }); ok(r.code === 400, "an app that isn't ready for branches is refused");
+  r = await call({ mode: "quote", product: "food", tenantId: ORG, cycle: "monthly" }); ok(r.code === 400, "an app that isn't ready for branches is refused");
   r = await call({ mode: "quote", product: "pharmacy", tenantId: POS, cycle: "monthly" }); ok(r.code === 404, "unknown business refused");
 
   const ref = `MAN-BR-pharmacy-${ORG}-1`; paid[ref] = 15900;
