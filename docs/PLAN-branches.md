@@ -170,6 +170,15 @@ There are no server-side stock columns; stock lives inside each app's own rows.
   - Tested in a browser with a stand-in backend (`tools/test-biz-branches`): two tills, offline, two branches, paying, French, phone.
     The demo pharmacy's stock was converted. **Not yet tried:** a real Paystack payment for a branch.
   - Not built for Pharmacy: closing count and low-stock notifications (POS has them from A5).
+- 1 Jan 2027: **automatic MoMo renewals fixed** (`_lib/renewals.js`; test: `node tools/test-renewals.js`). Before: an approved payment was
+  never credited (the business id in the reference was cut short), the customer could be charged again the next day, then suspended.
+  Now the payment log decides: one payment adds the time once; no second prompt while one is waiting; each morning Paystack is asked
+  about any charge we never heard back on before anyone is paused or charged; our own or Paystack's faults never suspend a customer.
+  **Sign-ups** now keep the **sales agent code** and MoMo network: Paystack's notice, which has created every online account so far, did not carry them.
+  - Two customers have no MoMo network saved, so they are not asked to renew automatically: Pretty Palace Restaurant (due 19 Dec 2026)
+    and Greenwood Community School (due 13 Oct 2027). Setting `momo_provider` (mtn / vod / atl) makes the next 06:00 run charge whoever is due.
+  - **Still to check: automatic card renewals.** The webhook looks for a subscription code that Paystack may not send with a renewal, and only
+    searches POS and School, not the other apps. No customer is on a card subscription yet.
 - **Next: B5 Diagnostics** (then the order of the table below). For each app: set `branchTables`, read lists and reports with
   `NTC.branchRows`, add the per-branch table then total, add the app to `BRANCH_APPS` in `add-branch.js`, French, guide.
 - 1 Jan 2027: **payment log fixed** (migration `subscription_renewals_accept_branches_and_all_apps`, nyansatek-pos).

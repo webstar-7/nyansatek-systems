@@ -24,19 +24,8 @@
    ============================================================ */
 
 const crypto = require("crypto");
-const { CATALOG } = require("./_catalog");
-const { getSupabaseFor, getJobsClient } = require("./_supabase");
-const { addCycle, generateCommissions } = require("./_lib/billing");
-
-const TENANT_TABLES = { pos: "organizations", school: "institutions" };
-
-// Our own references are self-describing: RNW-{product}-{tenantId}-{timestamp}
-function parseOwnReference(reference) {
-  if (!reference || !reference.startsWith("RNW-")) return null;
-  const parts = reference.split("-");
-  if (parts.length < 3) return null;
-  return { product: parts[1], tenantId: parts[2] };
-}
+const { getSupabaseFor } = require("./_supabase");
+const { TENANT_TABLES, parseRenewalReference, creditRenewal, failRenewal } = require("./_lib/renewals");
 
 // Paystack's own subscription references aren't ours to parse -- find the
 // tenant by the subscription_code we stored at signup, checking both
@@ -49,54 +38,6 @@ async function findTenantBySubscriptionCode(subscriptionCode) {
     if (data) return { product, tenant: data };
   }
   return null;
-}
-
-async function handleRenewalSuccess({ product, tenant, channel, reference, amountPesewas }) {
-  const db = getSupabaseFor(product);
-  const table = TENANT_TABLES[product];
-  const jobsDb = getJobsClient();
-  const catalogPlan = CATALOG[product] && CATALOG[product].plans[tenant.plan_key];
-  if (!catalogPlan) {
-    console.error(`Renewal success but no catalog entry for ${product}/${tenant.plan_key}`);
-    return;
-  }
-
-  const newPaidThrough = addCycle(tenant.paid_through_date || new Date(), catalogPlan.cycle);
-  await db.from(table).update({ paid_through_date: newPaidThrough, subscription_status: "active" }).eq("id", tenant.id);
-
-  await jobsDb
-    .from("subscription_renewals")
-    .update({ status: "success" })
-    .eq("reference", reference);
-
-  if (tenant.sales_agent_id) {
-    try {
-      await generateCommissions(jobsDb, {
-        tenantProduct: product,
-        tenantId: tenant.id,
-        agentId: tenant.sales_agent_id,
-        reference,
-        plan: tenant.plan_key,
-        // what Paystack actually charged (a charge started just before a price change keeps its amount)
-        amountPaidGHS: (amountPesewas || catalogPlan.price) / 100,
-        eventType: "renewal",
-      });
-    } catch (commissionErr) {
-      console.error("Renewal commission generation failed (non-fatal):", commissionErr);
-    }
-  }
-}
-
-async function handleRenewalFailure({ product, tenantId, reference, reason }) {
-  const db = getSupabaseFor(product);
-  const table = TENANT_TABLES[product];
-  const jobsDb = getJobsClient();
-
-  await db.from(table).update({ subscription_status: "suspended" }).eq("id", tenantId);
-  await jobsDb
-    .from("subscription_renewals")
-    .update({ status: "failed", error: String(reason || "").slice(0, 500) })
-    .eq("reference", reference);
 }
 
 exports.handler = async (event) => {
@@ -114,7 +55,7 @@ exports.handler = async (event) => {
     if (payload.event === "charge.success") {
       const { reference, metadata, plan } = payload.data;
 
-      const ownRef = parseOwnReference(reference);
+      const ownRef = parseRenewalReference(reference);
 
       if (reference && reference.startsWith("NYT-")) {
         // ---- Case 1: initial signup ----
@@ -134,23 +75,20 @@ exports.handler = async (event) => {
               email: payload.data.customer.email,
               location: metadata.location,
               source: metadata.source,
+              salesCode: metadata.salesCode,       // this notice usually arrives before the buyer's browser does,
+              momoProvider: metadata.momoProvider, // so it must carry everything the browser would have sent
             },
           }),
         });
       } else if (ownRef) {
         // ---- Case 2: our own MoMo renewal charge succeeded ----
-        const db = getSupabaseFor(ownRef.product);
-        const table = TENANT_TABLES[ownRef.product];
-        const { data: tenant } = await db.from(table).select("*").eq("id", ownRef.tenantId).maybeSingle();
-        if (tenant) {
-          await handleRenewalSuccess({ product: ownRef.product, tenant, channel: "momo", reference, amountPesewas: payload.data.amount });
-        }
+        await creditRenewal({ ...ownRef, channel: "momo", reference, amountPesewas: payload.data.amount });
       } else if (plan) {
         // ---- Case 3: Paystack-subscription-driven card renewal ----
         const subscriptionCode = plan.subscription_code || (payload.data.subscription && payload.data.subscription.subscription_code);
         const found = subscriptionCode ? await findTenantBySubscriptionCode(subscriptionCode) : null;
         if (found) {
-          await handleRenewalSuccess({ product: found.product, tenant: found.tenant, channel: "card", reference, amountPesewas: payload.data.amount });
+          await creditRenewal({ product: found.product, tenantId: found.tenant.id, channel: "card", reference, amountPesewas: payload.data.amount });
         } else {
           console.error("charge.success had a plan object but no matching tenant found for subscription:", subscriptionCode);
         }
@@ -161,28 +99,23 @@ exports.handler = async (event) => {
       const subscriptionCode = payload.data.subscription && payload.data.subscription.subscription_code;
       const found = subscriptionCode ? await findTenantBySubscriptionCode(subscriptionCode) : null;
       if (found) {
-        await handleRenewalFailure({
-          product: found.product,
-          tenantId: found.tenant.id,
-          reference: payload.data.reference || `card-fail-${found.tenant.id}`,
-          reason: "invoice.payment_failed",
-        });
+        // a card charge Paystack made itself: there is no row of ours to close, so the business is paused directly
+        await getSupabaseFor(found.product).from(TENANT_TABLES[found.product]).update({ subscription_status: "suspended" }).eq("id", found.tenant.id);
       }
     } else if (payload.event === "charge.failed") {
       // ---- Case 4b: our own MoMo renewal charge failed / was declined ----
-      const ownRef = parseOwnReference(payload.data.reference);
+      const ownRef = parseRenewalReference(payload.data.reference);
       if (ownRef) {
-        await handleRenewalFailure({
-          product: ownRef.product,
-          tenantId: ownRef.tenantId,
+        await failRenewal({
+          ...ownRef,
           reference: payload.data.reference,
           reason: payload.data.gateway_response || "charge.failed",
         });
       }
     }
   } catch (err) {
-    // Log but still return 200 -- see note below on why we never want
-    // Paystack retrying a webhook that failed for a reason a retry won't fix.
+    // Log but still return 200. A MoMo renewal that could not be credited stays "pending" and
+    // charge-momo-renewals.js asks Paystack about it on its next run.
     console.error("Webhook handling error:", err);
   }
 

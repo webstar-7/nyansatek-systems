@@ -25,6 +25,7 @@ const { getSupabaseFor, getJobsClient, getAgentsClient } = require("./_supabase"
 const { generateBusinessSlug, generateTempPassword } = require("./_lib/credentials");
 const { sendSMS, sendEmail, welcomeEmailHTML } = require("./_lib/notify");
 const { addCycle, createCardSubscription, generateCommissions } = require("./_lib/billing");
+const { momoNetwork } = require("./_lib/renewals");
 const { provisionPOS, provisionRest } = require("./_provisioners/pos");
 const { provisionSchool } = require("./_provisioners/school");
 const { provisionGold } = require("./_provisioners/gold");
@@ -194,7 +195,7 @@ exports.handler = async (event) => {
       // the only other channel Paystack Ghana actually supports at checkout.
       billingUpdate.payment_channel = "momo";
       billingUpdate.momo_phone = order.phone;
-      billingUpdate.momo_provider = order.momoProvider || null;
+      billingUpdate.momo_provider = order.momoProvider || momoNetwork(txn);   // without it the business can never be asked to renew
     }
 
     // ---- 4. sales agent attribution (optional, never blocks a sale) ----

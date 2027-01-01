@@ -1,0 +1,101 @@
+// node tools/test-renewals.js -- automatic MoMo renewals, end to end, with a fake database and a fake Paystack.
+const path = require("path"), crypto = require("crypto");
+const F = path.join(__dirname, "../netlify/functions/");
+process.env.PAYSTACK_SECRET_KEY = "test"; process.env.URL = "https://site.test";
+let failures = 0;
+const ok = (cond, msg, x) => { console.log((cond ? "  ok   " : "  FAIL ") + msg + (cond || x === undefined ? "" : "  " + JSON.stringify(x))); if (!cond) failures++; };
+const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+const uuid = (n) => `${String(n).repeat(8)}-1111-4111-8111-111111111111`;
+let breakOrgUpdate = false, breakLog = false;
+function fakeDb(tables) {
+  const T = (n) => (tables[n] = tables[n] || []);
+  return { tables, from(name) {
+    const fs = []; let op = "select", payload = null;
+    const run = () => {
+      if (op === "insert") {
+        if (name === "subscription_renewals" && breakLog) return { data: null, error: { message: "down" } };
+        const rows = [].concat(payload).map((x) => ({ id: "r" + Math.random(), created_at: new Date().toISOString(), ...x }));
+        if (name === "subscription_renewals" && rows.some((x) => T(name).some((y) => y.reference === x.reference))) return { data: null, error: { code: "23505" } };
+        T(name).push(...rows); return { data: rows, error: null };
+      }
+      if (fs.some((f) => f.badId)) return { data: null, error: { code: "22P02", message: "invalid input syntax for type uuid" } };
+      const r = T(name).filter((row) => fs.every((f) => f(row)));
+      if (op === "update") { if (name === "organizations" && breakOrgUpdate) return { data: null, error: { message: "down" } }; r.forEach((row) => Object.assign(row, payload)); }
+      return { data: r.map((x) => ({ ...x })), error: null };
+    };
+    const one = () => { const r = run(); return Promise.resolve({ data: (r.data && r.data[0]) || null, error: r.error }); };
+    const add = (f) => { fs.push(f); return api; };
+    const api = { select: () => api, limit: () => api, order: () => api, ilike: (k, v) => add((r) => String(r[k]).toLowerCase() === v.toLowerCase()),
+      eq: (k, v) => { const f = (r) => r[k] === v; if (k === "id" && name === "organizations" && !/^[0-9a-f-]{36}$/.test(v)) f.badId = true; return add(f); },
+      neq: (k, v) => add((r) => r[k] !== v), in: (k, v) => add((r) => v.includes(r[k])), lte: (k, v) => add((r) => r[k] && r[k] <= v), lt: (k, v) => add((r) => r[k] < v),
+      maybeSingle: one, single: one, insert(p) { op = "insert"; payload = p; return api; }, update(p) { op = "update"; payload = p; return api; }, then: (a, b) => Promise.resolve(run()).then(a, b) };
+    return api;
+  } };
+}
+let pos, school, misc, charges, verify, chargeReply, forwarded;
+function reset(orgs) {
+  pos = fakeDb({ organizations: orgs.map((o) => ({ payment_channel: "momo", subscription_status: "active", plan_key: "standard", momo_phone: "0240000000", momo_provider: "mtn", contact_email: "a@b.gh", ...o })) });
+  school = fakeDb({ institutions: [] }); misc = fakeDb({ sales_agents: [{ id: "a1", role: "marketer", is_active: true, manager_id: null }] });
+  charges = []; verify = {}; forwarded = []; chargeReply = () => ({ ok: true, body: { status: true, data: { status: "pay_offline" } } });
+}
+require.cache[require.resolve(F + "_supabase.js")] = { exports: { getSupabaseFor: (p) => (p === "pos" || p === "rest" ? pos : p === "school" ? school : misc), getJobsClient: () => pos, getAgentsClient: () => misc } };
+global.fetch = async (url, opt) => {
+  if (/\/charge$/.test(url)) { const b = JSON.parse(opt.body); charges.push(b); const r = chargeReply(b); if (r.throw) throw new Error("network"); return { ok: r.ok, status: r.code || 200, json: async () => r.body }; }
+  if (/\/transaction\/verify\//.test(url)) { const v = verify[decodeURIComponent(url.split("/").pop())]; if (v === "down") throw new Error("network");
+    return { ok: !!v, status: v ? 200 : 404, json: async () => (v ? { status: true, data: v } : { status: false, message: "Transaction reference not found." }) }; }
+  forwarded.push(JSON.parse(opt.body)); return { ok: true, status: 200, json: async () => ({}) };
+};
+const job = require(F + "charge-momo-renewals.js"), hook = require(F + "paystack-webhook.js");
+const send = (event, data) => { const body = JSON.stringify({ event, data }); return hook.handler({ headers: { "x-paystack-signature": crypto.createHmac("sha512", "test").update(body).digest("hex") }, body }); };
+const org = (i = 0) => pos.tables.organizations[i], log = () => pos.tables.subscription_renewals || [];
+const age = (h) => log().forEach((r) => { r.created_at = new Date(Date.now() - h * 36e5).toISOString(); });
+const quiet = { error: console.error, log: console.log };
+const run = async () => { await new Promise((r) => setTimeout(r, 3));   // references carry the time console.error = () => {}; const l = console.log; console.log = () => {}; try { await job.handler({}); } finally { console.log = l; console.error = quiet.error; } };
+const event = async (...a) => { console.error = () => {}; try { return await send(...a); } finally { console.error = quiet.error; } };
+const nextMonth = (d) => { const x = new Date(d); x.setMonth(x.getMonth() + 1); return x.toISOString().slice(0, 10); };
+(async () => {
+  reset([{ id: uuid(1), paid_through_date: day(0), sales_agent_id: "a1" }, { id: uuid(2), paid_through_date: day(5) }]);
+  await run(); ok(charges.length === 1 && charges[0].amount === 9900 && charges[0].mobile_money.provider === "mtn", "only the business that is due is asked to pay GH₵99", charges);
+  const ref = charges[0].reference; ok(/^[A-Za-z0-9.=-]+$/.test(ref), "the reference only has characters Paystack allows", ref);
+  await run(); ok(charges.length === 1, "while the prompt is waiting, the next run does not ask again", charges.length);
+  await event("charge.success", { reference: ref, amount: 9900, channel: "mobile_money" });
+  ok(org().paid_through_date === nextMonth(day(0)) && log()[0].status === "success", "an approved payment adds a month", [org(), log()]);
+  ok((misc.tables.sales_attributions || []).length === 1, "the marketer's renewal commission is recorded");
+  await event("charge.success", { reference: ref, amount: 9900 }); ok(org().paid_through_date === nextMonth(day(0)), "the same notice twice adds only one month", org().paid_through_date);
+  await event("charge.failed", { reference: ref }); ok(org().subscription_status === "active" && log()[0].status === "success", "a late 'failed' notice can't undo a paid renewal");
+  age(30); await run(); ok(org().subscription_status === "active" && charges.length === 1, "a paid business is not suspended or charged the next day");
+
+  reset([{ id: uuid(3), paid_through_date: day(0) }]); await run(); await event("charge.failed", { reference: charges[0].reference, gateway_response: "Declined" });
+  ok(org().subscription_status === "suspended" && log()[0].status === "failed", "a declined prompt suspends, as before", [org(), log()]);
+  await event("charge.success", { reference: charges[0].reference, amount: 9900 }); ok(org().subscription_status === "active" && log()[0].status === "success", "if it is paid after all, access comes back");
+
+  reset([{ id: uuid(4), paid_through_date: day(0) }]); await run(); verify[charges[0].reference] = { status: "success", amount: 9900, currency: "GHS" }; age(30); await run();
+  ok(org().subscription_status === "active" && org().paid_through_date === nextMonth(day(0)) && charges.length === 1, "paid but the notice never came: Paystack is asked, and the month is added", [org(), charges.length]);
+  reset([{ id: uuid(4), paid_through_date: day(0) }]); await run(); verify[charges[0].reference] = { status: "abandoned" }; age(30); await run();
+  ok(org().subscription_status === "suspended" && charges.length === 1, "a prompt ignored for a day suspends, as before");
+  reset([{ id: uuid(4), paid_through_date: day(0) }]); await run(); verify[charges[0].reference] = "down"; age(30); await run();
+  ok(org().subscription_status === "active" && log()[0].status === "pending" && charges.length === 1, "Paystack can't be reached: nobody is suspended or charged on a guess", [org(), log()]);
+
+  reset([{ id: uuid(5), paid_through_date: day(0) }]); chargeReply = () => ({ throw: true }); await run();
+  ok(org().subscription_status === "active" && log()[0].status === "pending", "our own network failure doesn't suspend a customer", [org(), log()]);
+  chargeReply = () => ({ ok: true, body: { status: true } }); age(30); await run(); ok(org().subscription_status === "active" && charges.length === 2, "...and they are asked again once Paystack says nothing was taken", [org(), charges.length]);
+  reset([{ id: uuid(5), paid_through_date: day(0) }]); chargeReply = () => ({ ok: false, code: 400, body: { status: false, message: "Invalid phone" } }); await run();
+  ok(org().subscription_status === "suspended" && log()[0].status === "failed", "a charge Paystack refuses suspends, as before");
+  reset([{ id: uuid(5), paid_through_date: day(0) }]); breakLog = true; await run(); breakLog = false; ok(charges.length === 0, "a charge that can't be logged is not made", charges.length);
+
+  reset([{ id: uuid(6), paid_through_date: day(0) }]); await run(); breakOrgUpdate = true; await event("charge.success", { reference: charges[0].reference, amount: 9900 }); breakOrgUpdate = false;
+  ok(log()[0].status === "pending", "paid, but our database failed: kept open"); verify[charges[0].reference] = { status: "success", amount: 9900, currency: "GHS" }; age(2); await run();
+  ok(org().paid_through_date === nextMonth(day(0)) && log()[0].status === "success", "...and credited by the next run", [org(), log()]);
+
+  reset([{ id: uuid(7), paid_through_date: day(0) }]); await run(); org().paid_through_date = day(30); verify[charges[0].reference] = { status: "abandoned" }; age(30); await run();
+  ok(org().subscription_status === "active" && log()[0].status === "failed", "ignored the prompt but renewed in the app: not suspended", org());
+  reset([{ id: uuid(8), paid_through_date: day(0) }, { id: uuid(9), paid_through_date: day(0) }]); chargeReply = () => ({ ok: false, code: 401, body: { status: false, message: "Invalid key" } }); await run();
+  ok(pos.tables.organizations.every((o) => o.subscription_status === "active"), "a wrong Paystack key doesn't suspend every customer");
+  const { momoNetwork } = require(F + "_lib/renewals.js"); const net = (bank) => momoNetwork({ authorization: { bank } });
+  ok(net("MTN Mobile Money") === "mtn" && net("Telecel Cash") === "vod" && net("Vodafone Cash") === "vod" && net("AirtelTigo") === "atl" && net("") === null && momoNetwork({}) === null, "network not chosen at checkout: read from the payment");
+
+  reset([]); await event("charge.success", { reference: "NYT-pos-1", amount: 9900, customer: { email: "a@b.gh" }, metadata: { product: "pos", plan: "standard", momoProvider: "vod", salesCode: "NGH0001" } });
+  ok(forwarded[0] && forwarded[0].order.momoProvider === "vod" && forwarded[0].order.salesCode === "NGH0001", "a sign-up keeps its MoMo network and sales code when Paystack's notice arrives first", forwarded[0]);
+  ok((await hook.handler({ headers: { "x-paystack-signature": "bad" }, body: "{}" })).statusCode === 401, "an unsigned notice is refused");
+  console.log(failures ? failures + " FAILED" : "All good"); process.exit(failures ? 1 : 0);
+})().catch((e) => { console.error = quiet.error; console.error(e); process.exit(1); });

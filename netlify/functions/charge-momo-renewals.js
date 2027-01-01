@@ -17,8 +17,7 @@
 const { CATALOG } = require("./_catalog");
 const { getSupabaseFor, getJobsClient } = require("./_supabase");
 const { chargeMomo } = require("./_lib/billing");
-
-const TENANT_TABLES = { pos: "organizations", school: "institutions" };
+const { TENANT_TABLES, creditRenewal, failRenewal } = require("./_lib/renewals");
 
 async function processProduct(product, jobsDb) {
   const db = getSupabaseFor(product);
@@ -47,8 +46,18 @@ async function processProduct(product, jobsDb) {
     : { data: [] };
   const abroad = new Set((foreign || []).map((r) => r.tenant_id));
 
+  // A charge we have not heard back on may still be approved: never ask for the same month twice.
+  const { data: open, error: openErr } = ids.length
+    ? await jobsDb.from("subscription_renewals").select("tenant_id").eq("tenant_product", product).eq("status", "pending").in("tenant_id", ids)
+    : { data: [] };
+  if (openErr) {
+    console.error(`Could not read the open ${product} charges -- charging nobody this run:`, openErr);
+    return { attempted: 0, failed: 0 };
+  }
+  const waiting = new Set((open || []).map((r) => r.tenant_id));
+
   for (const tenant of due || []) {
-    if (abroad.has(tenant.id)) continue;
+    if (abroad.has(tenant.id) || waiting.has(tenant.id)) continue;
     const catalogPlan = CATALOG[product] && CATALOG[product].plans[tenant.plan_key];
     if (!catalogPlan) {
       console.error(`No catalog entry for ${product}/${tenant.plan_key} on tenant ${tenant.id} -- skipping`);
@@ -62,7 +71,7 @@ async function processProduct(product, jobsDb) {
     attempted++;
     const reference = `RNW-${product}-${tenant.id}-${Date.now()}`;
 
-    await jobsDb.from("subscription_renewals").insert({
+    const { error: logErr } = await jobsDb.from("subscription_renewals").insert({
       tenant_product: product,
       tenant_id: tenant.id,
       reference,
@@ -71,6 +80,11 @@ async function processProduct(product, jobsDb) {
       amount: catalogPlan.price / 100,
       status: "pending",
     });
+    if (logErr) {
+      failed++;
+      console.error(`Could not log the charge for tenant ${tenant.id} -- not charging:`, logErr);
+      continue;
+    }
 
     try {
       const contactEmail = tenant.contact_email || tenant.email;
@@ -84,26 +98,22 @@ async function processProduct(product, jobsDb) {
 
       if (!result.ok) {
         failed++;
-        await jobsDb
-          .from("subscription_renewals")
-          .update({ status: "failed", error: JSON.stringify(result.raw).slice(0, 500) })
-          .eq("reference", reference);
-        // Suspend immediately on a failed/declined charge attempt itself
-        // (a prompt that never even sent). A prompt that WAS sent but not
-        // yet approved is handled separately when the webhook eventually
-        // reports charge.failed or timeout.
-        await db.from(table).update({ subscription_status: "suspended" }).eq("id", tenant.id);
+        // Our side or Paystack's (a wrong key, too many requests, an outage): not the customer's fault.
+        // The row stays pending and settleOpenCharges finds out what happened.
+        if (result.httpStatus >= 500 || [401, 403, 429].includes(result.httpStatus)) {
+          console.error(`MoMo charge for tenant ${tenant.id} got HTTP ${result.httpStatus}:`, result.raw);
+          continue;
+        }
+        // Paystack refused the charge itself (a prompt that never even sent): pause straight away. A prompt
+        // that WAS sent is settled by the webhook, or by settleOpenCharges if no notice comes.
+        await failRenewal({ product, tenantId: tenant.id, reference, reason: JSON.stringify(result.raw) });
       }
       // If result.ok, the charge is now pending the customer's PIN
       // approval -- we wait for the webhook, we don't assume success here.
     } catch (chargeErr) {
+      // No answer from Paystack: the prompt may or may not have gone out, so nobody is paused on a guess.
       failed++;
-      console.error(`MoMo renewal charge failed for tenant ${tenant.id}:`, chargeErr);
-      await jobsDb
-        .from("subscription_renewals")
-        .update({ status: "failed", error: String(chargeErr.message || chargeErr).slice(0, 500) })
-        .eq("reference", reference);
-      await db.from(table).update({ subscription_status: "suspended" }).eq("id", tenant.id);
+      console.error(`MoMo renewal charge got no answer for tenant ${tenant.id}:`, chargeErr);
     }
   }
 
@@ -112,43 +122,50 @@ async function processProduct(product, jobsDb) {
 
 exports.handler = async () => {
   const jobsDb = getJobsClient();
+  const settled = await settleOpenCharges(jobsDb);   // first, so a payment we missed is credited before anyone is charged
   const posResult = await processProduct("pos", jobsDb);
   const schoolResult = await processProduct("school", jobsDb);
-  const cleanupResult = await cleanupStalePending(jobsDb);
 
-  console.log("MoMo renewal run:", { pos: posResult, school: schoolResult, cleanup: cleanupResult });
-  return { statusCode: 200, body: JSON.stringify({ pos: posResult, school: schoolResult, cleanup: cleanupResult }) };
+  console.log("MoMo renewal run:", { settled, pos: posResult, school: schoolResult });
+  return { statusCode: 200, body: JSON.stringify({ settled, pos: posResult, school: schoolResult }) };
 };
 
-// ---- Safety net: if a customer never responds to the PIN prompt at all, ----
-// ---- Paystack may not always send a clear charge.failed event -- without ----
-// ---- this, that tenant would stay "pending" forever with access never ----
-// ---- actually suspended. Anything still pending after 24h is treated as ----
-// ---- a failed renewal. ----
-async function cleanupStalePending(jobsDb) {
-  const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-  const { data: stale, error } = await jobsDb
-    .from("subscription_renewals")
-    .select("*")
-    .eq("status", "pending")
-    .eq("channel", "momo")
-    .lt("created_at", cutoff);
-
+// ---- Safety net: charges we never heard back on. Paystack is asked what happened to each: ----
+// ---- paid -> credited; refused, or not approved within a day -> closed and the business paused; ----
+// ---- never reached Paystack -> closed, and asked again on this run. If Paystack can't be asked, ----
+// ---- it waits for the next run. ----
+const WAIT_HOURS = 20;   // the job runs every 24 hours, so a prompt gets one full day
+async function settleOpenCharges(jobsDb) {
+  const out = { credited: 0, failed: 0, waiting: 0 };
+  const { data: open, error } = await jobsDb.from("subscription_renewals").select("*").eq("status", "pending");
   if (error) {
-    console.error("Failed to fetch stale pending renewals:", error);
-    return { suspended: 0 };
+    console.error("Failed to fetch open renewals:", error);
+    return out;
   }
-
-  let suspended = 0;
-  for (const row of stale || []) {
-    const db = getSupabaseFor(row.tenant_product);
-    const table = TENANT_TABLES[row.tenant_product];
-    await db.from(table).update({ subscription_status: "suspended" }).eq("id", row.tenant_id);
-    await jobsDb
-      .from("subscription_renewals")
-      .update({ status: "failed", error: "timed out waiting for customer PIN approval" })
-      .eq("id", row.id);
-    suspended++;
+  for (const row of open || []) {
+    if (!TENANT_TABLES[row.tenant_product]) continue;
+    const ref = { product: row.tenant_product, tenantId: row.tenant_id, reference: row.reference };
+    const expired = new Date(row.created_at) < new Date(Date.now() - WAIT_HOURS * 36e5);
+    try {
+      const res = await fetch(`https://api.paystack.co/transaction/verify/${encodeURIComponent(row.reference)}`, {
+        headers: { Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}` },
+      });
+      const json = await res.json();
+      const txn = json.status === true ? json.data : null;
+      if (txn && txn.status === "success" && txn.currency === "GHS" && txn.amount >= Math.round(row.amount * 100)) {
+        await creditRenewal({ ...ref, channel: row.channel, amountPesewas: txn.amount });
+        out.credited++;
+      } else if (txn && (txn.status === "failed" || (expired && txn.status !== "success"))) {
+        await failRenewal({ ...ref, reason: txn.status === "failed" ? txn.gateway_response || "failed" : `not approved within a day (${txn.status})` });
+        out.failed++;
+      } else if (!txn && expired && /not found/i.test(json.message || "")) {
+        await failRenewal({ ...ref, reason: "the charge never reached Paystack", suspend: false });
+        out.failed++;
+      } else out.waiting++;
+    } catch (e) {
+      out.waiting++;
+      console.error(`Could not settle ${row.reference}, trying again next run:`, e);
+    }
   }
-  return { suspended };
+  return out;
 }

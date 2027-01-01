@@ -92,7 +92,7 @@ async function chargeMomo({ email, amountPesewas, phone, provider, reference }) 
     }),
   });
   const json = await res.json();
-  return { ok: res.ok && json.status, data: json.data, raw: json };
+  return { ok: res.ok && json.status, httpStatus: res.status, data: json.data, raw: json };
 }
 
 // ---- Commission generation: 5-level marketer network. ----

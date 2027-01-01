@@ -177,6 +177,8 @@ els.form.addEventListener("submit", async function (e) {
       phone,
       location,
       source,
+      salesCode,
+      momoProvider: abroad() ? "" : momoProvider,
       custom_fields: [
         { display_name: "Business", variable_name: "business_name", value: businessName },
         { display_name: "Product", variable_name: "product", value: product.name },
