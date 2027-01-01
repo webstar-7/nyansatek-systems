@@ -129,6 +129,26 @@ Both apps share one database and almost the same code, so each step is done in b
 
 ## Stage B: the shared business-app core (nyansatek-misc, `biz_*`)
 
+**Findings (1 Jan 2027):** the 8 apps have only their demo businesses so far (no paying customers), so Stage B can be
+built without any migration risk. They are local-first: each app keeps its tables in `S.t` on the device and
+`cloud.js` (identical in all 8 repos) syncs every row to `biz_records (org_id, tbl, id, data jsonb, rev)`.
+There are no server-side stock columns; stock lives inside each app's own rows.
+
+**Design:**
+1. `biz_branches` (org, name, main, active, plan cycle, paid-through) with a Main branch for every org, and
+   `biz_members.branch_id` (staff belong to a branch; owners = all branches).
+2. `cloud.js` (shared, same change in all 8 repos): knows the current branch (staff: their own; owners: a branch
+   picker), **stamps `branch_id` on every new row** of the app's per-branch tables, and offers
+   `NTC.branchRows(tbl)` / `NTC.branchOf(row)` so each app's lists and reports can show the current branch.
+   Each app declares which of its tables are per branch (e.g. Pharmacy sales and stock movements) and which are
+   shared (e.g. the drug list, patients, members).
+3. Stock in the apps that have it (Pharmacy, Diagnostics reagents): stock per branch computed from movements
+   tagged with the branch, not a single number on the item.
+4. Reports: each branch first, then the total, in the app's own report screens.
+5. Billing: `add-branch` gains the business apps (80% of the app's price; the price tables are already in
+   `_catalog.js`), plus the same Settings > Branches card.
+6. Order: shared core (1, 2, 5) once, then **Pharmacy**, then the others in the order of the table below.
+
 Accounts, Hotel, Church, Clinic, Gym, Pharmacy, Transport and Diagnostics share one core, so branches are
 built once there: `biz_branches`, staff assigned to a branch, records tagged with a branch, owner switcher,
 per-branch then total reports, add-branch billing at 80% of the app price. Then each app's own needs:
