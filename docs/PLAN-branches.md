@@ -19,6 +19,14 @@ stock, staff and sales; the owner sees every branch from anywhere.
 - 1 Jan 2027: **the two-till stock bug is fixed** in POS and Restaurant. Every stock change goes through
   `adjust_stock` / `adjust_stock_many` (nyansatek-pos database): the server adds or takes away the amount in
   one step, so two tills selling the same item at once no longer overwrite each other.
+- 1 Jan 2027: **A1 done** (migration `branches_a1_foundation`, nyansatek-pos). `branches` and `branch_products`
+  exist; all 15 businesses have a "Main branch"; `branch_id` was added to sales, credit sales, credit payments,
+  inventory log, supply receipts, stores, store transfers and releases, expenses, cash ledger, supplier invoices
+  and profiles. All 1,753 existing sales and the rest of the history are tagged to each Main branch, and a
+  trigger (`default_branch`) tags new rows to it until the apps choose a branch (A2). Owners/admins have no
+  branch (= all branches); cashier and kitchen logins belong to Main. `branch_products` is still empty: it is
+  filled from `products.stock` at the moment the apps switch over in A2, so the two can't drift apart.
+  Nine cashier logins have no business at all (left from deleted businesses) and were left alone.
 
 ## Stage A: POS and Restaurant (nyansatek-pos database, repos `nyansatek-pos` and `rest`)
 
