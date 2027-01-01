@@ -50,7 +50,7 @@ const send = (event, data) => { const body = JSON.stringify({ event, data }); re
 const org = (i = 0) => pos.tables.organizations[i], log = () => pos.tables.subscription_renewals || [];
 const age = (h) => log().forEach((r) => { r.created_at = new Date(Date.now() - h * 36e5).toISOString(); });
 const quiet = { error: console.error, log: console.log };
-const run = async () => { await new Promise((r) => setTimeout(r, 3));   // references carry the time console.error = () => {}; const l = console.log; console.log = () => {}; try { await job.handler({}); } finally { console.log = l; console.error = quiet.error; } };
+const run = async () => { await new Promise((r) => setTimeout(r, 3)); console.error = () => {}; const l = console.log; console.log = () => {}; try { await job.handler({}); } finally { console.log = l; console.error = quiet.error; } };
 const event = async (...a) => { console.error = () => {}; try { return await send(...a); } finally { console.error = quiet.error; } };
 const nextMonth = (d) => { const x = new Date(d); x.setMonth(x.getMonth() + 1); return x.toISOString().slice(0, 10); };
 (async () => {
