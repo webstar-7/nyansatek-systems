@@ -27,6 +27,20 @@ stock, staff and sales; the owner sees every branch from anywhere.
   branch (= all branches); cashier and kitchen logins belong to Main. `branch_products` is still empty: it is
   filled from `products.stock` at the moment the apps switch over in A2, so the two can't drift apart.
   Nine cashier logins have no business at all (left from deleted businesses) and were left alone.
+- 1 Jan 2027: **A2 done** (migration `branches_a2_stock_per_branch`; repos `nyansatek-pos`, `rest`).
+  - `my_branch(org)`: the caller's branch = their own branch (cashier/kitchen), else `profiles.active_branch_id`
+    (an owner's chosen branch, set in A3), else Main. `default_branch` now tags new rows with `my_branch`.
+  - `adjust_stock` / `adjust_stock_many` change stock in `branch_products` at the caller's branch (a missing row
+    counts as 0). `branch_products` for Main was filled from `products.stock`, and two triggers keep
+    `products.stock` and the Main row equal both ways, so the online shop and older cached apps still work.
+  - `branch_catalog(org)` returns the caller's branch stock and prices; the apps lay it over the product list in
+    `loadInv` (`applyBranchStock`). A branch price overrides the normal price; `p.base_price` keeps the normal one.
+  - Tested in the database with the demo cashier moved to a test branch: sales and stock went to that branch,
+    Main and `products.stock` were untouched; the test branch was then deleted and the demo stock restored.
+  - **Left for A3:** owners still work at Main. When the branch switcher comes: editing a product's stock,
+    "made to order" on/off (`toggleSoldOut`) and the starting stock of a new product must go to the chosen
+    branch, not `products.stock`; a per-branch price field is needed in Edit; a new branch must copy Main's
+    "made to order" availability.
 
 ## Stage A: POS and Restaurant (nyansatek-pos database, repos `nyansatek-pos` and `rest`)
 
