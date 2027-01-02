@@ -8,7 +8,7 @@ def serve(d,port):
     s=http.server.ThreadingHTTPServer(('127.0.0.1',port),functools.partial(H,directory=d)); threading.Thread(target=s.serve_forever,daemon=True).start()
 class Back:
     def __init__(s,app='pharmacy',branches=1,demo=False,country='GH',cur='GHS'):
-        s.app=app;s.rev=0;s.rec={};s.calls=[];s.country=country;s.cur=cur;s.demo=demo
+        s.app=app;s.refused=[];s.rev=0;s.rec={};s.calls=[];s.country=country;s.cur=cur;s.demo=demo
         s.br=[dict(id=MAIN,name='Main branch',is_main=True,plan_cycle=None,paid_through_date=None)]
         if branches>1: s.br.append(dict(id=ADUM,name='Adum',is_main=False,plan_cycle='monthly',paid_through_date='2099-01-01'))
         s.mem={'u-own':dict(user_id='u-own',display_name='Akua Owner',username=None,email='o@x.gh',role='Owner',is_owner=True,active=True,branch_id=None),
@@ -16,6 +16,17 @@ class Back:
     def put(s,tbl,row,deleted=False):
         s.rev+=1;s.rec[(tbl,row['id'])]=dict(org_id=ORG,tbl=tbl,id=row['id'],data=row,deleted=deleted,rev=s.rev)
     def rows(s,tbl): return [r['data'] for (t,_),r in s.rec.items() if t==tbl and not r['deleted']]
+    SC=dict(accounts=['journal','activity'],hotel=['rooms','bookings','payments','activity'],church=['contributions','events','attendance','pledges','activity'],clinic=['appointments','visits','activity'],gym=['payments','checkins','activity'],pharmacy=['sales','receipts','writeoffs','moves','activity'],transport=['tickets','activity'],diagnostics=['orders','moves','activity'])
+    def sees(s,u,tbl,d):   # = biz_row_visible in accounts/supabase/migrations
+        m=s.mem[u]
+        if m['is_owner'] or len(s.br)<2 or tbl not in s.SC[s.app]: return True
+        b=d.get('branch_id') or MAIN; at=[m['branch_id'] or MAIN]+([m['prev'] or MAIN] if 'prev' in m else [])
+        if b in at: return True
+        if tbl=='visits': return m['role']!='Front desk'
+        if tbl=='orders': return MAIN in at and b not in ((s.rec.get(('_settings','org')) or {}).get('data',{}).get('ownLab') or {})
+        if tbl=='tickets':
+            t=(s.rec.get(('trips',d.get('tripId'))) or {}).get('data'); return bool(t) and ((t.get('branch_id') or MAIN) in at or t['date']>=time.strftime('%Y-%m-%d'))
+        return False
     def orgs(s,u):
         m=s.mem[u]
         return [dict(id=ORG,name='Healthway',role=m['role'],is_owner=m['is_owner'],status='active',paid_through_date='2099-01-01',plan_key='standard',usable=True,must_change_password=False,display_name=m['display_name'],is_demo=s.demo,country=s.country,currency=s.cur,branch_id=m['branch_id'],branches=copy.deepcopy(s.br))]
@@ -32,14 +43,17 @@ class Back:
         if p.endswith('/rpc/biz_sms_status'): return ok(dict(sender=None,requested=None,allowance=1000,rate=.05,used=0))
         if p.endswith('/rpc/biz_rename_branch'):
             next(b for b in s.br if b['id']==body['p_branch'])['name']=body['p_name'];return ok(None)
-        if p.endswith('/rpc/biz_set_member_branch'): s.mem[body['p_user']]['branch_id']=body['p_branch'];return ok(None)
+        if p.endswith('/rpc/biz_set_member_branch'): s.mem[body['p_user']].update(prev=s.mem[body['p_user']]['branch_id'],branch_id=body['p_branch']);return ok(None)
         if p.endswith('/biz_members'): return ok(list(s.mem.values()))
         if p.endswith('/biz_records'):
             if req.method=='POST':
+                for r in body:
+                    old=s.rec.get((r['tbl'],r['id']))
+                    if not s.sees(dev.uid,r['tbl'],r['data']) or (old and not s.sees(dev.uid,r['tbl'],old['data'])): s.refused.append((dev.uid,r)); return ok(dict(message='new row violates row-level security policy',code='42501'),403)
                 for r in body: s.rev+=1;s.rec[(r['tbl'],r['id'])]={**r,'rev':s.rev}
                 return ok(None,201)
             if 'rev' in q:
-                f=int(q['rev'][0].split('.')[1]);return ok(copy.deepcopy(sorted([r for r in s.rec.values() if r['rev']>f],key=lambda r:r['rev'])[:1000]))
+                f=int(q['rev'][0].split('.')[1]);return ok(copy.deepcopy(sorted([r for r in s.rec.values() if r['rev']>f and s.sees(dev.uid,r['tbl'],r['data'])],key=lambda r:r['rev'])[:1000]))
             return ok([])
         if p.endswith('/functions/v1/biz-staff'):
             if body['action']=='create': s.mem['u-new']=dict(user_id='u-new',display_name=body.get('name'),username=body.get('username'),email=None,role=body.get('role'),is_owner=False,active=True,branch_id=None)

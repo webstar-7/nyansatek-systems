@@ -19,6 +19,7 @@ def quiet(B,ds):
     for d in ds*2: d.sync()
     return B.rev==n
 def finish(br,B,port,views,ds):
+    ok(not B.refused,'the server refused nothing',B.refused[:2])
     w=Dev(br,B,'u-own',port=port,vp=dict(width=390,height=800));wide=[]
     for v in views:
         w.go(v)

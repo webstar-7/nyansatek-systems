@@ -206,7 +206,20 @@ There are no server-side stock columns; stock lives inside each app's own rows.
   - **Accounts (B11):** every journal entry belongs to a branch; ledger, trial balance and statements for this branch or the whole business;
     "Send money to another branch" posts a balanced entry at each. Also fixed: Add line wiped the memo; an entry could be reversed twice.
   - Tests: `tools/test-biz-branches`, one file per app. Not yet tried with real logins or a real payment.
-- **Left in Stage B:** limiting on the server which branches' records a staff device receives (today the app hides them); a closing count for
+- **Server-side limit on staff devices: apps pushed 2 Jan 2027, DATABASE MIGRATION NOT YET APPLIED.** Until
+  `accounts/supabase/migrations/20270102002000_biz_branch_access.sql` is applied to nyansatek-misc, the server still sends every
+  branch's records and the app only hides them. Apply it **before the first business adds a second branch**. It was run on the real
+  database inside a transaction that was rolled back, and passed for all eight apps. The apps work with or without it.
+  - Once applied, staff receive and can change only their own branch's records; owners and one-branch businesses are unaffected.
+    Still shared on purpose: Church members, Transport trips (and tickets until the day of departure), Clinic visits for every role
+    except Front desk, and Diagnostics requests from centres without their own lab (to Main).
+  - A moved staff member keeps the old branch for 3 days so offline work still gets in.
+  - The apps (`cloud.js`) reload when a person's branch changes and drop what no longer belongs on the device, without deleting it on the server.
+  - With more than one branch, owner only: sending money between branches and deleting an account (Accounts), referring doctors (Diagnostics).
+    A giving statement printed by branch staff (Church) names the branch.
+  - Known limit: a clinic's front desk device still receives its own branch's visits, diagnoses included; only the app hides them.
+  - Test: `tools/test-biz-branches/test_access.py`.
+- **Left in Stage B:** applying the migration above; a closing count for
   Pharmacy; sample dispatch for Diagnostics; fares per station; an accountant login that sees the whole business (today owners only).
 
 **Design:**
