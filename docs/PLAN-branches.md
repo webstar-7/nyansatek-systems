@@ -175,8 +175,8 @@ There are no server-side stock columns; stock lives inside each app's own rows.
   Now the payment log decides: one payment adds the time once; no second prompt while one is waiting; each morning Paystack is asked
   about any charge we never heard back on before anyone is paused or charged; our own or Paystack's faults never suspend a customer.
   **Sign-ups** now keep the **sales agent code** and MoMo network: Paystack's notice, which has created every online account so far, did not carry them.
-  - Pretty Palace Restaurant (due 19 Dec 2026) and Greenwood Community School (due 13 Oct 2027) are now on MTN, so the next run asks
-    Pretty Palace for GH₵99. Pretty Palace is linked to Dorothy (NAS0010) for its renewals.
+  - 2 Jan 2027: one restaurant was taken off automatic renewal at Robert's request; he collects that payment himself. To put a business back,
+    set `organizations.payment_channel` to `momo`.
 - 2 Jan 2027: **MoMo prompts go out at 9:00, not 6:00, and a text at 8:00 says so** (`remind-momo-renewals.js`, to the phone that gets the
   prompt). Both use `_lib/momo-due.js`, so the text goes to exactly the businesses about to be charged. A failed text does not stop the charge.
 - 1 Jan 2027: **automatic card renewals fixed for every app.** They are credited from Paystack's `invoice.update` (which names the subscription),
@@ -264,3 +264,5 @@ per-branch then total reports, add-branch billing at 80% of the app price. Then 
 - Build in the order above and push each step to main; test each step with the demo accounts (password
   `Nyansatek`) before pushing.
 - Bump the service-worker cache version whenever an app's files change.
+- **Netlify credits:** every push to `nyansatek-systems` that changes the website or functions is a paid production deploy. Collect changes and push
+  them once. Pushes that only touch `docs`, `tools`, `supabase` or the README are skipped (`ignore` in `netlify.toml`). The 8 business apps are on GitHub Pages and use no Netlify credits.

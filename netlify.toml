@@ -1,6 +1,9 @@
 [build]
   publish = "."
   functions = "netlify/functions"
+  # Each production deploy costs Netlify credits: a push that only changes notes, tests or database files doesn't need one.
+  # (exit 0 = skip; the first test makes sure a build with nothing to compare against is never skipped)
+  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)docs' ':(exclude)tools' ':(exclude)supabase' ':(exclude)README.md'"
 
 [functions]
   node_bundler = "esbuild"
@@ -36,6 +39,43 @@
 #                                                            the checkout refuses HRMS orders before payment)
 #   HUBTEL_CLIENT_ID / HUBTEL_CLIENT_SECRET / HUBTEL_SENDER_ID
 #   RESEND_API_KEY / EMAIL_FROM
+
+# The site is published from the top folder, so everything that isn't a web page has to be closed to visitors.
+[[redirects]]
+  from = "/docs/*"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tools/*"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/supabase/*"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/package.json"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README.md"
+  to = "/404"
+  status = 404
+  force = true
 
 # Link-in-bio: short address for social media bios. nyansatek.systems/go?ref=CODE keeps the
 # marketer's code (Netlify passes the query string through on redirects).
