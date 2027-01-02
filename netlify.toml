@@ -5,11 +5,11 @@
 [functions]
   node_bundler = "esbuild"
 
-# Runs charge-momo-renewals.js once a day at 06:00 UTC (~06:00 in Ghana,
+# Runs charge-momo-renewals.js once a day at 09:00 UTC (09:00 in Ghana,
 # same timezone, no offset). Card renewals need no such job -- Paystack's
 # own Subscriptions engine charges those silently on its own schedule.
 [functions."charge-momo-renewals"]
-  schedule = "0 6 * * *"
+  schedule = "0 9 * * *"
 
 # Refreshes the exchange rates used for prices outside Ghana (fx_rates), once a day.
 [functions."update-fx-rates"]
