@@ -219,8 +219,8 @@ There are no server-side stock columns; stock lives inside each app's own rows.
     A giving statement printed by branch staff (Church) names the branch.
   - Known limit: a clinic's front desk device still receives its own branch's visits, diagnoses included; only the app hides them.
   - Test: `tools/test-biz-branches/test_access.py`.
-- **The four extras: apps pushed 2 Jan 2027. DATABASE MIGRATION STILL TO APPLY:** `accounts/supabase/migrations/20270102070000_biz_all_branches.sql`
-  (nyansatek-misc), not yet tested on the real database. Until then the "All branches" choice for a user fails; everything else works.
+- **The four extras: done 2 Jan 2027.** Apps pushed; `accounts/supabase/migrations/20270102070000_biz_all_branches.sql` tested on the real
+  database (rolled back) and then applied to nyansatek-misc.
   - **Accountant login (all 8 apps):** Settings > Users > Edit > Branch > "All branches" (`biz_members.all_branches`). They see every branch and the
     totals and work at any branch, in their own role; users, branches, settings and payment stay with the owner. In code: `NTC.seesAll()`.
   - **Pharmacy closing count:** a blind count (`counts`, per branch); differences become `moves` of kind `count`. Staff hear how many items were short
@@ -229,7 +229,7 @@ There are no server-side stock columns; stock lives inside each app's own rows.
     arrived, and a missing sample goes back to "Waiting for sample". The lab can still enter results for a sample not marked as arrived.
   - **Transport fares per station:** `route.bf = {branch: fare}`; the fare of the station the trip leaves from, whoever sells it.
   - Test: `tools/test-biz-branches/test_extras.py`.
-- **Left in Stage B:** the migration above; trying a real branch payment and a real staff login at a second branch.
+- **Left in Stage B:** nothing to build; trying a real branch payment and a real staff login at a second branch.
 
 **Design:**
 1. `biz_branches` (org, name, main, active, plan cycle, paid-through) with a Main branch for every org, and
