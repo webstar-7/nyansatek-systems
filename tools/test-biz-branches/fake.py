@@ -16,10 +16,10 @@ class Back:
     def put(s,tbl,row,deleted=False):
         s.rev+=1;s.rec[(tbl,row['id'])]=dict(org_id=ORG,tbl=tbl,id=row['id'],data=row,deleted=deleted,rev=s.rev)
     def rows(s,tbl): return [r['data'] for (t,_),r in s.rec.items() if t==tbl and not r['deleted']]
-    SC=dict(accounts=['journal','activity'],hotel=['rooms','bookings','payments','activity'],church=['contributions','events','attendance','pledges','activity'],clinic=['appointments','visits','activity'],gym=['payments','checkins','activity'],pharmacy=['sales','receipts','writeoffs','moves','activity'],transport=['tickets','activity'],diagnostics=['orders','moves','activity'])
+    SC=dict(accounts=['journal','activity'],hotel=['rooms','bookings','payments','activity'],church=['contributions','events','attendance','pledges','activity'],clinic=['appointments','visits','activity'],gym=['payments','checkins','activity'],pharmacy=['sales','receipts','writeoffs','moves','counts','activity'],transport=['tickets','activity'],diagnostics=['orders','moves','activity'])
     def sees(s,u,tbl,d):   # = biz_row_visible in accounts/supabase/migrations
         m=s.mem[u]
-        if m['is_owner'] or len(s.br)<2 or tbl not in s.SC[s.app]: return True
+        if m['is_owner'] or m.get('all_branches') or len(s.br)<2 or tbl not in s.SC[s.app]: return True
         b=d.get('branch_id') or MAIN; at=[m['branch_id'] or MAIN]+([m['prev'] or MAIN] if 'prev' in m else [])
         if b in at: return True
         if tbl=='visits': return m['role']!='Front desk'
@@ -29,7 +29,7 @@ class Back:
         return False
     def orgs(s,u):
         m=s.mem[u]
-        return [dict(id=ORG,name='Healthway',role=m['role'],is_owner=m['is_owner'],status='active',paid_through_date='2099-01-01',plan_key='standard',usable=True,must_change_password=False,display_name=m['display_name'],is_demo=s.demo,country=s.country,currency=s.cur,branch_id=m['branch_id'],branches=copy.deepcopy(s.br))]
+        return [dict(id=ORG,name='Healthway',role=m['role'],is_owner=m['is_owner'],status='active',paid_through_date='2099-01-01',plan_key='standard',usable=True,must_change_password=False,display_name=m['display_name'],is_demo=s.demo,country=s.country,currency=s.cur,branch_id=m['branch_id'],all_branches=bool(m.get('all_branches')),branches=copy.deepcopy(s.br))]
     def handle(s,route,dev):
         req=route.request;u=U.urlparse(req.url);p=u.path;q=U.parse_qs(u.query)
         h={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*','access-control-expose-headers':'*'}
@@ -43,7 +43,7 @@ class Back:
         if p.endswith('/rpc/biz_sms_status'): return ok(dict(sender=None,requested=None,allowance=1000,rate=.05,used=0))
         if p.endswith('/rpc/biz_rename_branch'):
             next(b for b in s.br if b['id']==body['p_branch'])['name']=body['p_name'];return ok(None)
-        if p.endswith('/rpc/biz_set_member_branch'): s.mem[body['p_user']].update(prev=s.mem[body['p_user']]['branch_id'],branch_id=body['p_branch']);return ok(None)
+        if p.endswith('/rpc/biz_set_member_branch'): s.mem[body['p_user']].update(prev=s.mem[body['p_user']]['branch_id'],branch_id=body['p_branch'],all_branches=body.get('p_all',False));return ok(None)
         if p.endswith('/biz_members'): return ok(list(s.mem.values()))
         if p.endswith('/biz_records'):
             if req.method=='POST':
