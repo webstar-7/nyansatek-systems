@@ -11,6 +11,10 @@
 [functions."charge-momo-renewals"]
   schedule = "0 9 * * *"
 
+# An hour earlier, texts the businesses that job is about to charge.
+[functions."remind-momo-renewals"]
+  schedule = "0 8 * * *"
+
 # Refreshes the exchange rates used for prices outside Ghana (fx_rates), once a day.
 [functions."update-fx-rates"]
   schedule = "15 5 * * *"

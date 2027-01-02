@@ -39,7 +39,10 @@ function reset(orgs) {
   charges = []; verify = {}; forwarded = []; chargeReply = () => ({ ok: true, body: { status: true, data: { status: "pay_offline" } } });
 }
 require.cache[require.resolve(F + "_supabase.js")] = { exports: { getSupabaseFor: (p) => (p === "pos" || p === "rest" ? pos : p === "school" ? school : p === "gold" ? gold : p === "hrms" ? hrms : misc), isConfigured: () => true, getJobsClient: () => pos, getAgentsClient: () => misc } };
+let texts = [], smsDown = false;
+process.env.HUBTEL_CLIENT_ID = "x"; process.env.HUBTEL_CLIENT_SECRET = "y";
 global.fetch = async (url, opt) => {
+  if (/hubtel/.test(url)) { if (smsDown) throw new Error("network"); const q = new URL(url).searchParams; texts.push({ to: q.get("to"), text: q.get("content") }); return { ok: true, status: 200, json: async () => ({ Status: 0 }) }; }
   if (/\/charge$/.test(url)) { const b = JSON.parse(opt.body); charges.push(b); const r = chargeReply(b); if (r.throw) throw new Error("network"); return { ok: r.ok, status: r.code || 200, json: async () => r.body }; }
   if (/\/transaction\/verify\//.test(url)) { const v = verify[decodeURIComponent(url.split("/").pop())]; if (v === "down") throw new Error("network");
     return { ok: !!v, status: v ? 200 : 404, json: async () => (v ? { status: true, data: v } : { status: false, message: "Transaction reference not found." }) }; }
@@ -116,6 +119,19 @@ const nextMonth = (d) => { const x = new Date(d); x.setMonth(x.getMonth() + 1); 
   const { createCardSubscription } = require(F + "_lib/billing.js"); const sub = { email: "a@b.gh", planCode: "PLN_x", authorizationCode: "AUTH", expectedAmount: 19900, expectedCycle: "monthly" };
   await createCardSubscription({ ...sub, startDate: "2027-02-01" }); ok(subs[0].start_date === "2027-02-01T06:00:00.000Z", "a new card's first automatic charge is on the paid-until date, not at sign-up", subs);
   console.error = () => {}; const none = await createCardSubscription(sub); console.error = quiet.error; ok(none === null && subs.length === 1, "no date, no subscription");
+
+  // ---- the 8:00 text ----
+  const remind = require(F + "remind-momo-renewals.js"), tell = async () => { const l = console.log; console.log = console.error = () => {}; try { return JSON.parse((await remind.handler({})).body); } finally { console.log = l; console.error = quiet.error; } };
+  reset([{ id: uuid(1), paid_through_date: day(0), vertical: "food", momo_phone: "0240000001" }, { id: uuid(2), paid_through_date: day(3), momo_phone: "0240000002" },
+    { id: uuid(3), paid_through_date: day(0), vertical: "shop", momo_phone: "0240000003", subscription_status: "suspended" }, { id: uuid(4), paid_through_date: day(0), payment_channel: "card", momo_phone: "0240000004" },
+    { id: uuid(5), paid_through_date: day(0), vertical: "shop", momo_phone: "0240000005" }, { id: uuid(6), paid_through_date: day(0), momo_phone: "0240000006" }]);
+  pos.tables.tenant_billing = [{ tenant_id: uuid(6), product: "pos", country: "NG" }];
+  await tell(); ok(charges.length === 0 && log().length === 0, "the 8:00 text charges nobody"); const told = texts.map((t) => t.to).sort();
+  await run(); ok(told.join() === "233240000001,233240000005" && charges.map((c) => "233" + c.mobile_money.phone.slice(1)).sort().join() === told.join(), "the text goes to exactly the phones charged at 9:00", [told, charges]);
+  ok(/Restaurant.*9:00am.*GHS 99\./.test(texts[0].text) && /POS/.test(texts[1].text) && texts.every((t) => t.text.length <= 160 && /^[\x20-\x7e]+$/.test(t.text)), "it names the app, time and amount, in one SMS", texts);
+  ok(remind.reminderText({ amountGHS: 4790, appName: "Restaurant" }).length <= 160, "still one SMS for the largest price"); console.log("       " + texts[0].text + " (" + texts[0].text.length + ")");
+  texts = []; await tell(); ok(!texts.length, "no text while a prompt is already waiting", texts);
+  reset([{ id: uuid(1), paid_through_date: day(0) }]); smsDown = true; const bad = await tell(); smsDown = false; await run(); ok(bad.failed === 1 && charges.length === 1, "a text that fails doesn't stop the 9:00 charge", bad);
 
   reset([]); await event("charge.success", { reference: "NYT-pos-1", amount: 9900, customer: { email: "a@b.gh" }, metadata: { product: "pos", plan: "standard", momoProvider: "vod", salesCode: "NGH0001" } });
   ok(forwarded[0] && forwarded[0].order.momoProvider === "vod" && forwarded[0].order.salesCode === "NGH0001", "a sign-up keeps its MoMo network and sales code when Paystack's notice arrives first", forwarded[0]);

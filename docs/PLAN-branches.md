@@ -175,8 +175,10 @@ There are no server-side stock columns; stock lives inside each app's own rows.
   Now the payment log decides: one payment adds the time once; no second prompt while one is waiting; each morning Paystack is asked
   about any charge we never heard back on before anyone is paused or charged; our own or Paystack's faults never suspend a customer.
   **Sign-ups** now keep the **sales agent code** and MoMo network: Paystack's notice, which has created every online account so far, did not carry them.
-  - Pretty Palace Restaurant (due 19 Dec 2026) and Greenwood Community School (due 13 Oct 2027) are now on MTN, so the next 06:00 run asks
+  - Pretty Palace Restaurant (due 19 Dec 2026) and Greenwood Community School (due 13 Oct 2027) are now on MTN, so the next run asks
     Pretty Palace for GH₵99. Pretty Palace is linked to Dorothy (NAS0010) for its renewals.
+- 2 Jan 2027: **MoMo prompts go out at 9:00, not 6:00, and a text at 8:00 says so** (`remind-momo-renewals.js`, to the phone that gets the
+  prompt). Both use `_lib/momo-due.js`, so the text goes to exactly the businesses about to be charged. A failed text does not stop the charge.
 - 1 Jan 2027: **automatic card renewals fixed for every app.** They are credited from Paystack's `invoice.update` (which names the subscription),
   for POS, Restaurant, School, Gold, HRMS and the 8 business apps, once per payment. A new subscription's first charge is set to
   the paid-until date, so nobody is charged twice at sign-up. If our database fails, Paystack is asked to send the notice again.
